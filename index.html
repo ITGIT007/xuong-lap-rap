@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="8b369960aac6">
+<meta name="build" content="2291904c4b8b">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#ffca28">
 <title>Xưởng Lắp Ráp Nhí – Mua Bộ Phận, Lắp Đồ Vật, Hiểu Cách Hoạt Động</title>
@@ -782,16 +782,79 @@ const OBJ = [
    q: ['Ban ngày đèn năng lượng mặt trời làm gì?', ['Dùng nắng tạo ra điện, cất vào pin sạc', 'Sáng thật to', 'Hút nước từ dưới đất'], 'Ban ngày tấm pin mặt trời tạo ra điện và cất vào pin sạc, tối đến đèn dùng điện đó để sáng.'],
    miss: { tam: 'Phơi nắng cả ngày mà tối đến đèn vẫn không sáng.', pin: 'Đèn không cất được điện, vừa tối là đèn tắt ngay.', cb: 'Đèn không biết lúc nào trời tối để tự bật lên.', bong: 'Trời tối, pin đầy điện mà không có gì sáng.' },
    fx(c, t, P, s) { const day = Math.sin(t * 1.3) > 0, [x0, y0] = P(0, 0); if (day) { const [sx, sy] = P(0.13, 0.1); c.fillStyle = '#ffca28'; c.beginPath(); c.arc(sx, sy, s * 0.06, 0, TAU); c.fill(); c.strokeStyle = '#ffa000'; c.lineWidth = Math.max(2, s * 0.01); for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + t; c.beginPath(); c.moveTo(sx + Math.cos(a) * s * 0.08, sy + Math.sin(a) * s * 0.08); c.lineTo(sx + Math.cos(a) * s * 0.11, sy + Math.sin(a) * s * 0.11); c.stroke(); } const k = (t * 1.5) % 1, [ax, ay] = P(0.2 + k * 0.12, 0.13 + k * 0.05); c.fillStyle = '#ffa000'; c.beginPath(); c.arc(ax, ay, s * 0.015, 0, TAU); c.fill(); c.fillStyle = INK; c.font = F(800, Math.max(13, s * 0.06)); c.textAlign = 'center'; c.fillText('Ban ngày: sạc điện', ...P(0.5, 0.08)); }
-     else { c.fillStyle = 'rgba(26,35,126,0.55)'; c.save(); roundRect(c, S.OA.x, S.OA.y, S.OA.w, S.OA.h, 18); c.fill(); c.restore(); const [bx, by] = P(0.5, 0.37), g = c.createRadialGradient(bx, by, 0, bx, by, s * 0.35); g.addColorStop(0, 'rgba(255,245,157,0.95)'); g.addColorStop(1, 'rgba(255,245,157,0)'); c.fillStyle = g; c.beginPath(); c.arc(bx, by, s * 0.35, 0, TAU); c.fill(); c.fillStyle = '#fff'; c.font = F(800, Math.max(13, s * 0.06)); c.textAlign = 'center'; c.fillText('Ban đêm: đèn tự sáng', ...P(0.5, 0.08)); } } }
+     else { c.fillStyle = 'rgba(26,35,126,0.55)'; c.save(); roundRect(c, S.OA.x, S.OA.y, S.OA.w, S.OA.h, 18); c.fill(); c.restore(); const [bx, by] = P(0.5, 0.37), g = c.createRadialGradient(bx, by, 0, bx, by, s * 0.35); g.addColorStop(0, 'rgba(255,245,157,0.95)'); g.addColorStop(1, 'rgba(255,245,157,0)'); c.fillStyle = g; c.beginPath(); c.arc(bx, by, s * 0.35, 0, TAU); c.fill(); c.fillStyle = '#fff'; c.font = F(800, Math.max(13, s * 0.06)); c.textAlign = 'center'; c.fillText('Ban đêm: đèn tự sáng', ...P(0.5, 0.08)); } } },
+ { id: 'ban', n: 'Bàn học', e: '✏️', ar: 1.4, test: '📚 Đặt sách thử', done: 'Bàn đứng vững, đỡ được cả chồng sách!', fw: 'đường đi của sức nặng',
+   parts: [
+    { id: 'mat', n: 'Mặt bàn', p: 30000, f: 'Mặt bàn phẳng để đặt sách vở và viết bài.', g: [['r', 0.1, 0.3, 1.2, 0.08, '#a1887f', 0.02]] },
+    { id: 'chan1', n: 'Chân bàn trái', p: 8000, f: 'Chân bàn đỡ mặt bàn, truyền sức nặng xuống sàn nhà.', req: ['mat'], g: [['r', 0.18, 0.38, 0.07, 0.52, '#6d4c41', 0.02]] },
+    { id: 'chan2', n: 'Chân bàn phải', p: 8000, f: 'Chân bàn đỡ mặt bàn, truyền sức nặng xuống sàn nhà.', req: ['mat'], g: [['r', 1.15, 0.38, 0.07, 0.52, '#6d4c41', 0.02]] },
+    { id: 'oc', n: 'Bộ ốc vít', p: 2000, f: 'Ốc vít giữ chặt chân bàn vào mặt bàn.', req: ['chan1', 'chan2'], why: 'Phải đặt chân bàn vào trước rồi mới vặn ốc vít.', hp: [0.215, 0.34], g: [['c', 0.215, 0.34, 0.016, '#9e9e9e'], ['c', 1.185, 0.34, 0.016, '#9e9e9e']] },
+    { id: 'giang', n: 'Thanh giằng', p: 5000, f: 'Thanh giằng nối hai chân bàn, giữ bàn không lung lay.', req: ['chan1', 'chan2'], why: 'Thanh giằng nối hai chân bàn, nên phải có đủ hai chân trước.', g: [['r', 0.25, 0.75, 0.9, 0.04, '#8d6e63', 0.01]] },
+    { id: 'nk', n: 'Ngăn kéo', p: 12000, f: 'Ngăn kéo để cất bút, thước, tẩy.', req: ['mat'], g: [['r', 0.5, 0.38, 0.4, 0.12, '#bcaaa4', 0.02], ['c', 0.7, 0.44, 0.015, '#5d4037']] }],
+   flow: [['mat', 'Sách vở đặt lên mặt bàn, đè xuống.'], ['oc', 'Ốc vít giữ chặt mặt bàn với chân bàn.'], ['chan1', 'Chân bàn đỡ sức nặng, truyền xuống sàn nhà.'], ['giang', 'Thanh giằng giữ hai chân không xòe ra, bàn đứng vững.']],
+   q: ['Vì sao bàn cần có thanh giằng nối các chân?', ['Để chân bàn chắc, không bị lung lay', 'Để bàn đẹp hơn', 'Để bàn nhẹ hơn'], 'Thanh giằng nối các chân với nhau, chân không bị xòe ra nên bàn vững chắc.'],
+   miss: { chan2: 'Đặt sách lên là bàn nghiêng hẳn sang một bên.', giang: 'Bàn lung lay, hai chân cứ xòe ra.', oc: 'Nhấc bàn lên thì mặt bàn rời khỏi chân.', nk: 'Không có chỗ cất bút và thước.' },
+   fx(c, t, P, s) { [['#e53935', 0.3, 0.06], ['#1e88e5', 0.32, 0.05], ['#43a047', 0.29, 0.06]].forEach(([col, x, h], i) => { const [bx, by] = P(x, 0.3 - 0.06 * (i + 1)); c.fillStyle = col; roundRect(c, bx, by, s * 0.3, s * h * 0.9, 3); c.fill(); c.strokeStyle = INK; c.lineWidth = 2; c.stroke(); }); const arr = (x, y0, y1) => { const k = (t * 0.9) % 1, [ax, ay] = P(x, y0 + (y1 - y0) * k); c.fillStyle = '#e53935'; c.beginPath(); c.moveTo(ax - s * 0.03, ay - s * 0.03); c.lineTo(ax + s * 0.03, ay - s * 0.03); c.lineTo(ax, ay + s * 0.02); c.closePath(); c.fill(); }; arr(0.215, 0.42, 0.86); arr(1.185, 0.42, 0.86); } },
+ { id: 'ghe', n: 'Cái ghế', e: '🪑', ar: 0.9, test: '🧸 Ngồi thử', done: 'Gấu bông ngồi lên rồi, ghế thật vững!', fw: 'đường đi của sức nặng',
+   parts: [
+    { id: 'mat', n: 'Mặt ghế', p: 15000, f: 'Mặt ghế để ngồi lên.', g: [['r', 0.2, 0.5, 0.5, 0.07, '#ffb74d', 0.02]] },
+    { id: 'chant', n: 'Chân ghế trước', p: 6000, f: 'Chân ghế đỡ mặt ghế, truyền sức nặng xuống sàn.', req: ['mat'], g: [['r', 0.62, 0.57, 0.06, 0.38, '#8d6e63', 0.02]] },
+    { id: 'chans', n: 'Chân ghế sau', p: 6000, f: 'Chân ghế đỡ mặt ghế, truyền sức nặng xuống sàn.', req: ['mat'], g: [['r', 0.22, 0.57, 0.06, 0.38, '#8d6e63', 0.02]] },
+    { id: 'tua', n: 'Tựa lưng', p: 10000, f: 'Tựa lưng đỡ lưng để ngồi thẳng, không mỏi.', req: ['chans'], why: 'Tựa lưng gắn nối lên trên chân ghế sau.', g: [['r', 0.21, 0.1, 0.06, 0.4, '#8d6e63', 0.02], ['r', 0.15, 0.13, 0.16, 0.2, '#ffa726', 0.04]] },
+    { id: 'giang', n: 'Thanh giằng', p: 3000, f: 'Thanh giằng nối các chân ghế, giữ ghế không lung lay.', req: ['chant', 'chans'], why: 'Thanh giằng nối chân trước với chân sau, nên phải có đủ hai chân trước.', g: [['r', 0.28, 0.8, 0.34, 0.035, '#a1887f', 0.01]] },
+    { id: 'dem', n: 'Đệm ngồi', p: 8000, f: 'Đệm êm giúp ngồi lâu không bị đau.', req: ['mat'], g: [['r', 0.29, 0.45, 0.4, 0.06, '#ef5350', 0.03]] },
+    { id: 'oc', n: 'Bộ ốc vít', p: 2000, f: 'Ốc vít giữ chặt chân ghế vào mặt ghế.', req: ['chant', 'chans'], why: 'Phải đặt chân ghế vào trước rồi mới vặn ốc vít.', hp: [0.25, 0.535], g: [['c', 0.25, 0.535, 0.015, '#9e9e9e'], ['c', 0.65, 0.535, 0.015, '#9e9e9e']] }],
+   flow: [['dem', 'Người ngồi lên, đệm êm đỡ người.'], ['mat', 'Mặt ghế nhận sức nặng của người ngồi.'], ['oc', 'Ốc vít giữ chặt mặt ghế với chân ghế.'], ['chant', 'Các chân ghế đỡ sức nặng xuống sàn nhà.']],
+   q: ['Ngồi ghế thế nào cho đúng?', ['Ngồi thẳng lưng, dựa vào tựa lưng', 'Ngả ghế ra sau, chỉ chống hai chân ghế', 'Đứng lên mặt ghế để với đồ'], 'Ngả ghế hay đứng lên ghế rất dễ ngã. Ngồi thẳng lưng và dựa vào tựa lưng là an toàn nhất.'],
+   miss: { chant: 'Ngồi xuống là ghế chúi về phía trước.', tua: 'Ngồi mà không có chỗ dựa lưng.', dem: 'Ngồi lâu thấy mặt ghế cứng, đau.', giang: 'Ghế lung lay, kêu cót két.' },
+   fx(c, t, P, s) { c.fillStyle = '#000'; c.font = EMO(s * 0.26); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('🧸', ...P(0.47, 0.33)); const arr = (x, y0, y1) => { const k = (t * 0.9) % 1, [ax, ay] = P(x, y0 + (y1 - y0) * k); c.fillStyle = '#e53935'; c.beginPath(); c.moveTo(ax - s * 0.03, ay - s * 0.03); c.lineTo(ax + s * 0.03, ay - s * 0.03); c.lineTo(ax, ay + s * 0.02); c.closePath(); c.fill(); }; arr(0.25, 0.6, 0.9); arr(0.65, 0.6, 0.9); } },
+ { id: 'gia', n: 'Giá sách', e: '📚', ar: 0.8, test: '📚 Xếp sách thử', done: 'Giá sách đứng vững, xếp được nhiều sách!', fw: 'đường đi của sức nặng',
+   parts: [
+    { id: 'hong1', n: 'Tấm hông trái', p: 12000, f: 'Tấm hông đứng thẳng, đỡ các đợt giá.', g: [['r', 0.1, 0.05, 0.06, 0.9, '#8d6e63', 0.01]] },
+    { id: 'hong2', n: 'Tấm hông phải', p: 12000, f: 'Tấm hông đứng thẳng, đỡ các đợt giá.', g: [['r', 0.64, 0.05, 0.06, 0.9, '#8d6e63', 0.01]] },
+    { id: 'hau', n: 'Tấm hậu', p: 10000, f: 'Tấm hậu che phía sau, giữ cho giá vuông vức không bị xiêu.', req: ['hong1', 'hong2'], why: 'Tấm hậu nối hai tấm hông, nên phải có đủ hai tấm hông trước.', g: [['r', 0.16, 0.06, 0.48, 0.87, '#d7ccc8', 0.01]] },
+    { id: 'dot1', n: 'Đợt giá trên', p: 6000, f: 'Đợt giá là tấm ngang để đặt sách.', req: ['hong1', 'hong2'], why: 'Đợt giá gác lên hai tấm hông.', g: [['r', 0.16, 0.32, 0.48, 0.04, '#a1887f', 0.01]] },
+    { id: 'dot2', n: 'Đợt giá giữa', p: 6000, f: 'Đợt giá là tấm ngang để đặt sách.', req: ['hong1', 'hong2'], why: 'Đợt giá gác lên hai tấm hông.', g: [['r', 0.16, 0.6, 0.48, 0.04, '#a1887f', 0.01]] },
+    { id: 'day', n: 'Tấm đáy', p: 6000, f: 'Tấm đáy đỡ hàng sách dưới cùng.', req: ['hong1', 'hong2'], why: 'Tấm đáy gác lên hai tấm hông.', g: [['r', 0.16, 0.88, 0.48, 0.05, '#a1887f', 0.01]] },
+    { id: 'noc', n: 'Nóc giá', p: 6000, f: 'Nóc giá đậy phía trên, giữ hai tấm hông chắc chắn.', req: ['hong1', 'hong2'], why: 'Nóc giá đậy lên đầu hai tấm hông.', g: [['r', 0.07, 0.02, 0.66, 0.05, '#6d4c41', 0.01]] }],
+   flow: [['dot1', 'Sách đặt lên đợt giá, đè xuống.'], ['hong1', 'Đợt giá tựa vào hai tấm hông, tấm hông đỡ sức nặng xuống sàn.'], ['hau', 'Tấm hậu giữ cho giá vuông vức, không bị xiêu vẹo.']],
+   q: ['Nên xếp sách nặng ở đâu trên giá?', ['Ở đợt dưới cùng', 'Ở trên nóc giá', 'Chồng cao ở đợt trên cùng'], 'Đồ nặng để dưới thấp thì giá vững, không bị đổ.'],
+   miss: { hau: 'Giá xiêu vẹo, đẩy nhẹ là nghiêng sang một bên.', dot1: 'Không có chỗ đặt sách ở tầng trên.', hong2: 'Đặt sách lên là các đợt giá sụp xuống một bên.', day: 'Hàng sách dưới cùng rơi xuống sàn.' },
+   fx(c, t, P, s) { const COL = ['#e53935', '#1e88e5', '#fdd835', '#43a047', '#8e24aa', '#fb8c00']; [[0.32, 0.18], [0.6, 0.2], [0.88, 0.22]].forEach(([y, h], r) => { let x = 0.18; for (let i = 0; i < 6; i++) { const w = 0.05 + ((i * 7 + r) % 3) * 0.012, hh = h * (0.75 + ((i + r) % 3) * 0.1), [bx, by] = P(x, y - hh); c.fillStyle = COL[(i + r * 2) % 6]; c.fillRect(bx, by, w * s, hh * s); c.strokeStyle = INK; c.lineWidth = 1.5; c.strokeRect(bx, by, w * s, hh * s); x += w + 0.01; if (x > 0.58) break; } }); } },
+ { id: 'tu', n: 'Tủ quần áo', e: '🚪', ar: 1.1, test: '🚪 Mở tủ cất đồ', done: 'Cánh tủ mở ra đóng vào được, quần áo gọn gàng!', fw: 'cách mở tủ và cất quần áo',
+   parts: [
+    { id: 'than', n: 'Thân tủ', p: 40000, f: 'Thân tủ là cái hộp lớn chứa quần áo.', g: [['r', 0.3, 0.08, 0.7, 0.82, '#ffcc80', 0.02], ['r', 0.34, 0.12, 0.62, 0.74, '#ffe0b2', 0.01]] },
+    { id: 'thanh', n: 'Thanh treo đồ', p: 5000, f: 'Thanh treo để móc mắc áo lên.', req: ['than'], g: [['l', [[0.36, 0.22], [0.94, 0.22]], '#9e9e9e', 0.02]] },
+    { id: 'ngan', n: 'Ngăn kệ', p: 8000, f: 'Ngăn kệ để xếp quần áo đã gấp.', req: ['than'], g: [['r', 0.34, 0.6, 0.62, 0.04, '#d7a86e', 0.01]] },
+    { id: 'banle', n: 'Bản lề', p: 3000, f: 'Bản lề xoay được, giúp cánh tủ mở ra đóng vào.', req: ['than'], hp: [0.325, 0.23], g: [['r', 0.305, 0.2, 0.04, 0.06, '#757575', 0.01], ['r', 0.305, 0.72, 0.04, 0.06, '#757575', 0.01]] },
+    { id: 'canh', n: 'Cánh tủ', p: 20000, f: 'Cánh tủ đóng lại che bụi cho quần áo.', req: ['banle'], why: 'Cánh tủ gắn vào bản lề, nên phải lắp bản lề trước.', g: [['p', [[0.3, 0.08], [0.06, 0.16], [0.06, 0.82], [0.3, 0.9]], '#ffb74d']] },
+    { id: 'tay', n: 'Tay nắm', p: 2000, f: 'Tay nắm để cầm kéo cánh tủ.', req: ['canh'], why: 'Tay nắm gắn trên cánh tủ.', g: [['r', 0.1, 0.44, 0.03, 0.1, '#5d4037', 0.01]] },
+    { id: 'chan', n: 'Chân tủ', p: 6000, f: 'Chân tủ nâng tủ lên khỏi nền nhà để tránh ẩm.', req: ['than'], hp: [0.37, 0.93], g: [['r', 0.34, 0.9, 0.06, 0.07, '#6d4c41', 0.01], ['r', 0.9, 0.9, 0.06, 0.07, '#6d4c41', 0.01]] }],
+   flow: [['tay', 'Cầm tay nắm kéo ra.'], ['banle', 'Bản lề xoay, cánh tủ mở ra.'], ['thanh', 'Treo áo lên thanh treo bằng mắc áo.'], ['ngan', 'Quần áo đã gấp xếp lên ngăn kệ.']],
+   q: ['Bản lề giúp cánh tủ làm gì?', ['Xoay để mở ra, đóng vào', 'Khóa tủ lại', 'Làm tủ cao hơn'], 'Bản lề nối cánh tủ với thân tủ và xoay được, nên cánh tủ mở ra đóng vào dễ dàng.'],
+   miss: { banle: 'Cánh tủ không gắn được vào thân, cứ rơi ra.', thanh: 'Không có chỗ treo áo, quần áo nhàu hết.', tay: 'Cánh tủ đóng chặt mà không có chỗ cầm để kéo ra.', chan: 'Tủ đặt sát nền nhà ẩm, đáy tủ bị mốc.' },
+   fx(c, t, P, s) { ['#e53935', '#1e88e5', '#43a047', '#fdd835'].forEach((col, i) => { const x = 0.44 + i * 0.13, sw = Math.sin(t * 2 + i) * 0.01; c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.moveTo(...P(x, 0.22)); c.lineTo(...P(x + sw, 0.26)); c.stroke(); c.fillStyle = col; c.beginPath(); c.moveTo(...P(x - 0.05 + sw, 0.27)); c.lineTo(...P(x + 0.05 + sw, 0.27)); c.lineTo(...P(x + 0.045 + sw, 0.5)); c.lineTo(...P(x - 0.045 + sw, 0.5)); c.closePath(); c.fill(); c.stroke(); }); ['#8e24aa', '#fb8c00', '#00acc1'].forEach((col, i) => { const [bx, by] = P(0.4 + i * 0.18, 0.53); c.fillStyle = col; roundRect(c, bx, by, s * 0.15, s * 0.07, 3); c.fill(); c.strokeStyle = INK; c.lineWidth = 1.5; c.stroke(); }); } },
+ { id: 'bongro', n: 'Khung bóng rổ', e: '🏀', ar: 1.0, test: '🏀 Ném thử', done: 'Vào rổ rồi! Khung đứng vững khi bóng đập vào.', fw: 'đường đi của quả bóng',
+   parts: [
+    { id: 'de', n: 'Đế khung', p: 20000, f: 'Đế rộng và nặng giữ cả khung đứng vững.', g: [['r', 0.1, 0.86, 0.42, 0.1, '#455a64', 0.03]] },
+    { id: 'cot', n: 'Cột khung', p: 15000, f: 'Cột đưa bảng rổ lên thật cao.', req: ['de'], g: [['r', 0.27, 0.2, 0.06, 0.66, '#78909c', 0.01]] },
+    { id: 'bang', n: 'Bảng rổ', p: 15000, f: 'Bảng rổ để bóng đập vào rồi bật xuống vòng rổ.', req: ['cot'], why: 'Bảng rổ gắn lên đầu cột.', g: [['r', 0.33, 0.12, 0.44, 0.3, '#ffffff', 0.01], ['r', 0.5, 0.25, 0.2, 0.13, '#ffffff', 0.005]] },
+    { id: 'vong', n: 'Vòng rổ', p: 8000, f: 'Vòng rổ là cái đích, bóng lọt qua vòng là ghi điểm.', req: ['bang'], why: 'Vòng rổ gắn vào bảng rổ.', hp: [0.6, 0.455], g: [['l', [[0.720, 0.430], [0.711, 0.440], [0.685, 0.448], [0.646, 0.453], [0.600, 0.455], [0.554, 0.453], [0.515, 0.448], [0.489, 0.440], [0.480, 0.430], [0.489, 0.420], [0.515, 0.412], [0.554, 0.407], [0.600, 0.405], [0.646, 0.407], [0.685, 0.412], [0.711, 0.420], [0.720, 0.430]], '#ff5722', 0.018]] },
+    { id: 'luoi', n: 'Lưới rổ', p: 4000, f: 'Lưới giữ bóng chậm lại một chút để biết bóng đã vào rổ.', req: ['vong'], why: 'Lưới treo dưới vòng rổ.', hp: [0.6, 0.53], g: [['l', [[0.49, 0.44], [0.53, 0.56], [0.57, 0.45], [0.61, 0.56], [0.65, 0.45], [0.68, 0.56], [0.71, 0.44]], '#eceff1', 0.008], ['l', [[0.53, 0.56], [0.68, 0.56]], '#eceff1', 0.008]] },
+    { id: 'cat', n: 'Túi cát chặn đế', p: 5000, f: 'Túi cát làm đế thật nặng, khung không bị đổ.', req: ['de'], g: [['r', 0.36, 0.79, 0.13, 0.07, '#bcaaa4', 0.02]] }],
+   flow: [['bang', 'Bóng ném đập vào bảng rổ rồi bật xuống.'], ['vong', 'Bóng rơi lọt qua vòng rổ.'], ['luoi', 'Lưới giữ bóng chậm lại rồi cho bóng rơi xuống.'], ['cat', 'Túi cát làm đế nặng, khung không bị đổ khi bóng đập vào.']],
+   q: ['Vì sao đế khung bóng rổ phải thật nặng?', ['Để khung không bị đổ khi bóng đập vào', 'Để bóng nảy cao hơn', 'Để dễ mang đi chỗ khác'], 'Khung cao, bóng đập vào bảng rất mạnh. Đế nặng giữ khung đứng vững, không đổ vào người chơi.'],
+   miss: { cat: 'Ném bóng trúng bảng là cả khung chao đảo, suýt đổ.', luoi: 'Bóng lọt qua vòng rơi vụt xuống, khó biết là đã vào rổ.', vong: 'Bóng đập bảng rơi xuống mà không có đích để ném vào.', cot: 'Bảng rổ không có chỗ gắn lên cao.' },
+   fx(c, t, P, s) { const k = (t * 0.55) % 1; let x, y; if (k < 0.5) { const u = k / 0.5; x = (1 - u) * (1 - u) * 0.95 + 2 * u * (1 - u) * 0.85 + u * u * 0.6; y = (1 - u) * (1 - u) * 0.9 + 2 * u * (1 - u) * 0.0 + u * u * 0.3; } else { const u = (k - 0.5) / 0.5; x = 0.6; y = 0.32 + u * 0.55; } c.fillStyle = '#000'; c.font = EMO(s * 0.09); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('🏀', ...P(x, y)); } }
 ];
-const LEVELS = [...OBJ.map((o, i) => ({ k: 'make', o: i, name: o.n })), { k: 'fix', from: [0, 1, 2, 3, 8, 11], name: 'Sửa đồ hỏng 1' }, { k: 'fix', from: [4, 5, 6, 7, 9, 10, 12, 13], name: 'Sửa đồ hỏng 2' }, { k: 'fix', from: OBJ.map((o, i) => i), name: 'Sửa đồ hỏng 3' }, { k: 'fix', from: OBJ.map((o, i) => i), name: 'Sửa đồ hỏng 4' }];
+const LEVELS = [...OBJ.map((o, i) => ({ k: 'make', o: i, name: o.n })), { k: 'fix', from: [0, 1, 2, 3, 8, 11, 14, 15], name: 'Sửa đồ hỏng 1' }, { k: 'fix', from: [4, 5, 6, 7, 9, 10, 12, 13, 16, 17, 18], name: 'Sửa đồ hỏng 2' }, { k: 'fix', from: OBJ.map((o, i) => i), name: 'Sửa đồ hỏng 3' }, { k: 'fix', from: OBJ.map((o, i) => i), name: 'Sửa đồ hỏng 4' }];
 const NOTE = [[50000, '#f48fb1'], [20000, '#81d4fa'], [10000, '#ffe082'], [5000, '#b39ddb'], [2000, '#bcaaa4'], [1000, '#c5e1a5']];
 const toNotes = v => { const out = []; for (const [n] of NOTE) while (v >= n) { out.push(n); v -= n; } return out; };
 
 let LV = 0, L = null, O = null, S = {}, miss = 0, won = false, startT = 0, banner = null, parts = [], drag = null, land = true, PR = { x: 0, y: 0, w: 0, h: 0 }, wait = 0, runT = 0;
 const prog = loadLS('xlrn_prog', { stars: {}, best: {} });
-const xlShift = from => { for (const k of ['stars', 'best']) { const o = prog[k] || {}, n = {}; for (const i in o) n[+i >= from ? +i + 3 : +i] = o[i]; prog[k] = n; } };
-if (!prog.v) { xlShift(8); prog.v = 2; } if (prog.v === 2) { xlShift(11); prog.v = 3; saveLS('xlrn_prog', prog); }
+const xlShift = (from, d) => { for (const k of ['stars', 'best']) { const o = prog[k] || {}, n = {}; for (const i in o) n[+i >= from ? +i + (d || 3) : +i] = o[i]; prog[k] = n; } };
+if (!prog.v) { xlShift(8); prog.v = 2; } if (prog.v === 2) { xlShift(11); prog.v = 3; } if (prog.v === 3) { xlShift(14, 5); prog.v = 4; saveLS('xlrn_prog', prog); }
 const unlocked = i => kitUnlocked(prog.stars, i);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const partOf = id => O.parts.find(p => p.id === id);
@@ -867,7 +930,7 @@ function buildDrop(p, x, y) { const b = bbox(p), [cx, cy] = P(b.x + b.w / 2, b.y
   const miss2 = (p.req || []).filter(r => !S.placed.has(r)); if (miss2.length) { bad(`Chưa lắp được ${p.n}: phải lắp ${miss2.map(r => partOf(r).n.toLowerCase()).join(' và ')} trước. ${p.why || ''}`); return false; }
   if (Math.hypot(x - cx, y - cy) > tol) { toast('💡 Thả ' + p.n.toLowerCase() + ' vào chỗ có hình nét đứt giống nó.', 2600); return false; }
   S.placed.add(p.id); sfx.snap(); burst(cx, cy); toast(`🔧 <b>${p.n}</b>: ${p.f}`, 3500); if (window.FX) FX.progress(S.placed.size);
-  if (S.placed.size >= O.parts.length) { good(`Lắp xong ${O.n.toLowerCase()}! Bấm nút ${O.test} xem nó chạy nhé.`, 4000); setPh('test'); } else layout(); updHud(); return true; }
+  if (S.placed.size >= O.parts.length) { good(`Lắp xong ${O.n.toLowerCase()}! Bấm nút ${O.test} để thử nhé.`, 4000); setPh('test'); } else layout(); updHud(); return true; }
 function segD(px, py, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy || 1e-9, k = clamp(((px - a[0]) * dx + (py - a[1]) * dy) / L2, 0, 1); return Math.hypot(px - a[0] - k * dx, py - a[1] - k * dy); }
 function primD(g, x, y) { const k = g[0];
   if (k === 'r') return Math.hypot(Math.max(g[1] - x, 0, x - g[1] - g[3]), Math.max(g[2] - y, 0, y - g[2] - g[4]));
@@ -899,7 +962,7 @@ function winCard() { const secs = Math.round((performance.now() - startT) / 1000
 function down(x, y) { if (app !== 'play' || !L || won || wait) return; const ph = S.ph;
   if (ph === 'shop') return shopTap(x, y); if (ph === 'pay') return payTap(x, y);
   if (ph === 'build') { const it = S.tray.find(q => inR(q.r, x, y)); if (it) { drag = { p: it.p, x, y, sx: x, sy: y }; } return; }
-  if (ph === 'test') { const b = S.btns.find(b => b.test && inR(b, x, y)); if (b) { runT = 0.01; sfx.boot(); toast(`🎉 ${O.n} chạy rồi! Giờ chạm lần lượt các bộ phận theo ${O.fw}.`, 4500); setPh('flow'); } return; }
+  if (ph === 'test') { const b = S.btns.find(b => b.test && inR(b, x, y)); if (b) { runT = 0.01; sfx.boot(); toast(`🎉 ${O.done || O.n + ' chạy rồi!'} Giờ chạm lần lượt các bộ phận theo ${O.fw}.`, 4500); setPh('flow'); } return; }
   if (ph === 'flow') return flowTap(x, y); if (ph === 'quiz') return quizTap(x, y); if (ph === 'fix') return fixTap(x, y); }
 function move(x, y) { if (drag) { drag.x = x; drag.y = y; } }
 function up(x, y) { if (!drag) return; const d = drag; drag = null; if (Math.hypot(d.x - d.sx, d.y - d.sy) < 8) { toast(`🔎 <b>${d.p.n}</b>: ${d.p.f} Kéo nó vào chỗ nét đứt.`, 3500); return; } buildDrop(d.p, d.x, d.y); }
@@ -935,7 +998,7 @@ function drawPay(c) { const R = S.payR; panel(c, R.x, R.y, R.w, R.h, CREAM, 16);
 function drawTray(c, t) { const TA = S.TA; for (const it of S.tray) { if (drag && drag.p === it.p) continue; const hov = inR(it.r, ptr.x, ptr.y); panel(c, it.r.x, it.r.y - (hov ? 2 : 0), it.r.w, it.r.h, CREAM, 12, 4); const fs = Math.max(13, Math.min(16, it.r.w * 0.12)); c.font = F(800, fs); const ls = wrap(c, it.p.n, it.r.w - 8).slice(0, 2), ny = it.r.y + it.r.h - 6 - ls.length * fs * 1.1; drawPartIn(c, it.p, { x: it.r.x + 6, y: it.r.y + 5, w: it.r.w - 12, h: Math.max(16, ny - it.r.y - 7) }); c.font = F(800, fs); c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'top'; ls.forEach((l, i) => c.fillText(l, it.r.x + it.r.w / 2, ny + i * fs * 1.1)); }
   if (drag) { const b = bbox(drag.p), s = S.s; c.globalAlpha = 0.9; drawPart(c, drag.p, (x, y) => [drag.x + (x - b.x - b.w / 2) * s, drag.y + (y - b.y - b.h / 2) * s], s, false, 0, false); c.globalAlpha = 1; } }
 function prompt() { const ph = S.ph; if (L.k === 'fix') { const R = S.rounds[S.ri]; return S.fixed ? `Sửa xong ${O.n.toLowerCase()}!` : `${O.e} ${OBJ[R.oi].miss[R.mid]} Thiếu bộ phận nào?`; }
-  return { shop: `Mua đủ bộ phận để lắp ${O.n.toLowerCase()}. Chạm vào món cần mua.`, pay: 'Tính xem trong ví còn lại bao nhiêu tiền.', build: `Kéo từng bộ phận vào đúng chỗ nét đứt để lắp ${O.n.toLowerCase()}.`, test: `Lắp xong rồi! Bấm ${O.test} xem ${O.n.toLowerCase()} chạy.`, flow: `Chạm lần lượt các bộ phận theo ${O.fw}. (${S.flowI}/${O.flow.length})`, quiz: O.q[0] }[ph] || ''; }
+  return { shop: `Mua đủ bộ phận để lắp ${O.n.toLowerCase()}. Chạm vào món cần mua.`, pay: 'Tính xem trong ví còn lại bao nhiêu tiền.', build: `Kéo từng bộ phận vào đúng chỗ nét đứt để lắp ${O.n.toLowerCase()}.`, test: `Lắp xong rồi! Bấm ${O.test} để thử ${O.n.toLowerCase()}.`, flow: `Chạm lần lượt các bộ phận theo ${O.fw}. (${S.flowI}/${O.flow.length})`, quiz: O.q[0] }[ph] || ''; }
 function drawPrompt(c) { panel(c, PR.x, PR.y, PR.w, PR.h, CREAM, 16); c.save(); roundRect(c, PR.x, PR.y, PR.w, PR.h, 16); c.clip(); const g = c.createLinearGradient(PR.x, 0, PR.x + PR.w, 0); ['#ff7043', '#ffca28', '#66bb6a', '#29b6f6', '#ab47bc'].forEach((col, i) => g.addColorStop(i / 4, col)); c.fillStyle = g; c.fillRect(PR.x, PR.y, PR.w, 7); c.restore(); c.strokeStyle = INK; c.lineWidth = 2.5; roundRect(c, PR.x, PR.y, PR.w, PR.h, 16); c.stroke(); textBox(c, { x: PR.x, y: PR.y + 3, w: PR.w, h: PR.h }, prompt(), land ? 19 : 16, INK, 3); }
 
 const GAME = {
@@ -953,7 +1016,7 @@ const GAME = {
   menu() { let c0 = 0; while (c0 < LEVELS.length - 1 && prog.stars[c0]) c0++; GAME.sel = c0;
     showCard(`<h1>🏭 XƯỞNG LẮP RÁP NHÍ</h1><p class="sub">Đi cửa hàng mua bộ phận, về xưởng lắp ráp đồ vật, bấm thử và tìm hiểu cách hoạt động</p>
       <div class="lv">${LEVELS.map((L2, i) => `<div class="${unlocked(i) ? '' : 'lock'} ${i === c0 ? 'cur' : ''}" data-act="lv" data-i="${i}" title="${L2.name}">${unlocked(i) ? (L2.k === 'make' ? OBJ[L2.o].e : '🔧') : '🔒'}<small>${'★'.repeat(prog.stars[i] || 0) || '&nbsp;'}</small></div>`).join('')}</div>${menuButtons()}
-      <ul class="how"><li>Màn 1–14: đèn pin, quạt điện, xe đạp, cái ô, đèn học, đồng hồ treo tường, bút bi bấm, ấm siêu tốc, máy sấy tóc, ô tô đồ chơi chạy pin, chuông cửa, nồi cơm điện, máy bơm nước, đèn năng lượng mặt trời.</li><li>🛒 Nhìn bản vẽ, mua đúng bộ phận, tính tiền còn lại trong ví. 🔧 Kéo bộ phận vào đúng chỗ, đúng thứ tự. ⚡ Bấm thử rồi chạm theo đường đi của điện hoặc của lực.</li><li>🔧 Màn 15–18: sửa đồ hỏng, tìm bộ phận bị thiếu.</li></ul>`); },
+      <ul class="how"><li>Màn 1–19: đèn pin, quạt điện, xe đạp, cái ô, đèn học, đồng hồ treo tường, bút bi bấm, ấm siêu tốc, máy sấy tóc, ô tô đồ chơi chạy pin, chuông cửa, nồi cơm điện, máy bơm nước, đèn năng lượng mặt trời, bàn học, cái ghế, giá sách, tủ quần áo, khung bóng rổ.</li><li>🛒 Nhìn bản vẽ, mua đúng bộ phận, tính tiền còn lại trong ví. 🔧 Kéo bộ phận vào đúng chỗ, đúng thứ tự. ⚡ Bấm thử rồi chạm theo đường đi của điện hoặc của lực.</li><li>🔧 Màn 20–23: sửa đồ hỏng, tìm bộ phận bị thiếu.</li></ul>`); },
   action(act, el) { if (act === 'lv') { const i = +el.dataset.i; if (!unlocked(i)) return; GAME.sel = i; card.querySelectorAll('.lv div').forEach(d => d.classList.toggle('cur', +d.dataset.i === i)); return; }
     if (act === 'next') { app = 'play'; hideCard(); return loadLevel(LV + 1); } if (act === 'replay') { app = 'play'; hideCard(); return loadLevel(LV); } },
   pauseExtra() { return '<button class="btn ghost" data-act="replay">↺ Chơi lại màn</button>'; },
