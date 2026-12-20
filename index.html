@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="77c1c2ed6ee5">
+<meta name="build" content="8b369960aac6">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#ffca28">
 <title>Xưởng Lắp Ráp Nhí – Mua Bộ Phận, Lắp Đồ Vật, Hiểu Cách Hoạt Động</title>
@@ -742,15 +742,56 @@ const OBJ = [
    flow: [['nut', 'Bấm nút, mạch điện nối kín.'], ['day', 'Điện từ pin chạy theo dây tới hộp chuông.'], ['ncham', 'Nam châm điện có điện thì hút búa gõ.'], ['bua', 'Búa gõ đập vào chuông.'], ['chuong', 'Chuông rung lên, kêu reng reng.']],
    q: ['Thả tay khỏi nút bấm thì chuông thế nào?', ['Chuông ngừng kêu', 'Chuông kêu to hơn', 'Chuông kêu mãi không dừng'], 'Thả nút thì mạch điện bị hở, nam châm hết hút, búa không gõ nữa nên chuông im.'],
    miss: { bua: 'Bấm nút nghe tách tách trong hộp mà chuông không kêu.', pin: 'Bấm nút mà chuông im lặng hoàn toàn, không có điện.', day: 'Bấm nút ngoài cửa mà điện không chạy tới hộp chuông.', chuong: 'Bấm nút thấy búa đập qua đập lại mà không có tiếng reng.' },
-   fx(c, t, P, s) { c.strokeStyle = '#ff7043'; c.lineWidth = Math.max(2, s * 0.012); c.lineCap = 'round'; const [x, y] = P(0.93, 0.38); for (let i = 0; i < 3; i++) { const k = (t * 1.6 + i / 3) % 1, r = s * (0.16 + k * 0.12); c.globalAlpha = 1 - k; c.beginPath(); c.arc(x, y, r, -0.6, 0.6); c.stroke(); c.beginPath(); c.arc(x, y, r, Math.PI - 0.6, Math.PI + 0.6); c.stroke(); } c.globalAlpha = 1; } }
+   fx(c, t, P, s) { c.strokeStyle = '#ff7043'; c.lineWidth = Math.max(2, s * 0.012); c.lineCap = 'round'; const [x, y] = P(0.93, 0.38); for (let i = 0; i < 3; i++) { const k = (t * 1.6 + i / 3) % 1, r = s * (0.16 + k * 0.12); c.globalAlpha = 1 - k; c.beginPath(); c.arc(x, y, r, -0.6, 0.6); c.stroke(); c.beginPath(); c.arc(x, y, r, Math.PI - 0.6, Math.PI + 0.6); c.stroke(); } c.globalAlpha = 1; } },
+ { id: 'noi', n: 'Nồi cơm điện', e: '🍚', ar: 1.0, test: '🍚 Bấm nấu', fw: 'đường đi của điện và hơi nóng',
+   parts: [
+    { id: 'vo', n: 'Vỏ nồi', p: 25000, f: 'Vỏ ngoài giữ nhiệt, bên trong chứa mâm nhiệt và lòng nồi.', g: [['p', [[0.18, 0.88], [0.15, 0.4], [0.85, 0.4], [0.82, 0.88]], '#eceff1'], ['r', 0.15, 0.86, 0.7, 0.06, '#b0bec5', 0.02]] },
+    { id: 'mam', n: 'Mâm nhiệt', p: 15000, f: 'Mâm nhiệt ở đáy nồi nóng lên khi có điện chạy qua.', req: ['vo'], g: [['r', 0.27, 0.73, 0.46, 0.05, '#ff7043', 0.02]] },
+    { id: 'long', n: 'Lòng nồi', p: 15000, f: 'Lòng nồi đựng gạo và nước, đặt ngay trên mâm nhiệt.', req: ['mam'], why: 'Lòng nồi đặt lên trên mâm nhiệt, nên phải lắp mâm nhiệt trước.', g: [['r', 0.25, 0.44, 0.5, 0.28, '#cfd8dc', 0.04], ['r', 0.29, 0.57, 0.42, 0.12, '#fff8e1', 0.03]] },
+    { id: 'nap', n: 'Nắp nồi', p: 10000, f: 'Nắp đậy kín giữ hơi nóng để cơm chín đều.', req: ['long'], why: 'Cho lòng nồi vào trước rồi mới đậy nắp.', g: [['p', [[0.13, 0.41], [0.25, 0.26], [0.75, 0.26], [0.87, 0.41]], '#f48fb1'], ['c', 0.42, 0.25, 0.03, '#ad1457']] },
+    { id: 'van', n: 'Van thoát hơi', p: 2000, f: 'Van cho hơi nước thừa thoát ra ngoài.', req: ['nap'], why: 'Van thoát hơi gắn trên nắp nồi.', g: [['r', 0.58, 0.27, 0.08, 0.05, '#616161', 0.015]] },
+    { id: 'nut', n: 'Nút nấu', p: 4000, f: 'Bấm nút nấu để điện chạy vào mâm nhiệt.', req: ['vo'], g: [['r', 0.6, 0.8, 0.12, 0.05, '#43a047', 0.015]] },
+    { id: 'day', n: 'Dây và phích cắm', p: 5000, f: 'Phích cắm vào ổ điện, dây đưa điện vào nồi.', req: ['vo'], hp: [0.945, 0.9], g: [['l', [[0.82, 0.8], [0.94, 0.84], [0.95, 0.94]], '#212121', 0.02], ['r', 0.91, 0.93, 0.08, 0.06, '#424242', 0.01]] }],
+   flow: [['day', 'Phích cắm vào ổ, điện chạy theo dây vào nồi.'], ['nut', 'Bấm nút nấu, điện chạy tới mâm nhiệt.'], ['mam', 'Mâm nhiệt nóng lên.'], ['long', 'Nước trong lòng nồi sôi, gạo chín thành cơm.'], ['van', 'Hơi nước thừa thoát ra qua van.']],
+   q: ['Vì sao không được đưa tay hay úp mặt lên van thoát hơi khi nồi đang nấu?', ['Hơi nước rất nóng, có thể bị bỏng', 'Cơm sẽ bị sống', 'Nồi sẽ tự tắt'], 'Hơi nước thoát ra từ van rất nóng, chạm vào sẽ bị bỏng.'],
+   miss: { mam: 'Bấm nút nấu, đợi mãi mà gạo vẫn sống, nồi không nóng lên.', van: 'Hơi nước không có lối thoát, nắp nồi kêu lạch cạch.', long: 'Không có chỗ để cho gạo và nước vào nấu.', day: 'Bấm nút nấu mà nồi không có điện.' },
+   fx(c, t, P, s) { c.fillStyle = 'rgba(255,255,255,0.92)'; for (let i = 0; i < 4; i++) { const k = (t * 0.8 + i / 4) % 1, [x, y] = P(0.62 + Math.sin(k * 6 + i) * 0.03, 0.25 - k * 0.22); c.globalAlpha = 1 - k; c.beginPath(); c.arc(x, y, s * (0.025 + k * 0.04), 0, TAU); c.fill(); } c.globalAlpha = 0.35 + 0.25 * Math.sin(t * 6); const [x, y] = P(0.5, 0.755); c.fillStyle = '#ff5722'; c.beginPath(); c.ellipse(x, y, s * 0.26, s * 0.04, 0, 0, TAU); c.fill(); c.globalAlpha = 1; } },
+ { id: 'bom', n: 'Máy bơm nước', e: '🚰', ar: 1.5, test: '⚡ Bật thử', fw: 'đường đi của điện và của nước',
+   parts: [
+    { id: 'be', n: 'Bể nước dưới đất', p: 15000, f: 'Bể chứa nước ở dưới thấp.', g: [['r', 0.05, 0.7, 0.45, 0.25, '#90caf9', 0.02], ['r', 0.07, 0.75, 0.41, 0.18, '#42a5f5', 0.02]] },
+    { id: 'bon', n: 'Bồn nước trên cao', p: 30000, f: 'Bồn chứa nước đặt trên cao để nước chảy xuống các vòi trong nhà.', g: [['l', [[1.06, 0.38], [1.06, 0.95]], '#757575', 0.02], ['l', [[1.36, 0.38], [1.36, 0.95]], '#757575', 0.02], ['r', 1.0, 0.08, 0.42, 0.3, '#b0bec5', 0.06]] },
+    { id: 'than', n: 'Thân máy bơm', p: 20000, f: 'Thân máy bơm chứa cánh bơm bên trong.', g: [['r', 0.62, 0.62, 0.26, 0.2, '#1e88e5', 0.05]] },
+    { id: 'dco', n: 'Động cơ bơm', p: 25000, f: 'Động cơ biến điện thành chuyển động quay.', req: ['than'], g: [['r', 0.88, 0.65, 0.13, 0.14, '#546e7a', 0.03], ['l', [[0.91, 0.67], [0.91, 0.77]], '#90a4ae', 0.008], ['l', [[0.95, 0.67], [0.95, 0.77]], '#90a4ae', 0.008]] },
+    { id: 'canh', n: 'Cánh bơm', p: 8000, f: 'Cánh bơm quay thật nhanh, hút nước vào rồi đẩy nước đi.', req: ['dco'], why: 'Cánh bơm gắn vào trục động cơ.', spin: [0.75, 0.72, 10], g: [['p', [[0.75, 0.72], [0.72, 0.65], [0.78, 0.65]], '#ffca28'], ['p', [[0.75, 0.72], [0.82, 0.74], [0.79, 0.79]], '#ffca28'], ['p', [[0.75, 0.72], [0.71, 0.79], [0.68, 0.74]], '#ffca28'], ['c', 0.75, 0.72, 0.018, '#f57f17']] },
+    { id: 'onghut', n: 'Ống hút', p: 6000, f: 'Ống hút nước từ bể dưới đất vào máy bơm.', req: ['be', 'than'], why: 'Ống hút nối bể nước với thân máy bơm.', hp: [0.45, 0.6], g: [['l', [[0.3, 0.88], [0.3, 0.6], [0.56, 0.6], [0.56, 0.72], [0.62, 0.72]], '#8d6e63', 0.03]] },
+    { id: 'ongday', n: 'Ống đẩy', p: 8000, f: 'Ống đẩy đưa nước từ máy bơm lên bồn trên cao.', req: ['than', 'bon'], why: 'Ống đẩy nối máy bơm với bồn trên cao.', hp: [0.75, 0.4], g: [['l', [[0.75, 0.62], [0.75, 0.2], [1.0, 0.2]], '#8d6e63', 0.03]] },
+    { id: 'ctac', n: 'Công tắc', p: 4000, f: 'Bật công tắc để điện chạy tới động cơ.', req: ['dco'], g: [['r', 0.9, 0.84, 0.09, 0.06, '#43a047', 0.015]] }],
+   flow: [['ctac', 'Bật công tắc, điện chạy tới động cơ.'], ['dco', 'Động cơ quay tròn.'], ['canh', 'Cánh bơm quay thật nhanh.'], ['onghut', 'Nước bị hút từ bể dưới đất vào máy bơm.'], ['ongday', 'Nước bị đẩy theo ống lên bồn trên cao.']],
+   q: ['Máy bơm nước dùng để làm gì?', ['Đưa nước từ chỗ thấp lên chỗ cao', 'Làm nước nóng lên', 'Làm sạch nước bẩn'], 'Nước tự chảy từ cao xuống thấp. Muốn đưa nước lên cao thì cần máy bơm.'],
+   miss: { canh: 'Bật máy nghe động cơ chạy mà nước không lên.', ongday: 'Máy bơm chạy, nước phun tung tóe ở máy, không lên được bồn.', onghut: 'Máy bơm chạy mà không hút được nước từ bể.', dco: 'Bật công tắc mà máy bơm im lặng, không có gì quay.' },
+   fx(c, t, P, s) { const path = [[0.75, 0.62], [0.75, 0.2], [1.0, 0.2]], L1 = 0.42, L2 = 0.25; c.fillStyle = '#1e88e5'; for (let i = 0; i < 6; i++) { const d = ((t * 0.5 + i / 6) % 1) * (L1 + L2), q = d < L1 ? [0.75, 0.62 - d] : [0.75 + (d - L1), 0.2], [x, y] = P(q[0], q[1]); c.beginPath(); c.arc(x, y, s * 0.014, 0, TAU); c.fill(); } const lv = (t * 0.06) % 0.24, [x1, y1] = P(1.03, 0.35 - lv); c.fillStyle = 'rgba(66,165,245,0.75)'; c.fillRect(x1, y1, 0.36 * s, lv * s); } },
+ { id: 'nlmt', n: 'Đèn năng lượng mặt trời', e: '☀️', ar: 1.0, test: '☀️ Thử ngày và đêm', fw: 'đường đi của điện từ ánh nắng',
+   parts: [
+    { id: 'coc', n: 'Cọc cắm', p: 5000, f: 'Cọc nhọn cắm xuống đất giữ đèn đứng vững.', g: [['l', [[0.5, 0.55], [0.5, 0.9]], '#616161', 0.04], ['p', [[0.47, 0.9], [0.53, 0.9], [0.5, 0.98]], '#616161']] },
+    { id: 'hop', n: 'Hộp đèn', p: 10000, f: 'Hộp đèn trong suốt cho ánh sáng chiếu ra ngoài.', req: ['coc'], g: [['r', 0.32, 0.3, 0.36, 0.25, '#fff8e1', 0.04]] },
+    { id: 'tam', n: 'Tấm pin mặt trời', p: 20000, f: 'Tấm pin mặt trời biến ánh nắng thành điện.', req: ['hop'], why: 'Tấm pin mặt trời gắn trên nóc hộp đèn.', g: [['r', 0.26, 0.18, 0.48, 0.1, '#283593', 0.02], ['l', [[0.38, 0.19], [0.38, 0.27]], '#7986cb', 0.006], ['l', [[0.5, 0.19], [0.5, 0.27]], '#7986cb', 0.006], ['l', [[0.62, 0.19], [0.62, 0.27]], '#7986cb', 0.006]] },
+    { id: 'pin', n: 'Pin sạc', p: 6000, f: 'Pin sạc cất điện tạo ra ban ngày để dùng vào ban đêm.', req: ['hop'], g: [['r', 0.38, 0.45, 0.24, 0.07, '#66bb6a', 0.02], ['t', '+', 0.58, 0.485, 0.06, INK]] },
+    { id: 'bong', n: 'Bóng đèn LED', p: 5000, f: 'Bóng đèn LED sáng mà rất ít tốn điện.', req: ['hop'], g: [['c', 0.5, 0.37, 0.05, '#fff176']] },
+    { id: 'cb', n: 'Cảm biến ánh sáng', p: 4000, f: 'Cảm biến biết lúc nào trời tối để tự bật đèn.', req: ['tam'], why: 'Cảm biến gắn trên tấm pin mặt trời.', g: [['c', 0.7, 0.15, 0.03, '#ff7043']] }],
+   flow: [['tam', 'Ban ngày, nắng chiếu vào tấm pin mặt trời tạo ra điện.'], ['pin', 'Điện được cất vào pin sạc.'], ['cb', 'Trời tối, cảm biến ánh sáng tự bật đèn.'], ['bong', 'Điện từ pin sạc làm bóng đèn LED sáng suốt đêm.']],
+   q: ['Ban ngày đèn năng lượng mặt trời làm gì?', ['Dùng nắng tạo ra điện, cất vào pin sạc', 'Sáng thật to', 'Hút nước từ dưới đất'], 'Ban ngày tấm pin mặt trời tạo ra điện và cất vào pin sạc, tối đến đèn dùng điện đó để sáng.'],
+   miss: { tam: 'Phơi nắng cả ngày mà tối đến đèn vẫn không sáng.', pin: 'Đèn không cất được điện, vừa tối là đèn tắt ngay.', cb: 'Đèn không biết lúc nào trời tối để tự bật lên.', bong: 'Trời tối, pin đầy điện mà không có gì sáng.' },
+   fx(c, t, P, s) { const day = Math.sin(t * 1.3) > 0, [x0, y0] = P(0, 0); if (day) { const [sx, sy] = P(0.13, 0.1); c.fillStyle = '#ffca28'; c.beginPath(); c.arc(sx, sy, s * 0.06, 0, TAU); c.fill(); c.strokeStyle = '#ffa000'; c.lineWidth = Math.max(2, s * 0.01); for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + t; c.beginPath(); c.moveTo(sx + Math.cos(a) * s * 0.08, sy + Math.sin(a) * s * 0.08); c.lineTo(sx + Math.cos(a) * s * 0.11, sy + Math.sin(a) * s * 0.11); c.stroke(); } const k = (t * 1.5) % 1, [ax, ay] = P(0.2 + k * 0.12, 0.13 + k * 0.05); c.fillStyle = '#ffa000'; c.beginPath(); c.arc(ax, ay, s * 0.015, 0, TAU); c.fill(); c.fillStyle = INK; c.font = F(800, Math.max(13, s * 0.06)); c.textAlign = 'center'; c.fillText('Ban ngày: sạc điện', ...P(0.5, 0.08)); }
+     else { c.fillStyle = 'rgba(26,35,126,0.55)'; c.save(); roundRect(c, S.OA.x, S.OA.y, S.OA.w, S.OA.h, 18); c.fill(); c.restore(); const [bx, by] = P(0.5, 0.37), g = c.createRadialGradient(bx, by, 0, bx, by, s * 0.35); g.addColorStop(0, 'rgba(255,245,157,0.95)'); g.addColorStop(1, 'rgba(255,245,157,0)'); c.fillStyle = g; c.beginPath(); c.arc(bx, by, s * 0.35, 0, TAU); c.fill(); c.fillStyle = '#fff'; c.font = F(800, Math.max(13, s * 0.06)); c.textAlign = 'center'; c.fillText('Ban đêm: đèn tự sáng', ...P(0.5, 0.08)); } } }
 ];
-const LEVELS = [...OBJ.map((o, i) => ({ k: 'make', o: i, name: o.n })), { k: 'fix', from: [0, 1, 2, 3, 8], name: 'Sửa đồ hỏng 1' }, { k: 'fix', from: [4, 5, 6, 7, 9, 10], name: 'Sửa đồ hỏng 2' }, { k: 'fix', from: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], name: 'Sửa đồ hỏng 3' }, { k: 'fix', from: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], name: 'Sửa đồ hỏng 4' }];
+const LEVELS = [...OBJ.map((o, i) => ({ k: 'make', o: i, name: o.n })), { k: 'fix', from: [0, 1, 2, 3, 8, 11], name: 'Sửa đồ hỏng 1' }, { k: 'fix', from: [4, 5, 6, 7, 9, 10, 12, 13], name: 'Sửa đồ hỏng 2' }, { k: 'fix', from: OBJ.map((o, i) => i), name: 'Sửa đồ hỏng 3' }, { k: 'fix', from: OBJ.map((o, i) => i), name: 'Sửa đồ hỏng 4' }];
 const NOTE = [[50000, '#f48fb1'], [20000, '#81d4fa'], [10000, '#ffe082'], [5000, '#b39ddb'], [2000, '#bcaaa4'], [1000, '#c5e1a5']];
 const toNotes = v => { const out = []; for (const [n] of NOTE) while (v >= n) { out.push(n); v -= n; } return out; };
 
 let LV = 0, L = null, O = null, S = {}, miss = 0, won = false, startT = 0, banner = null, parts = [], drag = null, land = true, PR = { x: 0, y: 0, w: 0, h: 0 }, wait = 0, runT = 0;
 const prog = loadLS('xlrn_prog', { stars: {}, best: {} });
-if (!prog.v) { for (const k of ['stars', 'best']) { const o = prog[k] || {}, n = {}; for (const i in o) n[+i >= 8 ? +i + 3 : +i] = o[i]; prog[k] = n; } prog.v = 2; saveLS('xlrn_prog', prog); }
+const xlShift = from => { for (const k of ['stars', 'best']) { const o = prog[k] || {}, n = {}; for (const i in o) n[+i >= from ? +i + 3 : +i] = o[i]; prog[k] = n; } };
+if (!prog.v) { xlShift(8); prog.v = 2; } if (prog.v === 2) { xlShift(11); prog.v = 3; saveLS('xlrn_prog', prog); }
 const unlocked = i => kitUnlocked(prog.stars, i);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const partOf = id => O.parts.find(p => p.id === id);
@@ -912,7 +953,7 @@ const GAME = {
   menu() { let c0 = 0; while (c0 < LEVELS.length - 1 && prog.stars[c0]) c0++; GAME.sel = c0;
     showCard(`<h1>🏭 XƯỞNG LẮP RÁP NHÍ</h1><p class="sub">Đi cửa hàng mua bộ phận, về xưởng lắp ráp đồ vật, bấm thử và tìm hiểu cách hoạt động</p>
       <div class="lv">${LEVELS.map((L2, i) => `<div class="${unlocked(i) ? '' : 'lock'} ${i === c0 ? 'cur' : ''}" data-act="lv" data-i="${i}" title="${L2.name}">${unlocked(i) ? (L2.k === 'make' ? OBJ[L2.o].e : '🔧') : '🔒'}<small>${'★'.repeat(prog.stars[i] || 0) || '&nbsp;'}</small></div>`).join('')}</div>${menuButtons()}
-      <ul class="how"><li>Màn 1–11: đèn pin, quạt điện, xe đạp, cái ô, đèn học, đồng hồ treo tường, bút bi bấm, ấm siêu tốc, máy sấy tóc, ô tô đồ chơi chạy pin, chuông cửa.</li><li>🛒 Nhìn bản vẽ, mua đúng bộ phận, tính tiền còn lại trong ví. 🔧 Kéo bộ phận vào đúng chỗ, đúng thứ tự. ⚡ Bấm thử rồi chạm theo đường đi của điện hoặc của lực.</li><li>🔧 Màn 12–15: sửa đồ hỏng, tìm bộ phận bị thiếu.</li></ul>`); },
+      <ul class="how"><li>Màn 1–14: đèn pin, quạt điện, xe đạp, cái ô, đèn học, đồng hồ treo tường, bút bi bấm, ấm siêu tốc, máy sấy tóc, ô tô đồ chơi chạy pin, chuông cửa, nồi cơm điện, máy bơm nước, đèn năng lượng mặt trời.</li><li>🛒 Nhìn bản vẽ, mua đúng bộ phận, tính tiền còn lại trong ví. 🔧 Kéo bộ phận vào đúng chỗ, đúng thứ tự. ⚡ Bấm thử rồi chạm theo đường đi của điện hoặc của lực.</li><li>🔧 Màn 15–18: sửa đồ hỏng, tìm bộ phận bị thiếu.</li></ul>`); },
   action(act, el) { if (act === 'lv') { const i = +el.dataset.i; if (!unlocked(i)) return; GAME.sel = i; card.querySelectorAll('.lv div').forEach(d => d.classList.toggle('cur', +d.dataset.i === i)); return; }
     if (act === 'next') { app = 'play'; hideCard(); return loadLevel(LV + 1); } if (act === 'replay') { app = 'play'; hideCard(); return loadLevel(LV); } },
   pauseExtra() { return '<button class="btn ghost" data-act="replay">↺ Chơi lại màn</button>'; },
