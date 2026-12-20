@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="ce5de7589d3a">
+<meta name="build" content="77c1c2ed6ee5">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#ffca28">
 <title>Xưởng Lắp Ráp Nhí – Mua Bộ Phận, Lắp Đồ Vật, Hiểu Cách Hoạt Động</title>
@@ -703,14 +703,54 @@ const OBJ = [
    flow: [['de', 'Đế điện nhận điện từ ổ cắm.'], ['ctac', 'Bật công tắc, điện chạy vào dây đun.'], ['day', 'Dây đun nóng lên.'], ['than', 'Nước trong thân ấm nóng dần rồi sôi.']],
    q: ['Vì sao không được chạm tay vào ấm đang đun?', ['Ấm rất nóng, có thể bị bỏng', 'Ấm sẽ tự tắt', 'Nước sẽ lạnh đi'], 'Nước sôi rất nóng, thân ấm và vòi cũng nóng. Chỉ cầm vào quai khi có người lớn.'],
    miss: { day: 'Bật công tắc mà nước mãi không nóng.', de: 'Bật công tắc mà ấm không có điện.', quai: 'Không có chỗ cầm, chạm vào thân ấm sẽ bị bỏng.' },
-   fx(c, t, P, s) { c.fillStyle = 'rgba(255,255,255,0.9)'; for (let i = 0; i < 6; i++) { const k = (t * 0.9 + i / 6) % 1, [x, y] = P(0.45 + (i % 3) * 0.05, 0.74 - k * 0.27); c.beginPath(); c.arc(x, y, s * 0.012 * (1 + k), 0, TAU); c.fill(); } for (let i = 0; i < 3; i++) { const k = (t * 0.7 + i / 3) % 1, [x, y] = P(0.15 - k * 0.05, 0.3 - k * 0.2); c.globalAlpha = 1 - k; c.beginPath(); c.arc(x, y, s * (0.03 + k * 0.04), 0, TAU); c.fill(); } c.globalAlpha = 1; } }
+   fx(c, t, P, s) { c.fillStyle = 'rgba(255,255,255,0.9)'; for (let i = 0; i < 6; i++) { const k = (t * 0.9 + i / 6) % 1, [x, y] = P(0.45 + (i % 3) * 0.05, 0.74 - k * 0.27); c.beginPath(); c.arc(x, y, s * 0.012 * (1 + k), 0, TAU); c.fill(); } for (let i = 0; i < 3; i++) { const k = (t * 0.7 + i / 3) % 1, [x, y] = P(0.15 - k * 0.05, 0.3 - k * 0.2); c.globalAlpha = 1 - k; c.beginPath(); c.arc(x, y, s * (0.03 + k * 0.04), 0, TAU); c.fill(); } c.globalAlpha = 1; } },
+ { id: 'say', n: 'Máy sấy tóc', e: '💨', ar: 1.3, test: '⚡ Bật thử', fw: 'đường đi của điện và của gió',
+   parts: [
+    { id: 'vo', n: 'Vỏ máy sấy', p: 20000, f: 'Vỏ nhựa cách điện, có tay cầm, bên trong chứa các bộ phận.', g: [['r', 0.12, 0.2, 0.8, 0.3, '#f06292', 0.15], ['r', 0.55, 0.44, 0.15, 0.43, '#ec407a', 0.05]] },
+    { id: 'dco', n: 'Động cơ', p: 25000, f: 'Động cơ biến điện thành chuyển động quay tròn.', req: ['vo'], g: [['r', 0.36, 0.27, 0.14, 0.16, '#546e7a', 0.04], ['c', 0.43, 0.35, 0.025, '#263238']] },
+    { id: 'canh', n: 'Cánh quạt nhỏ', p: 8000, f: 'Cánh quạt quay, hút không khí vào rồi thổi ra phía trước.', req: ['dco'], why: 'Cánh quạt gắn vào trục động cơ.', spin: [0.25, 0.35, 12], g: [['p', [[0.25, 0.35], [0.21, 0.24], [0.29, 0.24]], '#4fc3f7'], ['p', [[0.25, 0.35], [0.36, 0.38], [0.32, 0.45]], '#4fc3f7'], ['p', [[0.25, 0.35], [0.18, 0.45], [0.14, 0.38]], '#4fc3f7'], ['c', 0.25, 0.35, 0.025, '#0277bd']] },
+    { id: 'nong', n: 'Dây nóng', p: 10000, f: 'Dây nóng lên khi có điện chạy qua, làm gió thổi qua trở nên ấm.', req: ['vo'], g: [['l', [[0.55, 0.35], [0.59, 0.28], [0.63, 0.42], [0.67, 0.28], [0.71, 0.42], [0.75, 0.28], [0.79, 0.42], [0.83, 0.35]], '#ff7043', 0.016]] },
+    { id: 'luoi', n: 'Lưới đầu ra', p: 3000, f: 'Lưới che đầu máy để ngón tay không chạm vào dây nóng.', req: ['nong'], why: 'Lắp dây nóng trước rồi mới che lưới bên ngoài.', g: [['r', 0.88, 0.22, 0.06, 0.26, '#9e9e9e', 0.02], ['l', [[0.91, 0.25], [0.91, 0.45]], '#616161', 0.008]] },
+    { id: 'ctac', n: 'Công tắc', p: 4000, f: 'Bật công tắc để điện chạy vào động cơ và dây nóng.', req: ['vo'], g: [['r', 0.595, 0.54, 0.07, 0.1, '#43a047', 0.02]] },
+    { id: 'day', n: 'Dây và phích cắm', p: 5000, f: 'Phích cắm vào ổ điện, dây đưa điện vào máy.', req: ['vo'], g: [['l', [[0.625, 0.87], [0.6, 0.95], [0.32, 0.96]], '#212121', 0.02], ['r', 0.22, 0.93, 0.1, 0.06, '#424242', 0.01]] }],
+   flow: [['day', 'Phích cắm vào ổ, điện chạy theo dây vào máy.'], ['ctac', 'Bật công tắc, điện chạy tới động cơ và dây nóng.'], ['dco', 'Động cơ quay tròn.'], ['canh', 'Cánh quạt quay, thổi gió về phía trước.'], ['nong', 'Gió thổi qua dây nóng trở thành gió ấm làm khô tóc.']],
+   q: ['Vì sao không được dùng máy sấy tóc khi tay ướt hoặc ở gần chậu nước?', ['Nước dẫn điện, có thể bị điện giật', 'Tóc sẽ khô chậm hơn', 'Máy sẽ kêu to hơn'], 'Nước dẫn điện. Tay ướt chạm vào đồ dùng điện rất dễ bị điện giật, phải lau khô tay trước.'],
+   miss: { nong: 'Bật máy có gió thổi ra nhưng gió lạnh, không ấm chút nào.', canh: 'Bật máy nghe động cơ chạy mà không có gió thổi ra.', day: 'Bật công tắc mà máy không chạy vì không có điện.', luoi: 'Máy chạy được nhưng đầu máy hở, ngón tay chạm được vào dây nóng.' },
+   fx(c, t, P, s) { c.strokeStyle = 'rgba(255,112,67,0.85)'; c.lineWidth = Math.max(2, s * 0.012); c.lineCap = 'round'; for (let i = 0; i < 3; i++) { const k = (t * 1.2 + i / 3) % 1; c.globalAlpha = 1 - k; c.beginPath(); for (let j = 0; j <= 10; j++) { const [x, y] = P(0.97 + k * 0.2 + j * 0.012, 0.26 + i * 0.09 + Math.sin(j * 0.9 + t * 8) * 0.012); j ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); } c.globalAlpha = 1; const [x, y] = P(0.69, 0.35); c.fillStyle = 'rgba(255,138,101,0.35)'; c.beginPath(); c.ellipse(x, y, s * 0.16, s * 0.1, 0, 0, TAU); c.fill(); } },
+ { id: 'oto', n: 'Ô tô đồ chơi chạy pin', e: '🚗', ar: 1.6, test: '⚡ Bật thử', fw: 'đường đi của điện và của lực',
+   parts: [
+    { id: 'than', n: 'Thân xe', p: 20000, f: 'Thân xe bằng nhựa, bên trong chứa pin và động cơ.', g: [['p', [[0.15, 0.68], [0.15, 0.45], [0.45, 0.42], [0.6, 0.25], [1.05, 0.25], [1.2, 0.42], [1.45, 0.45], [1.45, 0.68]], '#ffca28'], ['r', 0.66, 0.3, 0.17, 0.11, '#b3e5fc', 0.02], ['r', 0.88, 0.3, 0.15, 0.11, '#b3e5fc', 0.02]] },
+    { id: 'bsau', n: 'Bánh xe sau', p: 5000, f: 'Bánh sau được động cơ làm quay, đẩy xe chạy tới.', req: ['than'], spin: [0.4, 0.7, 7], g: [['c', 0.4, 0.7, 0.12, '#212121'], ['c', 0.4, 0.7, 0.05, '#bdbdbd'], ['l', [[0.4, 0.6], [0.4, 0.8]], '#9e9e9e', 0.012]] },
+    { id: 'btruoc', n: 'Bánh xe trước', p: 5000, f: 'Bánh trước lăn theo khi xe chạy.', req: ['than'], spin: [1.2, 0.7, 7], g: [['c', 1.2, 0.7, 0.12, '#212121'], ['c', 1.2, 0.7, 0.05, '#bdbdbd'], ['l', [[1.2, 0.6], [1.2, 0.8]], '#9e9e9e', 0.012]] },
+    { id: 'dco', n: 'Động cơ nhỏ', p: 15000, f: 'Động cơ nhỏ biến điện từ pin thành chuyển động quay.', req: ['than'], g: [['r', 0.27, 0.45, 0.15, 0.1, '#546e7a', 0.03], ['c', 0.42, 0.5, 0.015, '#263238']] },
+    { id: 'rang', n: 'Bánh răng', p: 4000, f: 'Bánh răng truyền chuyển động quay từ động cơ sang bánh sau.', req: ['dco', 'bsau'], why: 'Phải có động cơ và bánh sau thì bánh răng mới có chỗ nối.', spin: [0.5, 0.55, 5], g: [['c', 0.5, 0.55, 0.04, '#ff7043'], ['l', [[0.5, 0.55], [0.5, 0.51]], INK, 0.01]] },
+    { id: 'pin', n: 'Hộp pin', p: 6000, f: 'Hộp pin chứa điện cho xe chạy.', req: ['than'], g: [['r', 0.62, 0.5, 0.3, 0.12, '#ffb300', 0.03], ['t', '+', 0.87, 0.56, 0.08, INK]] },
+    { id: 'ctac', n: 'Công tắc', p: 3000, f: 'Bật công tắc để điện từ pin chạy tới động cơ.', req: ['pin'], why: 'Công tắc nối với hộp pin.', g: [['r', 0.98, 0.5, 0.08, 0.1, '#e53935', 0.02]] }],
+   flow: [['pin', 'Hộp pin chứa điện.'], ['ctac', 'Bật công tắc, điện chạy tới động cơ.'], ['dco', 'Động cơ nhỏ quay tròn.'], ['rang', 'Bánh răng truyền chuyển động sang bánh sau.'], ['bsau', 'Bánh sau quay, đẩy xe chạy tới.']],
+   q: ['Ô tô đồ chơi chạy chậm dần vì pin yếu. Phải làm gì?', ['Thay pin mới', 'Lau sạch bánh xe', 'Sơn lại thân xe'], 'Pin yếu thì động cơ có ít điện, quay chậm. Thay pin mới thì xe chạy khỏe lại.'],
+   miss: { pin: 'Bật công tắc mà xe đứng im, không có chút điện nào.', rang: 'Bật công tắc nghe động cơ quay ro ro mà bánh xe không quay.', dco: 'Có pin, bật công tắc mà không có gì quay cả.', bsau: 'Xe bị lệch, không chạy được vì thiếu một bánh.' },
+   fx(c, t, P, s) { c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = Math.max(2, s * 0.012); c.lineCap = 'round'; for (let i = 0; i < 3; i++) { const k = (t * 1.5 + i / 3) % 1, [x, y] = P(0.1 - k * 0.1, 0.4 + i * 0.1); c.globalAlpha = 1 - k; c.beginPath(); c.moveTo(x, y); c.lineTo(x - s * 0.1, y); c.stroke(); } c.globalAlpha = 1; } },
+ { id: 'chuong', n: 'Chuông cửa', e: '🔔', ar: 1.3, test: '👆 Bấm chuông', fw: 'đường đi của điện',
+   parts: [
+    { id: 'nut', n: 'Nút bấm ngoài cửa', p: 4000, f: 'Bấm nút thì mạch điện nối kín, thả ra thì mạch điện bị hở.', g: [['r', 0.06, 0.34, 0.17, 0.24, '#eceff1', 0.03], ['c', 0.145, 0.46, 0.05, '#e53935']] },
+    { id: 'de', n: 'Hộp chuông', p: 8000, f: 'Hộp chuông giữ nam châm điện, búa gõ và chuông.', g: [['r', 0.68, 0.18, 0.5, 0.6, '#90caf9', 0.05]] },
+    { id: 'chuong', n: 'Chuông kim loại', p: 10000, f: 'Chuông kim loại bị gõ thì rung lên, kêu reng reng.', req: ['de'], g: [['c', 0.93, 0.38, 0.13, '#ffd54f'], ['c', 0.93, 0.38, 0.03, '#ffb300']] },
+    { id: 'ncham', n: 'Nam châm điện', p: 12000, f: 'Có điện chạy qua thì nam châm điện hút búa gõ lại gần.', req: ['de'], g: [['r', 0.73, 0.62, 0.15, 0.09, '#e53935', 0.02], ['l', [[0.76, 0.62], [0.76, 0.71]], '#ffcdd2', 0.008], ['l', [[0.8, 0.62], [0.8, 0.71]], '#ffcdd2', 0.008], ['l', [[0.84, 0.62], [0.84, 0.71]], '#ffcdd2', 0.008]] },
+    { id: 'bua', n: 'Búa gõ', p: 4000, f: 'Búa gõ bị nam châm hút, đập vào chuông thật nhanh.', req: ['chuong'], why: 'Búa gõ đặt ngay cạnh chuông.', g: [['l', [[1.06, 0.7], [0.99, 0.56]], '#616161', 0.02], ['c', 0.98, 0.54, 0.028, '#424242']] },
+    { id: 'pin', n: 'Viên pin', p: 5000, f: 'Pin cung cấp điện cho chuông.', g: [['r', 0.36, 0.78, 0.26, 0.12, '#ffb300', 0.03], ['t', '+', 0.57, 0.84, 0.08, INK]] },
+    { id: 'day', n: 'Dây điện', p: 3000, f: 'Dây điện nối nút bấm, pin và chuông thành một vòng.', req: ['nut', 'de', 'pin'], why: 'Dây điện nối nút bấm, pin và hộp chuông, nên phải có đủ ba thứ đó trước.', g: [['l', [[0.23, 0.46], [0.68, 0.46]], '#1565c0', 0.012], ['l', [[0.49, 0.46], [0.49, 0.78]], '#1565c0', 0.012]] }],
+   flow: [['nut', 'Bấm nút, mạch điện nối kín.'], ['day', 'Điện từ pin chạy theo dây tới hộp chuông.'], ['ncham', 'Nam châm điện có điện thì hút búa gõ.'], ['bua', 'Búa gõ đập vào chuông.'], ['chuong', 'Chuông rung lên, kêu reng reng.']],
+   q: ['Thả tay khỏi nút bấm thì chuông thế nào?', ['Chuông ngừng kêu', 'Chuông kêu to hơn', 'Chuông kêu mãi không dừng'], 'Thả nút thì mạch điện bị hở, nam châm hết hút, búa không gõ nữa nên chuông im.'],
+   miss: { bua: 'Bấm nút nghe tách tách trong hộp mà chuông không kêu.', pin: 'Bấm nút mà chuông im lặng hoàn toàn, không có điện.', day: 'Bấm nút ngoài cửa mà điện không chạy tới hộp chuông.', chuong: 'Bấm nút thấy búa đập qua đập lại mà không có tiếng reng.' },
+   fx(c, t, P, s) { c.strokeStyle = '#ff7043'; c.lineWidth = Math.max(2, s * 0.012); c.lineCap = 'round'; const [x, y] = P(0.93, 0.38); for (let i = 0; i < 3; i++) { const k = (t * 1.6 + i / 3) % 1, r = s * (0.16 + k * 0.12); c.globalAlpha = 1 - k; c.beginPath(); c.arc(x, y, r, -0.6, 0.6); c.stroke(); c.beginPath(); c.arc(x, y, r, Math.PI - 0.6, Math.PI + 0.6); c.stroke(); } c.globalAlpha = 1; } }
 ];
-const LEVELS = [...OBJ.map((o, i) => ({ k: 'make', o: i, name: o.n })), { k: 'fix', from: [0, 1, 2, 3], name: 'Sửa đồ hỏng 1' }, { k: 'fix', from: [4, 5, 6, 7], name: 'Sửa đồ hỏng 2' }, { k: 'fix', from: [0, 1, 2, 3, 4, 5, 6, 7], name: 'Sửa đồ hỏng 3' }, { k: 'fix', from: [0, 1, 2, 3, 4, 5, 6, 7], name: 'Sửa đồ hỏng 4' }];
+const LEVELS = [...OBJ.map((o, i) => ({ k: 'make', o: i, name: o.n })), { k: 'fix', from: [0, 1, 2, 3, 8], name: 'Sửa đồ hỏng 1' }, { k: 'fix', from: [4, 5, 6, 7, 9, 10], name: 'Sửa đồ hỏng 2' }, { k: 'fix', from: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], name: 'Sửa đồ hỏng 3' }, { k: 'fix', from: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], name: 'Sửa đồ hỏng 4' }];
 const NOTE = [[50000, '#f48fb1'], [20000, '#81d4fa'], [10000, '#ffe082'], [5000, '#b39ddb'], [2000, '#bcaaa4'], [1000, '#c5e1a5']];
 const toNotes = v => { const out = []; for (const [n] of NOTE) while (v >= n) { out.push(n); v -= n; } return out; };
 
 let LV = 0, L = null, O = null, S = {}, miss = 0, won = false, startT = 0, banner = null, parts = [], drag = null, land = true, PR = { x: 0, y: 0, w: 0, h: 0 }, wait = 0, runT = 0;
 const prog = loadLS('xlrn_prog', { stars: {}, best: {} });
+if (!prog.v) { for (const k of ['stars', 'best']) { const o = prog[k] || {}, n = {}; for (const i in o) n[+i >= 8 ? +i + 3 : +i] = o[i]; prog[k] = n; } prog.v = 2; saveLS('xlrn_prog', prog); }
 const unlocked = i => kitUnlocked(prog.stars, i);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const partOf = id => O.parts.find(p => p.id === id);
@@ -872,7 +912,7 @@ const GAME = {
   menu() { let c0 = 0; while (c0 < LEVELS.length - 1 && prog.stars[c0]) c0++; GAME.sel = c0;
     showCard(`<h1>🏭 XƯỞNG LẮP RÁP NHÍ</h1><p class="sub">Đi cửa hàng mua bộ phận, về xưởng lắp ráp đồ vật, bấm thử và tìm hiểu cách hoạt động</p>
       <div class="lv">${LEVELS.map((L2, i) => `<div class="${unlocked(i) ? '' : 'lock'} ${i === c0 ? 'cur' : ''}" data-act="lv" data-i="${i}" title="${L2.name}">${unlocked(i) ? (L2.k === 'make' ? OBJ[L2.o].e : '🔧') : '🔒'}<small>${'★'.repeat(prog.stars[i] || 0) || '&nbsp;'}</small></div>`).join('')}</div>${menuButtons()}
-      <ul class="how"><li>Màn 1–8: đèn pin, quạt điện, xe đạp, cái ô, đèn học, đồng hồ treo tường, bút bi bấm, ấm siêu tốc.</li><li>🛒 Nhìn bản vẽ, mua đúng bộ phận, tính tiền còn lại trong ví. 🔧 Kéo bộ phận vào đúng chỗ, đúng thứ tự. ⚡ Bấm thử rồi chạm theo đường đi của điện hoặc của lực.</li><li>🔧 Màn 9–12: sửa đồ hỏng, tìm bộ phận bị thiếu.</li></ul>`); },
+      <ul class="how"><li>Màn 1–11: đèn pin, quạt điện, xe đạp, cái ô, đèn học, đồng hồ treo tường, bút bi bấm, ấm siêu tốc, máy sấy tóc, ô tô đồ chơi chạy pin, chuông cửa.</li><li>🛒 Nhìn bản vẽ, mua đúng bộ phận, tính tiền còn lại trong ví. 🔧 Kéo bộ phận vào đúng chỗ, đúng thứ tự. ⚡ Bấm thử rồi chạm theo đường đi của điện hoặc của lực.</li><li>🔧 Màn 12–15: sửa đồ hỏng, tìm bộ phận bị thiếu.</li></ul>`); },
   action(act, el) { if (act === 'lv') { const i = +el.dataset.i; if (!unlocked(i)) return; GAME.sel = i; card.querySelectorAll('.lv div').forEach(d => d.classList.toggle('cur', +d.dataset.i === i)); return; }
     if (act === 'next') { app = 'play'; hideCard(); return loadLevel(LV + 1); } if (act === 'replay') { app = 'play'; hideCard(); return loadLevel(LV); } },
   pauseExtra() { return '<button class="btn ghost" data-act="replay">↺ Chơi lại màn</button>'; },
