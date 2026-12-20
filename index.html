@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="a571acc927aa">
+<meta name="build" content="4a7ebc5be205">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#ffca28">
 <title>Xưởng Lắp Ráp Nhí – Mua Bộ Phận, Lắp Đồ Vật, Hiểu Cách Hoạt Động</title>
@@ -1712,7 +1712,7 @@ function ckBadges(c) { if (!S.res || !S.ck) return; const arr = S.ck.filter(k =>
   for (const k of arr) { const ok = S.res[k[0]], p = partOf(k[1]), [x, y] = P(...hpt(p)); c.fillStyle = ok ? '#43a047' : '#e53935'; c.beginPath(); c.arc(x, y, ok ? 12 : 15, 0, TAU); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 3; c.stroke(); c.fillStyle = '#fff'; c.font = F(800, ok ? 15 : 19); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(ok ? '✓' : '!', x, y + 1); } }
 function ckLines(ph) { const R = S.rounds && S.rounds[S.ri];
   if (ph === 'post') return ['✅ Kiểm tra trước khi giao cho khách', `Chọn 3 việc cần làm (${S.pn || 0}/3).`];
-  const w = ckWho(), st = `${w[0]} ${w[1]} kể: “${R.s}”`;
+  const w = ckWho(), st = `${w[0]} Khách hàng kể: “${R.s}”`;
   if (ph === 'ck') return [st].concat(S.lastR ? [(S.lastR.startsWith('🔧') ? '' : '🔎 ') + S.lastR] : [R.subs ? '🩺 Ca khó: có thể hỏng nhiều chỗ. Sửa xong một chỗ thì thử lại xem còn hỏng không.' : '🩺 Chọn cách kiểm tra bên dưới. Nên kiểm tra chỗ dễ trước.']);
   if (ph === 'ckq') return [st, '🔎 Kết quả: ' + R.r];
   if (ph === 'ckf') return ['❗ Nguyên nhân: ' + R.cause + '.', '🔧 Sửa thế nào cho đúng?'];
@@ -1776,7 +1776,7 @@ const GAME = {
   draw(c, t) { drawBg(c); if (!L) return; drawPrompt(c); const ph = S.ph;
     if (newDraw(c, t, ph)) { } else if (ph === 'shop' || ph === 'fbuy') drawShop(c, t); else if (ph === 'pay' || ph === 'fsave') drawPay(c); else if (ph === 'measure') drawMeasure(c);
     else { drawObject(c, t, { ghost: ph === 'build' || ph === 'swap' }); if (ph === 'build' || ph === 'swap') { if (S.jq || S.tq) drawJq(c); else drawTray(c, t); } if (ph === 'test' || ph === 'flow' || ph === 'run') S.btns.forEach(b => b.test && btn(c, b, ph === 'test' ? O.test : `${O.e} Đang chạy…`, ph === 'test' ? '#ffe082' : '#c8e6c9'));
-      if (ph === 'diag') { const T = S.TA, R = S.rounds[S.ri], fs = land ? 17 : 15; panel(c, T.x, T.y, T.w, T.h, '#fff8e1', 14); c.font = F(800, fs); c.fillStyle = INK; c.textAlign = 'left'; c.textBaseline = 'top'; let y = T.y + 10; for (const l of [R.cust ? `${R.cust[0]} ${R.cust[1]} kể:` : '📢 Lời kể:'].concat(R.br.map(id => '“' + O.miss[id] + '”'))) for (const s2 of wrap(c, l, T.w - 24)) { if (y + fs > T.y + T.h - 4) break; c.fillText(s2, T.x + 12, y); y += fs * 1.25; } }
+      if (ph === 'diag') { const T = S.TA, R = S.rounds[S.ri], fs = land ? 17 : 15; panel(c, T.x, T.y, T.w, T.h, '#fff8e1', 14); c.font = F(800, fs); c.fillStyle = INK; c.textAlign = 'left'; c.textBaseline = 'top'; let y = T.y + 10; for (const l of [R.cust ? `${R.cust[0]} Khách hàng kể:` : '📢 Lời kể:'].concat(R.br.map(id => '“' + O.miss[id] + '”'))) for (const s2 of wrap(c, l, T.w - 24)) { if (y + fs > T.y + T.h - 4) break; c.fillText(s2, T.x + 12, y); y += fs * 1.25; } }
       if (ph === 'fsafe') S.btns.forEach(b => btn(c, b, S.qopts[b.i].t, b.off ? '#eeeeee' : S.qDone && S.qopts[b.i].ok ? '#a5d6a7' : CREAM));
       if (ph === 'quiz') S.btns.forEach(b => btn(c, b, S.qopts[b.i].t, b.off ? '#eeeeee' : S.qDone && S.qopts[b.i].ok ? '#a5d6a7' : CREAM));
     }
