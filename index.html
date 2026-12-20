@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="4b465b629f80">
+<meta name="build" content="4117695d1e08">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#ffca28">
 <title>Xưởng Lắp Ráp Nhí – Mua Bộ Phận, Lắp Đồ Vật, Hiểu Cách Hoạt Động</title>
@@ -966,7 +966,7 @@ const OBJ = [
    miss: { tay: 'Lên đến trên cao không có chỗ bám, rất dễ ngã.', thang: 'Không leo lên được sàn đứng.', mang: 'Trượt xuống bị vướng, xước cả quần.', san: 'Leo lên rồi không có chỗ ngồi để chuẩn bị trượt.' },
    fx(c, t, P, s) { const k = (t * 0.45) % 1, [x, y] = P(0.56 + k * 0.68, 0.13 + k * 0.68); c.fillStyle = '#ffcc80'; c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.arc(x, y, s * 0.045, 0, TAU); c.fill(); c.stroke(); c.fillStyle = INK; c.beginPath(); c.arc(x - s * 0.015, y - s * 0.01, 2, 0, TAU); c.arc(x + s * 0.015, y - s * 0.01, 2, 0, TAU); c.fill(); c.beginPath(); c.arc(x, y + s * 0.005, s * 0.02, 0.2, Math.PI - 0.2); c.stroke(); } }
 ];
-const LEVELS = [...OBJ.map((o, i) => ({ k: 'make', o: i, name: o.n })), { k: 'fix', from: [0, 1, 2, 3, 8, 11, 14, 15, 19, 20, 21, 24, 25, 26], name: 'Sửa đồ hỏng 1' }, { k: 'fix', from: [4, 5, 6, 7, 9, 10, 12, 13, 16, 17, 18, 22, 23, 27, 28], name: 'Sửa đồ hỏng 2' }, { k: 'fix', from: OBJ.map((o, i) => i), name: 'Sửa đồ hỏng 3' }, { k: 'fix', from: OBJ.map((o, i) => i), name: 'Sửa đồ hỏng 4' }];
+const LEVELS = [...OBJ.map((o, i) => ({ k: 'make', o: i, name: o.n })), { k: 'fix', from: [0, 1, 2, 3, 8, 11, 14, 15, 19, 20, 21, 24, 25, 26], name: 'Sửa đồ hỏng 1' }, { k: 'fix', from: [4, 5, 6, 7, 9, 10, 12, 13, 16, 17, 18, 22, 23, 27, 28], name: 'Sửa đồ hỏng 2' }, { k: 'fix', from: OBJ.map((o, i) => i), name: 'Sửa đồ hỏng 3' }, { k: 'fix', from: OBJ.map((o, i) => i), name: 'Sửa đồ hỏng 4' }, { k: 'idea', set: [0, 5], name: 'Thử thách sáng tạo 1' }, { k: 'idea', set: [5, 10], name: 'Thử thách sáng tạo 2' }, { k: 'circ', r: [0, 1, 2], name: 'Mạch điện tự nối 1' }, { k: 'circ', r: [3, 4, 5], name: 'Mạch điện tự nối 2' }, { k: 'lab', name: 'Phòng thí nghiệm' }, { k: 'care', set: [0, 6], name: 'Bảo dưỡng định kỳ 1' }, { k: 'care', set: [6, 12], name: 'Bảo dưỡng định kỳ 2' }];
 const NOTE = [[50000, '#f48fb1'], [20000, '#81d4fa'], [10000, '#ffe082'], [5000, '#b39ddb'], [2000, '#bcaaa4'], [1000, '#c5e1a5']];
 const toNotes = v => { const out = []; for (const [n] of NOTE) while (v >= n) { out.push(n); v -= n; } return out; };
 
@@ -974,7 +974,7 @@ let LV = 0, L = null, O = null, S = {}, miss = 0, won = false, startT = 0, banne
 const prog = loadLS('xlrn_prog', { stars: {}, best: {} });
 const xlShift = (from, d) => { for (const k of ['stars', 'best']) { const o = prog[k] || {}, n = {}; for (const i in o) n[+i >= from ? +i + (d || 3) : +i] = o[i]; prog[k] = n; } };
 if (!prog.v) { xlShift(8); prog.v = 2; } if (prog.v === 2) { xlShift(11); prog.v = 3; } if (prog.v === 3) { xlShift(14, 5); prog.v = 4; } if (prog.v === 4) { xlShift(19, 5); prog.v = 5; } if (prog.v === 5) { xlShift(24, 5); prog.v = 6; saveLS('xlrn_prog', prog); }
-const unlocked = i => kitUnlocked(prog.stars, i);
+const unlocked = i => i >= NEW0 ? (prog.stars[2] > 0 || prog.stars[i] > 0 || prog.stars[i - 1] > 0) : kitUnlocked(prog.stars, i);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const partOf = id => O.parts.find(p => p.id === id);
 const zParts = () => O.parts.map((p, i) => [p, i]).sort((a, b) => ((a[0].z || 0) - (b[0].z || 0)) || a[1] - b[1]).map(a => a[0]);
@@ -1017,7 +1017,8 @@ function loadLevel(i) { LV = i; L = LEVELS[i]; miss = 0; won = false; wait = 0; 
     S.dims = pickDims(O); S.shelf.forEach(it => { const d = S.dims.find(d => d.p === it.p); if (d) { it.sz = d.v; it.label = it.p.n + ' ' + d.v + ' cm'; } }); S.shelf = shuffle(S.shelf.concat(S.dims.map(d => ({ p: d.p, bad: 1, sz: d.w, label: d.p.n + ' ' + d.w + ' cm' }))));
     S.mdims = S.dims.slice(0, i < 8 ? 1 : 2); S.mhard = i >= 12; S.mi = 0; measurePrep();
     if (i === 0) toast('📏 Trước khi đi mua, dùng thước đo bộ phận trên bản vẽ để biết cần mua cỡ nào.', 6000); }
-  else { const nb = i - OBJ.length >= 2 ? 2 : 1; S = { ph: 'diag', rounds: shuffle(L.from).slice(0, 2).map(oi => { const keys = shuffle(Object.keys(OBJ[oi].miss)); return { oi, br: keys.slice(0, Math.min(nb, keys.length)) }; }), ri: 0, btns: [], log: [] }; fixStart(); toast('🔍 Đồ vật bị hỏng. Đọc lời kể ở dưới, đoán xem bộ phận nào hỏng rồi chạm vào để kiểm tra.', 5500); }
+  else if (L.k === 'fix') { const nb = i - OBJ.length >= 2 ? 2 : 1; S = { ph: 'diag', rounds: shuffle(L.from).slice(0, 2).map(oi => { const keys = shuffle(Object.keys(OBJ[oi].miss)); return { oi, br: keys.slice(0, Math.min(nb, keys.length)) }; }), ri: 0, btns: [], log: [] }; const cs = shuffle(CUST); S.rounds.forEach((r, k) => { r.cust = cs[k]; }); S.earn = 0; fixStart(); toast(`${cs[0][0]} ${cs[0][1]} mang ${O.n.toLowerCase()} đến xưởng nhờ sửa. Đọc lời kể ở dưới, đoán xem bộ phận nào hỏng rồi chạm vào để kiểm tra.`, 6000); }
+  else newLoad(i);
   layout(); updHud(); }
 const partCol = p => { for (const g of p.g) { const col = { r: g[5], c: g[4], e: g[5], p: g[2], l: g[2], o: g[4] }[g[0]]; if (typeof col === 'string') return col; } return '#90a4ae'; };
 function measurePrep() { const d = S.mdims[S.mi], v = d.v, hard = S.mhard && S.mi === S.mdims.length - 1, step = [1, 2, 5, 10, 20, 50].find(st => v * 1.35 / st <= 10) || 50, minor = step >= 10 ? 5 : 1, off = hard ? step : 0, max = Math.ceil((off + v) * 1.15 / step) * step;
@@ -1066,18 +1067,18 @@ function swapTap(x, y) { const p = hitPart(x, y); if (!p) return; const bl = blo
   if (S.br.has(p.id)) { S.out.add(p.id); toast(`🗑️ Tháo <b>${p.n}</b> bị hỏng ra. Giờ kéo ${p.n.toLowerCase()} mới vào chỗ nét đứt.`, 3800); } else toast(`🔧 Tháo ${p.n.toLowerCase()} ra để lấy lối. Lát nữa nhớ lắp lại nhé.`, 3200); layout(); updHud(); }
 function fsaveStart() { S.newP = O.parts.reduce((a, p) => a + p.p, 0); const ans = S.newP - S.cost, d = ans >= 20000 ? 10000 : 5000; S.opts = [ans, ans + d, Math.max(1000, ans - d)].filter((v, i, a) => a.indexOf(v) === i); while (S.opts.length < 3) S.opts.push(ans + 1000 * (S.opts.length + 3)); S.opts = shuffle(S.opts); setPh('fsave'); }
 function layout() { if (!L) return; land = W > H * 1.05; const top = Math.max(60 * U, hudBottom(10 * U)), ph = land ? 60 : 72; PR = { x: 12, y: top + 4, w: W - 24, h: ph }; const ay = PR.y + ph + 14, A = { x: 12, y: ay, w: W - 24, h: H - ay - 12 }; S.A = A; S.btns = [];
-  const ph2 = S.ph;
+  const ph2 = S.ph; if (newLayout(A, ph2)) return;
   if (ph2 === 'shop' || ph2 === 'fbuy') { if (land) { S.BP = { x: A.x, y: A.y, w: A.w * 0.4 - 8, h: A.h }; S.SH = { x: A.x + A.w * 0.4 + 8, y: A.y, w: A.w * 0.6 - 8, h: A.h }; } else { const bh = Math.min(A.h * 0.36, A.w * 0.62); S.BP = { x: A.x, y: A.y, w: A.w, h: bh }; S.SH = { x: A.x, y: A.y + bh + 12, w: A.w, h: A.h - bh - 12 }; }
     const n = S.shelf.length, cols = land ? (n > 9 ? 4 : 3) : 3, rows = Math.ceil(n / cols), g = 8, cw = (S.SH.w - g * (cols - 1)) / cols, ch = Math.min((S.SH.h - g * (rows - 1)) / rows, cw * 1.1); S.shelf.forEach((it, i) => { it.r = { x: S.SH.x + (i % cols) * (cw + g), y: S.SH.y + ((i / cols) | 0) * (ch + g), w: cw, h: ch }; }); }
-  else if (ph2 === 'pay' || ph2 === 'fsave' || ph2 === 'measure') { const bw = Math.min(A.w, 460), bh = land ? 54 : 62; S.payR = { x: W / 2 - bw / 2, y: A.y + 4, w: bw, h: Math.min(A.h * 0.42, A.h - 3 * (bh + 10) - 30) }; S.opts.forEach((v, i) => S.btns.push({ i, x: W / 2 - bw / 2, y: S.payR.y + S.payR.h + 18 + i * (bh + 10), w: bw, h: bh })); }
+  else if (ph2 === 'pay' || ph2 === 'fsave' || ph2 === 'measure' || ph2 === 'ipay') { const bw = Math.min(A.w, 460), bh = land ? 54 : 62; S.payR = { x: W / 2 - bw / 2, y: A.y + 4, w: bw, h: Math.min(A.h * 0.42, A.h - 3 * (bh + 10) - 30) }; S.opts.forEach((v, i) => S.btns.push({ i, x: W / 2 - bw / 2, y: S.payR.y + S.payR.h + 18 + i * (bh + 10), w: bw, h: bh })); }
   else { // lắp ráp, bấm thử, đường đi, câu đố, sửa đồ
-    let OA, TA; if (land) { OA = { x: A.x, y: A.y, w: A.w * 0.62, h: A.h }; TA = { x: A.x + A.w * 0.62 + 12, y: A.y, w: A.w * 0.38 - 12, h: A.h }; } else { const th = ph2 === 'quiz' || ph2 === 'fsafe' ? Math.min(A.h * 0.46, 260) : ph2 === 'build' || ph2 === 'swap' ? Math.min(A.h * 0.36, 230) : ph2 === 'diag' ? Math.min(A.h * 0.3, 170) : 76; OA = { x: A.x, y: A.y, w: A.w, h: A.h - th - 12 }; TA = { x: A.x, y: A.y + A.h - th, w: A.w, h: th }; }
+    let OA, TA; if (land) { OA = { x: A.x, y: A.y, w: A.w * 0.62, h: A.h }; TA = { x: A.x + A.w * 0.62 + 12, y: A.y, w: A.w * 0.38 - 12, h: A.h }; } else { const th = ph2 === 'quiz' || ph2 === 'fsafe' || ph2 === 'labq' || ph2 === 'care' ? Math.min(A.h * 0.46, 260) : ph2 === 'build' || ph2 === 'swap' ? Math.min(A.h * 0.36, 230) : ph2 === 'diag' || ph2 === 'lab' || ph2 === 'labr' || ph2 === 'care2' ? Math.min(A.h * 0.3, 170) : 76; OA = { x: A.x, y: A.y, w: A.w, h: A.h - th - 12 }; TA = { x: A.x, y: A.y + A.h - th, w: A.w, h: th }; }
     S.OA = OA; S.TA = TA; const s = Math.min((OA.w - 20) / O.ar, OA.h - 20) * 0.96; S.s = s; S.ox = OA.x + (OA.w - O.ar * s) / 2; S.oy = OA.y + (OA.h - s) / 2;
     if (ph2 === 'build' || ph2 === 'swap') { const tray = O.parts.filter(p => !S.placed.has(p.id)), n = tray.length, cols = land ? 2 : Math.min(4, Math.max(3, n)), rows = Math.max(1, Math.ceil(n / cols)), g = 8, cw = (TA.w - g * (cols - 1)) / cols, chh = Math.min((TA.h - g * (rows - 1)) / rows, cw * 1.05); S.tray = tray.map((p, i) => ({ p, r: { x: TA.x + (i % cols) * (cw + g), y: TA.y + ((i / cols) | 0) * (chh + g), w: cw, h: chh } })); }
     if (ph2 === 'test' || ph2 === 'flow' || ph2 === 'run') { const bh = 60; S.btns.push({ test: 1, x: TA.x, y: TA.y + (land ? TA.h / 2 - bh / 2 : TA.h - bh - 6), w: TA.w, h: bh }); }
-    if (ph2 === 'quiz' || ph2 === 'fsafe') { const n = 3, g = 10, bh = Math.min(64, (TA.h - g * 2) / 3); S.qopts.forEach((o, i) => S.btns.push({ i, x: TA.x, y: TA.y + (TA.h - (n * bh + (n - 1) * g)) / 2 + i * (bh + g), w: TA.w, h: bh })); } } }
+    if (ph2 === 'quiz' || ph2 === 'fsafe' || ph2 === 'labq' || ph2 === 'care') { const n = 3, g = 10, bh = Math.min(64, (TA.h - g * 2) / 3); S.qopts.forEach((o, i) => S.btns.push({ i, x: TA.x, y: TA.y + (TA.h - (n * bh + (n - 1) * g)) / 2 + i * (bh + g), w: TA.w, h: bh })); } } }
 const P = (x, y) => [S.ox + x * S.s, S.oy + y * S.s];
-function updHud() { if (!L) return; const prog2 = S.ph === 'shop' ? `🛒 <b>${S.got.size}/${O.parts.length}</b>` : S.ph === 'build' ? `🔧 <b>${S.placed.size}/${O.parts.length}</b>` : L.k === 'fix' ? `🔧 Đồ <b>${S.ri + 1}/${S.rounds.length}</b>` : `⚙️ <b>${O.n}</b>`;
+function updHud() { if (!L) return; const prog2 = S.ph === 'shop' ? `🛒 <b>${S.got.size}/${O.parts.length}</b>` : S.ph === 'build' ? `🔧 <b>${S.placed.size}/${O.parts.length}</b>` : L.k === 'fix' ? `🔧 Đồ <b>${S.ri + 1}/${S.rounds.length}</b>` : NK[L.k] ? `${NK[L.k]} <b>${S.ri + 1}/${S.rounds.length}</b>` : `⚙️ <b>${O.n}</b>`;
   setHud(`<div class="pill">🏭 Màn <b>${LV + 1}</b></div><div class="pill">${prog2}</div><div class="pill">❌ <b>${miss}</b></div>${L.k === 'make' || S.start ? `<div class="pill">👛 <b>${money(S.wallet)}</b></div>` : ''}`); }
 function bad(msg) { miss++; kitMiss(); sfx.wrong(); toast('🤔 ' + msg, 4500); updHud(); }
 function good(msg, ms) { kitGood(); sfx.good(); if (msg) toast('✅ ' + msg, ms || 3800); }
@@ -1095,7 +1096,7 @@ function shopTap(x, y) { const it = S.shelf.find(q => inR(q.r, x, y)); if (!it) 
   if (S.got.size >= O.parts.length) { const left = S.start - S.total, d = left >= 10000 ? 10000 : 2000; S.opts = shuffle([left, left + d, Math.max(1000, left - (left > d ? d : 1000))].filter((v, i, a) => a.indexOf(v) === i)); while (S.opts.length < 3) S.opts.push(left + 1000 * (S.opts.length + 2)); S.opts = shuffle(S.opts); wait = 1.2; S.next = 'pay'; } }
 function payTap(x, y) { const b = S.btns.find(b => inR(b, x, y)); if (!b || b.off) return; const v = S.opts[b.i], left = S.start - S.total;
   if (S.ph === 'measure') { const M = S.mr; if (v === M.d.v) { good(`Đúng rồi! ${M.d.p.n} dài ${M.d.v} cm.`, 3000); wait = 1.8; S.next = 'mnext'; } else { b.off = true; bad(M.off ? `${M.d.p.n} bắt đầu ở vạch ${M.off}, không phải vạch 0. Lấy số ở đầu bên phải trừ đi ${M.off}.` : `Nhìn đầu bên phải của ${M.d.p.n.toLowerCase()} chỉ vào vạch số mấy trên thước.`); } return; }
-  if (S.ph === 'fsave') { const ans = S.newP - S.cost; if (v === ans) { S.fixed = true; good(`Đúng rồi! Mua mới hết ${money(S.newP)}, sửa chỉ hết ${money(S.cost)}, rẻ hơn ${money(ans)}.`, 4500); wait = 2.6; S.next = 'fixnext'; } else { b.off = true; bad(`Lấy ${money(S.newP)} bớt đi ${money(S.cost)} nhé.`); } return; }
+  if (S.ph === 'fsave') { const ans = S.newP - S.cost; if (v === ans) { S.fixed = true; const C = S.rounds[S.ri].cust, fee = S.br.size > 1 ? 20000 : 10000; S.earn = (S.earn || 0) + fee; good(`Đúng rồi! Sửa rẻ hơn mua mới ${money(ans)}.${C ? ` ${C[0]} ${C[1]}: “Cảm ơn cháu nhiều! Gửi cháu tiền công ${money(fee)}.”` : ''}`, 5500); wait = 3.6; S.next = 'fixnext'; } else { b.off = true; bad(`Lấy ${money(S.newP)} bớt đi ${money(S.cost)} nhé.`); } return; }
   if (v === left) { S.wallet = left; good(`Đúng rồi! Ví có ${money(S.start)}, mua hết ${money(S.total)}, còn lại ${money(left)}.`, 4500); updHud(); wait = 1.6; S.next = 'build'; }
   else { b.off = true; bad(S.payM ? `Lấy ${money(S.start)} bớt đi ${money(S.total)} nhé.` : 'Chưa đúng. Cộng giá các món đã mua, rồi lấy tiền trong ví bớt đi số đó.'); S.payM = 1; } }
 function buildDrop(p, x, y) { const b = bbox(p), [cx, cy] = P(b.x + b.w / 2, b.y + b.h / 2), tol = Math.max(S.s * 0.22, Math.max(b.w, b.h) * S.s * 0.45);
@@ -1123,22 +1124,22 @@ function finish(d) { if (won) return; won = true; setTimeout(winCard, (d || 0.6)
 function winCard() { const secs = Math.round((performance.now() - startT) / 1000), first = !(prog.stars[LV] > 0), st = kitCap(miss === 0 ? 3 : miss <= 2 ? 2 : 1);
   prog.stars[LV] = Math.max(prog.stars[LV] || 0, st); prog.best[LV] = Math.min(prog.best[LV] || 9999, secs); saveLS('xlrn_prog', prog); if (window.FX) FX.celebrate('confetti', 4);
   let tot = 0, cnt = 0; for (const k in prog.stars) { tot += prog.stars[k] * 100 + Math.max(0, 120 - prog.best[k]); cnt++; } const name = prof.name || GAME.player; board.list = board.list.filter(e => e.n !== name); const r = submitScore(tot, `${cnt} màn`);
-  const how = L.k === 'fix' ? `<p style="margin:6px 0 0"><b>🔧 Đã sửa:</b></p><div style="text-align:left;max-width:480px;margin:4px auto 8px;font-size:15px;line-height:1.5">${S.log.join('<br>')}</div>` : L.k === 'make' ? `<p style="margin:6px 0 0"><b>${O.e} ${O.n} hoạt động thế nào:</b></p><div style="text-align:left;max-width:480px;margin:4px auto 8px;font-size:15px;line-height:1.5">${O.flow.map((f, i) => `${i + 1}. <b>${partOf(f[0]).n}</b>: ${f[1]}`).join('<br>')}</div>` : '';
-  app = 'over'; kitSfx.win(); showCard(`<h2>${L.k === 'make' ? `${O.e} Lắp xong ${O.n.toLowerCase()}!` : '🔧 Thợ sửa đồ giỏi quá!'}</h2><p style="font-size:42px;margin:4px 0">${'⭐'.repeat(st)}<span style="opacity:.25">${'⭐'.repeat(3 - st)}</span></p>
-    <div class="stats"><span class="stat">❌ ${miss} lần nhầm</span><span class="stat">⏱ ${secs} giây</span>${L.k === 'make' ? `<span class="stat">💵 Đã trả ${money(S.total)}</span><span class="stat">👛 Còn ${money(S.start - S.total)}</span>` : ''}</div>${how}${r.html}
+  const how = L.k === 'fix' ? `<p style="margin:6px 0 0"><b>🔧 Đã sửa:</b></p><div style="text-align:left;max-width:480px;margin:4px auto 8px;font-size:15px;line-height:1.5">${S.log.join('<br>')}</div>` : L.k === 'make' ? `<p style="margin:6px 0 0"><b>${O.e} ${O.n} hoạt động thế nào:</b></p><div style="text-align:left;max-width:480px;margin:4px auto 8px;font-size:15px;line-height:1.5">${O.flow.map((f, i) => `${i + 1}. <b>${partOf(f[0]).n}</b>: ${f[1]}`).join('<br>')}</div>` : newHow();
+  app = 'over'; kitSfx.win(); showCard(`<h2>${L.k === 'make' ? `${O.e} Lắp xong ${O.n.toLowerCase()}!` : (L.k === 'fix' ? '🔧 Thợ sửa đồ giỏi quá!' : newTitle())}</h2><p style="font-size:42px;margin:4px 0">${'⭐'.repeat(st)}<span style="opacity:.25">${'⭐'.repeat(3 - st)}</span></p>
+    <div class="stats"><span class="stat">❌ ${miss} lần nhầm</span><span class="stat">⏱ ${secs} giây</span>${L.k === 'make' ? `<span class="stat">💵 Đã trả ${money(S.total)}</span><span class="stat">👛 Còn ${money(S.start - S.total)}</span><span class="stat">📒 Đã ghi vào sổ tay</span>` : ''}${L.k === 'fix' && S.earn ? `<span class="stat">💰 Tiền công ${money(S.earn)}</span>` : ''}</div>${how}${r.html}
     <div class="row">${LV + 1 < LEVELS.length ? `<button class="btn" data-act="next">▶ Màn tiếp theo</button>` : ''}<button class="btn ghost" data-act="replay">🔁 Chơi lại</button><button class="btn ghost" data-act="menu">☰ Chọn màn</button></div>`);
   [0, 1, 2].forEach(i => i < st && setTimeout(() => kitSfx.star(i), 300 + i * 220)); }
 
 /* ---------- điều khiển ---------- */
-function down(x, y) { if (app !== 'play' || !L || won || wait) return; const ph = S.ph;
+function down(x, y) { if (app !== 'play' || !L || won || wait) return; const ph = S.ph; if (newDown(x, y, ph)) return;
   if (ph === 'shop' || ph === 'fbuy') return shopTap(x, y); if (ph === 'pay' || ph === 'fsave' || ph === 'measure') return payTap(x, y);
   if (ph === 'build' || ph === 'swap') { const it = S.tray.find(q => inR(q.r, x, y)); if (it) { drag = { p: it.p, x, y, sx: x, sy: y }; return; } if (ph === 'swap') swapTap(x, y); return; }
   if (ph === 'diag') return diagTap(x, y);
-  if (ph === 'test' && L.k === 'fix') { const b = S.btns.find(b => b.test && inR(b, x, y)); if (b) { runT = 0.01; sfx.boot(); toast(`🎉 Sửa xong, ${O.n.toLowerCase()} hoạt động lại bình thường rồi!`, 3500); S.log.push(`${O.e} <b>${O.n}</b>: ${[...S.br].map(id => partOf(id).n.toLowerCase() + ' ' + dmg(partOf(id))).join(', ')} → thay mới hết ${money(S.cost)}`); setPh('run'); wait = 3; S.next = 'fsave'; } return; }
+  if (ph === 'test' && L.k === 'fix') { const b = S.btns.find(b => b.test && inR(b, x, y)); if (b) { runT = 0.01; sfx.boot(); toast(`🎉 Sửa xong, ${O.n.toLowerCase()} hoạt động lại bình thường rồi!`, 3500); S.log.push(`${custTag()}${O.e} <b>${O.n}</b>: ${[...S.br].map(id => partOf(id).n.toLowerCase() + ' ' + dmg(partOf(id))).join(', ')} → thay mới hết ${money(S.cost)}`); setPh('run'); wait = 3; S.next = 'fsave'; } return; }
   if (ph === 'test') { const b = S.btns.find(b => b.test && inR(b, x, y)); if (b) { runT = 0.01; sfx.boot(); toast(`🎉 ${O.done || O.n + ' chạy rồi!'} Giờ chạm lần lượt các bộ phận theo ${O.fw}.`, 4500); setPh('flow'); } return; }
   if (ph === 'flow') return flowTap(x, y); if (ph === 'quiz' || ph === 'fsafe') return quizTap(x, y); }
 function move(x, y) { if (drag) { drag.x = x; drag.y = y; } }
-function up(x, y) { if (!drag) return; const d = drag; drag = null; if (Math.hypot(d.x - d.sx, d.y - d.sy) < 8) { toast(`🔎 <b>${d.p.n}</b>: ${d.p.f} Kéo nó vào chỗ nét đứt.`, 3500); return; } buildDrop(d.p, d.x, d.y); }
+function up(x, y) { if (L && S.ph === 'circ') return circUp(x, y); if (!drag) return; const d = drag; drag = null; if (Math.hypot(d.x - d.sx, d.y - d.sy) < 8) { toast(`🔎 <b>${d.p.n}</b>: ${d.p.f} Kéo nó vào chỗ nét đứt.`, 3500); return; } buildDrop(d.p, d.x, d.y); }
 const sfx = {
   coin() { if (!ok()) return; const t = AC.currentTime; osc('square', 988, t, 0.08, 0.05); osc('square', 1319, t + 0.08, 0.2, 0.05); },
   wrong() { if (!ok()) return; const t = AC.currentTime; osc('triangle', 300, t, 0.22, 0.09, { slide: 220 }); },
@@ -1174,14 +1175,242 @@ function drawPay(c) { const R = S.payR; panel(c, R.x, R.y, R.w, R.h, CREAM, 16);
   S.btns.forEach(b => btn(c, b, money(S.opts[b.i]), '#fff8e1')); }
 function drawTray(c, t) { const TA = S.TA; for (const it of S.tray) { if (drag && drag.p === it.p) continue; const hov = inR(it.r, ptr.x, ptr.y); panel(c, it.r.x, it.r.y - (hov ? 2 : 0), it.r.w, it.r.h, CREAM, 12, 4); const fs = Math.max(13, Math.min(16, it.r.w * 0.12)); c.font = F(800, fs); const ls = wrap(c, it.p.n, it.r.w - 8).slice(0, 2), ny = it.r.y + it.r.h - 6 - ls.length * fs * 1.1; drawPartIn(c, it.p, { x: it.r.x + 6, y: it.r.y + 5, w: it.r.w - 12, h: Math.max(16, ny - it.r.y - 7) }); c.font = F(800, fs); c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'top'; ls.forEach((l, i) => c.fillText(l, it.r.x + it.r.w / 2, ny + i * fs * 1.1)); }
   if (drag) { const b = bbox(drag.p), s = S.s; c.globalAlpha = 0.9; drawPart(c, drag.p, (x, y) => [drag.x + (x - b.x - b.w / 2) * s, drag.y + (y - b.y - b.h / 2) * s], s, false, 0, false); c.globalAlpha = 1; } }
-function prompt() { const ph = S.ph; if (ph === 'measure') return `Đo xem ${S.mr.d.p.n.toLowerCase()} dài bao nhiêu xăng-ti-mét (${S.mi + 1}/${S.mdims.length}).`; if (L.k === 'fix') return { diag: `${O.e} ${O.n} bị hỏng. Chạm vào từng bộ phận để kiểm tra, tìm chỗ hỏng (${S.found.size}/${S.br.size}).`, fbuy: 'Mua bộ phận thay thế đúng loại, đúng kích cỡ trên bản vẽ. Đừng mua thừa nhé.', fsafe: S.sq ? S.sq[0] : '', swap: 'Chạm để tháo bộ phận hỏng ra (cái nào chắn bên ngoài thì tháo trước), rồi kéo bộ phận mới vào.', test: `Thay xong rồi! Bấm ${O.test} để thử.`, run: `${O.n} hoạt động lại rồi!`, fsave: 'Tính xem sửa rẻ hơn mua mới bao nhiêu tiền.' }[ph] || '';
+function prompt() { const ph = S.ph; const np = newPrompt(ph); if (np != null) return np; if (ph === 'measure') return `Đo xem ${S.mr.d.p.n.toLowerCase()} dài bao nhiêu xăng-ti-mét (${S.mi + 1}/${S.mdims.length}).`; if (L.k === 'fix') return { diag: `${O.e} ${O.n} bị hỏng. Chạm vào từng bộ phận để kiểm tra, tìm chỗ hỏng (${S.found.size}/${S.br.size}).`, fbuy: 'Mua bộ phận thay thế đúng loại, đúng kích cỡ trên bản vẽ. Đừng mua thừa nhé.', fsafe: S.sq ? S.sq[0] : '', swap: 'Chạm để tháo bộ phận hỏng ra (cái nào chắn bên ngoài thì tháo trước), rồi kéo bộ phận mới vào.', test: `Thay xong rồi! Bấm ${O.test} để thử.`, run: `${O.n} hoạt động lại rồi!`, fsave: 'Tính xem sửa rẻ hơn mua mới bao nhiêu tiền.' }[ph] || '';
   return { shop: `Mua đủ bộ phận để lắp ${O.n.toLowerCase()}. Chạm vào món cần mua.`, pay: 'Tính xem trong ví còn lại bao nhiêu tiền.', build: `Kéo từng bộ phận vào đúng chỗ nét đứt để lắp ${O.n.toLowerCase()}.`, test: `Lắp xong rồi! Bấm ${O.test} để thử ${O.n.toLowerCase()}.`, flow: `Chạm lần lượt các bộ phận theo ${O.fw}. (${S.flowI}/${O.flow.length})`, quiz: O.q[0] }[ph] || ''; }
 function drawPrompt(c) { panel(c, PR.x, PR.y, PR.w, PR.h, CREAM, 16); c.save(); roundRect(c, PR.x, PR.y, PR.w, PR.h, 16); c.clip(); const g = c.createLinearGradient(PR.x, 0, PR.x + PR.w, 0); ['#ff7043', '#ffca28', '#66bb6a', '#29b6f6', '#ab47bc'].forEach((col, i) => g.addColorStop(i / 4, col)); c.fillStyle = g; c.fillRect(PR.x, PR.y, PR.w, 7); c.restore(); c.strokeStyle = INK; c.lineWidth = 2.5; roundRect(c, PR.x, PR.y, PR.w, PR.h, 16); c.stroke(); textBox(c, { x: PR.x, y: PR.y + 3, w: PR.w, h: PR.h }, prompt(), land ? 19 : 16, INK, 3); }
+
+/* ---------- 6 phần mới: thử thách, mạch điện, thí nghiệm, bảo dưỡng, sổ tay, khách hàng ---------- */
+const NEW0 = OBJ.length + 4;
+const NK = { idea: '💡 Việc', circ: '🔋 Mạch', lab: '🧪 Đồ', care: '🧽 Việc' }, NKI = { idea: '💡', circ: '🔋', lab: '🧪', care: '🧽' };
+const objById = id => OBJ.find(o => o.id === id), priceOf = o => o.parts.reduce((a, p) => a + p.p, 0);
+const CUST = [['👵', 'Bà Tư'], ['👩‍🏫', 'Cô giáo Lan'], ['👦', 'Bạn Minh'], ['👴', 'Ông Sáu'], ['👮', 'Chú bảo vệ'], ['👧', 'Bạn Hoa'], ['👩', 'Cô hàng xóm'], ['🧑‍🍳', 'Chú đầu bếp']];
+const custTag = () => { const C = S.rounds && S.rounds[S.ri] && S.rounds[S.ri].cust; return C ? `${C[0]} ${C[1]}: ` : ''; };
+const PROB = [
+  { t: 'Buổi tối mất điện, cả nhà cần ánh sáng để đi lại.', good: ['den', 'nlmt'], bad: { denhoc: 'Đèn học phải cắm điện, mất điện thì đèn không sáng.', quat: 'Quạt điện làm mát chứ không cho ánh sáng, lại cần cắm điện.' } },
+  { t: 'Mùa hè nóng bức, phòng ngủ cần mát mẻ.', good: ['quat'], bad: { say: 'Máy sấy tóc thổi gió nóng, phòng càng nóng thêm.', noi: 'Nồi cơm điện dùng để nấu cơm.' } },
+  { t: 'Cây ngoài vườn bị héo vì nắng, cần tưới nước.', good: ['xit', 'bom'], bad: { say: 'Máy sấy tóc thổi gió nóng làm cây khô thêm.', o: 'Cái ô che nắng cho người, không đưa nước cho cây.' } },
+  { t: 'Sáng nào cũng dậy muộn, cần biết giờ để đi học đúng giờ.', good: ['dongho'], bad: { chuong: 'Chuông cửa kêu khi có khách, không chỉ giờ.', mtinh: 'Máy tính cầm tay để làm tính, không chỉ giờ.' } },
+  { t: 'Cô giáo cần ghim nhiều tờ bài kiểm tra lại với nhau.', good: ['ghim'], bad: { keo: 'Cái kéo dùng để cắt rời giấy ra.', but: 'Bút bi dùng để viết.' } },
+  { t: 'Trời mưa, phải đi bộ đến trường.', good: ['o'], bad: { cap: 'Cặp sách đựng sách vở, không che mưa cho người.', quat: 'Quạt điện làm mát, không che mưa.' } },
+  { t: 'Bữa sáng muốn uống một cốc sinh tố dâu.', good: ['xay'], bad: { am: 'Ấm siêu tốc chỉ đun nóng nước.', noi: 'Nồi cơm điện dùng để nấu cơm.' } },
+  { t: 'Giờ ra chơi, các bạn muốn chơi vận động ở sân trường.', good: ['bongro', 'truot'], bad: { tu: 'Tủ quần áo dùng để cất quần áo.', ban: 'Bàn học dùng để ngồi học.' } },
+  { t: 'Phòng có nhiều đồ dùng điện mà trên tường chỉ có một ổ cắm.', good: ['ocam'], bad: { chuong: 'Chuông cửa không chia điện cho đồ dùng khác.', denhoc: 'Đèn học cũng cần cắm điện, càng thiếu ổ cắm.' } },
+  { t: 'Nhà xa trường, muốn tự đi đến trường nhanh hơn đi bộ.', good: ['xe'], bad: { oto: 'Ô tô đồ chơi chạy pin chỉ để chơi, không chở được người.', truot: 'Cầu trượt để chơi ở sân trường.' } }];
+const CARE = [
+  { id: 'quat', part: 'canh', dirt: 'bui', t: 'Cánh quạt bám đầy bụi, quạt chạy yếu và kêu to.', opts: ['Rút phích điện, lau cánh quạt bằng khăn ẩm', 'Lau cánh quạt khi quạt đang quay', 'Xịt nước vào động cơ cho sạch'], exp: 'Phải rút điện rồi mới lau. Cánh quạt sạch thì gió mạnh, quạt chạy êm.', often: 'Mỗi tháng lau một lần' },
+  { id: 'xe', part: 'xich', dirt: 'kho', t: 'Xích xe khô, đạp kêu cót két và nặng chân.', opts: ['Lau sạch rồi tra dầu vào xích', 'Đổ nước vào xích', 'Bôi keo dán vào xích'], exp: 'Dầu làm xích trơn, đạp nhẹ, xích không bị gỉ.', often: 'Mỗi tháng tra dầu một lần' },
+  { id: 'den', part: 'pin', dirt: 'pin', t: 'Đèn pin sắp cất vào tủ cả năm không dùng đến.', opts: ['Tháo pin ra rồi mới cất', 'Để pin trong đèn mãi', 'Ngâm đèn vào nước cho sạch'], exp: 'Pin để lâu trong đèn có thể chảy nước, làm hỏng đèn. Cất lâu thì tháo pin ra.', often: 'Mỗi khi cất lâu không dùng' },
+  { id: 'am', part: 'than', dirt: 'can', t: 'Trong ấm siêu tốc đóng một lớp cặn trắng.', opts: ['Rút điện, nhờ người lớn ngâm giấm loãng rồi rửa sạch', 'Cạo cặn khi ấm đang cắm điện', 'Nhúng cả đế điện vào chậu nước'], exp: 'Cặn làm ấm lâu sôi, tốn điện. Không bao giờ nhúng đế điện vào nước.', often: 'Mỗi tháng làm một lần' },
+  { id: 'nlmt', part: 'tam', dirt: 'bui', t: 'Tấm pin mặt trời phủ đầy bụi, buổi tối đèn sáng yếu.', opts: ['Lau sạch bụi trên tấm pin', 'Lấy bạt che kín tấm pin', 'Mang đèn cất vào trong nhà'], exp: 'Tấm pin sạch mới hứng được nhiều nắng để tạo ra điện.', often: 'Mỗi tháng lau một lần' },
+  { id: 'ghe', part: 'oc', dirt: 'long', t: 'Ngồi lên ghế thấy ghế lung lay.', opts: ['Nhờ người lớn siết chặt các ốc vít', 'Cứ ngồi tiếp, đung đưa cho vui', 'Lấy dây chun buộc tạm'], exp: 'Ốc lỏng lâu ngày làm ghế gãy, ngã rất nguy hiểm.', often: 'Mỗi học kỳ kiểm tra một lần' },
+  { id: 'xe', part: 'bsau', dirt: 'non', t: 'Lốp xe bị non hơi, đạp rất nặng.', opts: ['Bơm lốp cho đủ căng', 'Cứ đạp tiếp cho quen', 'Xả hết hơi ra'], exp: 'Lốp đủ hơi thì đạp nhẹ, lốp bền lâu, đi an toàn.', often: 'Mỗi tuần bóp thử lốp một lần' },
+  { id: 'voi', part: 'loc', dirt: 'can', t: 'Vòi nước chảy yếu vì đầu lọc bám đầy cặn.', opts: ['Tháo đầu lọc ra rửa sạch cặn', 'Vặn tay vặn thật mạnh', 'Lấy băng dính dán miệng vòi'], exp: 'Đầu lọc sạch thì nước chảy đều, mạnh.', often: 'Ba tháng rửa một lần' },
+  { id: 'keo', part: 'dinh', dirt: 'gi', t: 'Cái kéo bị rít, cắt rất khó.', opts: ['Lau sạch rồi nhỏ một giọt dầu vào đinh tán', 'Ngâm kéo vào nước cả đêm', 'Lấy búa đập cho lỏng'], exp: 'Kéo sạch, có chút dầu thì cắt nhẹ và không bị gỉ.', often: 'Mỗi khi thấy kéo rít' },
+  { id: 'xay', part: 'coi', dirt: 'ban', t: 'Dùng xong, cối xay còn dính đầy sinh tố.', opts: ['Rút điện, tháo cối ra rửa ngay', 'Để đến mai mới rửa', 'Rửa cả đế máy dưới vòi nước'], exp: 'Rửa ngay cho sạch, không bị kiến và mùi hôi. Đế máy có điện, chỉ lau bằng khăn khô.', often: 'Sau mỗi lần dùng' },
+  { id: 'noi', part: 'long', dirt: 'ban', t: 'Lòng nồi cơm dính một lớp cơm cháy.', opts: ['Ngâm nước rồi rửa bằng miếng rửa mềm', 'Cạo thật mạnh bằng dao', 'Rửa cả vỏ nồi dưới vòi nước'], exp: 'Cạo bằng dao làm tróc lớp chống dính. Vỏ nồi có điện, không rửa dưới vòi.', often: 'Sau mỗi lần nấu' },
+  { id: 'tu', part: 'banle', dirt: 'kho', t: 'Mở cánh tủ nghe kêu cót két.', opts: ['Nhỏ một chút dầu vào bản lề', 'Đóng mở thật mạnh', 'Tháo cánh tủ ra bỏ đi'], exp: 'Dầu làm bản lề trơn, cánh tủ mở êm và bền.', often: 'Mỗi khi nghe tiếng kêu' }];
+const CIRC = [
+  { c: ['bat', 'bulb'], t: 'Nối dây để bóng đèn sáng.', tip: 'Điện đi từ cực + của pin, qua bóng đèn, rồi quay về cực − của pin. Phải thành một vòng kín thì đèn mới sáng.' },
+  { c: ['bat', 'sw', 'bulb'], t: 'Nối pin, công tắc và bóng đèn thành một vòng kín.', tip: 'Công tắc đóng thì vòng điện kín, đèn sáng. Công tắc mở thì vòng điện hở, đèn tắt.' },
+  { c: ['bat', 'led'], t: 'Đèn LED chỉ sáng khi lắp đúng chiều: chân + của đèn nối về phía cực + của pin.', tip: 'Đèn LED giống cửa một chiều: điện chỉ đi vào chân + và đi ra chân −.' },
+  { c: ['bat', 'bat', 'led'], t: 'Đèn LED này cần hai viên pin. Nối hai viên pin nối tiếp rồi nối với đèn.', tip: 'Nối tiếp là cực + viên này nối với cực − viên kia. Hai viên pin cùng đẩy điện nên đèn sáng hơn.' },
+  { c: ['bat', 'sw', 'mot'], t: 'Nối để cánh quạt quay theo chiều mũi tên xanh.', tip: 'Cực + của pin nối về chân + của động cơ thì quạt quay đúng chiều. Đổi chiều dây thì động cơ quay ngược lại.' },
+  { c: ['bat', 'bat', 'sw', 'led'], t: 'Nối hai viên pin, công tắc và đèn LED. Nhớ đúng chiều + và −.', tip: 'Đi theo vòng: cực + của pin, qua các bộ phận, rồi về cực −. Pin và đèn LED đều phải đúng chiều.' }];
+const CNAME = { bat: 'Pin', bulb: 'Bóng đèn', sw: 'Công tắc', led: 'Đèn LED', mot: 'Động cơ quạt' }, POLAR = { bat: 1, led: 1, mot: 1 };
+
+function newLoad(i) { const k = L.k; S = { rounds: [], ri: 0, btns: [], log: [], opts: [], qopts: [] };
+  if (k === 'idea') { S.rounds = shuffle(PROB.slice(L.set[0], L.set[1])).slice(0, 3); ideaPrep(); toast('💡 Đọc việc cần làm, chọn đồ vật phù hợp mà vẫn đủ tiền trong ví. Nhìn cả giá tiền và cách đồ vật lấy điện.', 6000); }
+  else if (k === 'circ') { S.rounds = L.r.slice(); circPrep(); toast('🔋 Kéo dây từ một đầu sang đầu khác để nối (hoặc chạm đầu này rồi chạm đầu kia). Chạm vào dây để gỡ. Cực + màu đỏ, cực − màu xanh.', 7000); }
+  else if (k === 'lab') { S.rounds = shuffle(OBJ.map((o, j) => j).filter(j => Object.keys(OBJ[j].miss).length >= 3)).slice(0, 2).map(oi => ({ oi })); labPrep(); toast('🧪 Phòng thí nghiệm: bỏ thử một bộ phận ra, đoán xem đồ vật sẽ ra sao, rồi xem kết quả.', 6000); }
+  else if (k === 'care') { S.rounds = shuffle(CARE.slice(L.set[0], L.set[1])).slice(0, 4); carePrep(); toast('🧽 Bảo dưỡng định kỳ: chăm sóc đồ dùng đúng cách để đồ bền lâu, không đợi hỏng mới sửa.', 6000); } }
+
+/* --- thử thách sáng tạo --- */
+function ideaPrep() { const pr = S.rounds[S.ri], g = pr.good.map(objById).sort((a, b) => priceOf(a) - priceOf(b)), ok = g[0], price = priceOf(ok), budget = Math.ceil((price + 1) / 10000) * 10000;
+  const opts = [{ o: ok, ok: 1 }], exp = g.slice(1).find(o => priceOf(o) > budget); if (exp) opts.push({ o: exp, why: `${exp.n} cũng làm được việc này, nhưng lắp hết ${money(priceOf(exp))}, ví chỉ có ${money(budget)}, không đủ tiền.` });
+  for (const id of shuffle(Object.keys(pr.bad))) { if (opts.length >= 3) break; opts.push({ o: objById(id), why: pr.bad[id] }); }
+  S.iopts = shuffle(opts); S.budget = budget; S.start = S.wallet = budget; S.pick = ok; S.ph = 'idea'; }
+const powerOf = o => PLUG.includes(o.id) ? '🔌 Cắm điện' : BAT.includes(o.id) ? '🔋 Dùng pin' : o.id === 'nlmt' ? '☀️ Dùng nắng' : '✋ Không cần điện';
+function ideaTap(x, y) { const b = S.btns.find(b => inR(b, x, y)); if (!b || b.off) return; const it = S.iopts[b.i];
+  if (it.ok) { b.win = 1; good(`Chọn đúng! ${it.o.n} làm được việc này, lắp hết ${money(priceOf(it.o))}, vừa đủ tiền trong ví.`, 4500); S.log.push(`💡 ${S.rounds[S.ri].t} → ${it.o.e} <b>${it.o.n}</b>`); wait = 2.4; S.next = 'ipay'; }
+  else { b.off = true; bad(it.why); } }
+function ipayTap(x, y) { const b = S.btns.find(b => inR(b, x, y)); if (!b || b.off) return; const left = S.budget - priceOf(S.pick);
+  if (S.opts[b.i] === left) { S.wallet = left; updHud(); good(`Đúng rồi! Ví có ${money(S.budget)}, lắp hết ${money(priceOf(S.pick))}, còn lại ${money(left)}.`, 4000); wait = 2.2; S.next = 'inext'; }
+  else { b.off = true; bad(`Lấy ${money(S.budget)} bớt đi ${money(priceOf(S.pick))} nhé.`); } }
+function drawIdea(c) { const R = S.payR, fs = land ? 19 : 17; panel(c, R.x, R.y, R.w, R.h, CREAM, 16); c.fillStyle = INK; c.textAlign = 'left'; c.textBaseline = 'top'; c.font = F(800, fs); let y = R.y + 12;
+  c.fillText('💡 Việc cần làm:', R.x + 14, y); y += fs * 1.35; c.font = F(700, fs); for (const l of wrap(c, S.rounds[S.ri].t, R.w - 28)) { c.fillText(l, R.x + 14, y); y += fs * 1.3; }
+  c.font = F(800, fs); c.fillText(`👛 Ví có ${money(S.budget)}`, R.x + 14, y + 4);
+  const notes = toNotes(S.budget), nw = Math.min(52, (R.w - 28) / Math.max(5, notes.length) - 4); notes.forEach((v, i) => drawNote(c, R.x + 14 + i * (nw + 4), R.y + R.h - nw * 0.48 - 10, nw, v));
+  for (const b of S.btns) { const it = S.iopts[b.i], o = it.o, hov = inR(b, ptr.x, ptr.y) && !b.off; c.globalAlpha = b.off ? 0.5 : 1; panel(c, b.x, b.y - (hov ? 2 : 0), b.w, b.h, b.win ? '#c8e6c9' : b.off ? '#eeeeee' : '#fff8e1', 14, 4);
+    const f2 = land ? 17 : 16, lines = [o.n, 'Lắp hết: ' + money(priceOf(o)), powerOf(o)]; c.fillStyle = INK;
+    if (land) { const es = Math.min(b.w * 0.3, b.h * 0.3); c.font = EMO(es); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.e, b.x + b.w / 2, b.y + 14 + es * 0.6); let ty = b.y + 24 + es * 1.2; lines.forEach((l, k) => { c.font = F(k ? 700 : 800, f2); for (const s2 of wrap(c, l, b.w - 16)) { c.fillText(s2, b.x + b.w / 2, ty); ty += f2 * 1.3; } }); }
+    else { const es = Math.min(b.h * 0.5, 54); c.font = EMO(es); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.e, b.x + 16 + es * 0.6, b.y + b.h / 2); c.textAlign = 'left'; const tx = b.x + 28 + es * 1.2, ty0 = b.y + b.h / 2 - f2 * 1.3; lines.forEach((l, k) => { c.font = F(k ? 700 : 800, f2); c.fillText(l, tx, ty0 + k * f2 * 1.3, b.w - (tx - b.x) - 10); }); }
+    c.globalAlpha = 1; } }
+function drawIpay(c) { const R = S.payR, fs = land ? 19 : 17; panel(c, R.x, R.y, R.w, R.h, CREAM, 16); c.font = F(800, fs); c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'top'; let y = R.y + 14;
+  for (const l of [`👛 Ví có: ${money(S.budget)}`, `${S.pick.e} Lắp ${S.pick.n.toLowerCase()} hết: ${money(priceOf(S.pick))}`, 'Ví còn lại bao nhiêu tiền?']) for (const s2 of wrap(c, l, R.w - 24)) { c.fillText(s2, R.x + R.w / 2, y); y += fs * 1.3; }
+  S.btns.forEach(b => btn(c, b, money(S.opts[b.i]), '#fff8e1')); }
+
+/* --- mạch điện tự nối --- */
+const tKeys = k => POLAR[k] ? ['p', 'n'] : ['a', 'b'];
+function circPrep() { const R = CIRC[S.rounds[S.ri]]; S.comps = R.c.map((k, i) => ({ k, i })); S.wires = []; S.wsel = null; S.dragFrom = null; S.lit = 0; S.dir = 1; S.err = null; S.swOn = false; S.path = null; S.ph = 'circ'; runT = 0; }
+function circLayout(A) { let OA, TA; if (land) { OA = { x: A.x, y: A.y, w: A.w * 0.68, h: A.h }; TA = { x: A.x + A.w * 0.68 + 12, y: A.y, w: A.w * 0.32 - 12, h: A.h }; } else { OA = { x: A.x, y: A.y, w: A.w, h: A.h - 76 }; TA = { x: A.x, y: A.y + A.h - 64, w: A.w, h: 64 }; }
+  S.OA = OA; S.TA = TA; S.btns = land ? [{ ct: 'test', x: TA.x, y: TA.y + TA.h / 2 - 70, w: TA.w, h: 60 }, { ct: 'clear', x: TA.x, y: TA.y + TA.h / 2 + 10, w: TA.w, h: 60 }] : [{ ct: 'test', x: TA.x, y: TA.y, w: TA.w * 0.6 - 5, h: 60 }, { ct: 'clear', x: TA.x + TA.w * 0.6 + 5, y: TA.y, w: TA.w * 0.4 - 5, h: 60 }];
+  const n = S.comps.length, pos = n === 2 ? [[0.5, 0.72], [0.5, 0.3]] : n === 3 ? [[0.5, 0.74], [0.26, 0.3], [0.74, 0.3]] : [[0.27, 0.74], [0.73, 0.74], [0.26, 0.3], [0.74, 0.3]], sz = Math.min(OA.w * (n >= 4 ? 0.27 : 0.32), OA.h * 0.3, 210);
+  S.comps.forEach((cp, i) => { cp.cx = OA.x + pos[i][0] * OA.w; cp.cy = OA.y + pos[i][1] * OA.h; cp.sz = sz; }); }
+function tpos(key) { const cp = S.comps[parseInt(key)], t = key.slice(-1), s = cp.sz, x = cp.cx, y = cp.cy;
+  if (cp.k === 'bat') return t === 'p' ? [x + s * 0.6, y] : [x - s * 0.6, y];
+  if (cp.k === 'bulb') return t === 'a' ? [x - s * 0.34, y + s * 0.36] : [x + s * 0.34, y + s * 0.36];
+  if (cp.k === 'led') return t === 'n' ? [x - s * 0.3, y + s * 0.34] : [x + s * 0.3, y + s * 0.42];
+  if (cp.k === 'sw') return t === 'a' ? [x - s * 0.52, y + s * 0.1] : [x + s * 0.52, y + s * 0.1];
+  return t === 'n' ? [x - s * 0.46, y + s * 0.38] : [x + s * 0.46, y + s * 0.38]; }
+const allTerms = () => S.comps.flatMap(cp => tKeys(cp.k).map(t => cp.i + t));
+function termAt(x, y) { let best = null, bd = 1e9; for (const k of allTerms()) { const [tx, ty] = tpos(k), d = Math.hypot(x - tx, y - ty), r = Math.max(22, S.comps[0].sz * 0.16); if (d < r && d < bd) { bd = d; best = k; } } return best; }
+function termName(k) { const cp = S.comps[parseInt(k)], t = k.slice(-1), two = S.comps.filter(q => q.k === cp.k).length > 1 ? (cp.i === S.comps.findIndex(q => q.k === cp.k) ? ' thứ nhất' : ' thứ hai') : '';
+  if (cp.k === 'bat') return `cực ${t === 'p' ? '+' : '−'} của pin${two}`; if (POLAR[cp.k]) return `chân ${t === 'p' ? '+' : '−'} của ${CNAME[cp.k].toLowerCase()}`; return `${t === 'a' ? 'đầu trái' : 'đầu phải'} của ${CNAME[cp.k].toLowerCase()}`; }
+function addWire(a, b) { if (parseInt(a) === parseInt(b)) { const cp = S.comps[parseInt(a)]; if (cp.k === 'bat') return bad('Nối hai cực của cùng một viên pin vào nhau là chập mạch, pin nóng lên rất nguy hiểm!'); return toast(`💡 Hai đầu của cùng ${CNAME[cp.k].toLowerCase()} nối vào nhau thì điện không đi qua nó. Nối sang bộ phận khác nhé.`, 3500); }
+  if (S.wires.some(w => (w[0] === a && w[1] === b) || (w[0] === b && w[1] === a))) return; S.wires.push([a, b]); S.lit = 0; S.err = null; runT = 0; sfx.snap(); }
+function circEval() { const nb = {}; for (const k of allTerms()) nb[k] = []; for (const [a, b] of S.wires) { nb[a].push(b); nb[b].push(a); }
+  for (const k of allTerms()) if (!nb[k].length) return { msg: `Mạch còn hở: ${termName(k)} chưa nối dây. Điện phải đi thành một vòng kín.` };
+  for (const k of allTerms()) if (nb[k].length > 1) return { msg: `${termName(k).charAt(0).toUpperCase() + termName(k).slice(1)} đang nối nhiều dây quá. Mỗi đầu chỉ nối một dây thôi.` };
+  let t = '0p'; const seq = ['0p'], vis = [0], entry = {};
+  for (let g = 0; g < 20; g++) { const u = nb[t][0], cu = parseInt(u); seq.push(u);
+    if (cu === 0) { if (vis.every(i => S.comps[i].k === 'bat')) return { msg: 'Chập mạch! Điện từ cực + chạy thẳng về cực − mà không qua đèn hay động cơ. Pin nóng lên, rất nguy hiểm.', kind: 'short' }; break; }
+    if (vis.includes(cu)) return { msg: 'Có dây nối vòng lại sai chỗ. Gỡ hết dây rồi nối lại theo vòng từ cực + về cực − nhé.' };
+    vis.push(cu); entry[cu] = u.slice(-1); const other = cu + tKeys(S.comps[cu].k).find(q => q !== u.slice(-1)); seq.push(other); t = other; }
+  const lost = S.comps.filter(cp => !vis.includes(cp.i)); if (lost.length) return { msg: `${lost.map(cp => CNAME[cp.k]).join(' và ')} chưa nằm trong vòng điện đi từ cực + về cực − của pin.` };
+  for (const cp of S.comps) { if (cp.i && cp.k === 'bat' && entry[cp.i] !== 'n') return { msg: 'Hai viên pin đang lắp ngược chiều nhau nên điện không chạy. Nối cực + viên này với cực − viên kia.', kind: 'batrev' };
+    if (cp.k === 'led' && entry[cp.i] !== 'p') return { msg: 'Đèn LED lắp ngược chiều nên không sáng. Chân + của đèn phải nối về phía cực + của pin.', kind: 'ledrev' }; }
+  const m = S.comps.find(cp => cp.k === 'mot'); return { ok: 1, rev: m && entry[m.i] !== 'p', seq }; }
+function circSolution() { const order = [0].concat(S.comps.filter(cp => cp.i && cp.k === 'bat').map(cp => cp.i), S.comps.filter(cp => cp.k !== 'bat').map(cp => cp.i)), out = []; let from = '0p';
+  for (const i of order.slice(1)) { const k = S.comps[i].k, en = k === 'bat' ? 'n' : POLAR[k] ? 'p' : 'a', ex = tKeys(k).find(q => q !== en); out.push([from, i + en]); from = i + ex; } out.push([from, '0n']); return out; }
+const sameW = (w, v) => (w[0] === v[0] && w[1] === v[1]) || (w[0] === v[1] && w[1] === v[0]);
+function circTest() { const R = CIRC[S.rounds[S.ri]]; if (!S.wires.length) return toast('💡 Chưa có dây nào. Kéo dây từ cực + của pin sang bộ phận khác nhé.', 3500);
+  const e = circEval(); S.swOn = true; sfx.boot();
+  if (!e.ok) { S.err = e.kind || 'open'; bad(e.msg); wait = 1.6; S.next = 'circoff'; return; }
+  S.lit = 1; S.path = e.seq; runT = 0.01;
+  if (e.rev) { S.dir = -1; bad('Cánh quạt quay ngược chiều mũi tên rồi! Đổi chỗ hai dây ở động cơ cho nhau.'); wait = 2.6; S.next = 'circoff'; return; }
+  S.dir = 1; good(R.tip, 6000); S.log.push(`🔋 ${R.tip}`); wait = 3.6; S.next = 'cnext'; }
+function circDown(x, y) { const b = S.btns.find(b => inR(b, x, y)); if (b) { if (b.ct === 'test') circTest(); else { S.wires = []; S.wsel = null; S.lit = 0; S.err = null; runT = 0; sfx.snap(); } return; }
+  if (S.lit) return; const k = termAt(x, y);
+  if (k) { if (S.wsel && S.wsel !== k) { addWire(S.wsel, k); S.wsel = null; S.dragFrom = null; } else if (S.wsel === k) { S.wsel = null; } else { S.wsel = k; S.dragFrom = k; } return; }
+  const wi = S.wires.findIndex(w => segD(x, y, tpos(w[0]), tpos(w[1])) < 13); if (wi >= 0) { S.wires.splice(wi, 1); S.err = null; sfx.snap(); toast('✂️ Đã gỡ một dây.', 1500); return; } S.wsel = null; }
+function circUp(x, y) { const f = S.dragFrom; S.dragFrom = null; if (!f || S.wsel !== f) return; const k = termAt(x, y); if (k && k !== f) { addWire(f, k); S.wsel = null; } }
+function drawComp(c, cp, t) { const x = cp.cx, y = cp.cy, s = cp.sz; c.save(); c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 2.5;
+  const lead = (k) => { const [tx, ty] = tpos(cp.i + k); return [tx, ty]; }, line = (a, b, col, w) => { c.strokeStyle = col || INK; c.lineWidth = w || 3; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); };
+  if (cp.k === 'bat') { const w = s * 0.96, h = s * 0.36, x0 = x - w / 2; if (S.err === 'short') { c.fillStyle = 'rgba(244,67,54,0.35)'; c.beginPath(); c.arc(x, y, s * 0.62, 0, TAU); c.fill(); }
+    c.fillStyle = '#37474f'; roundRect(c, x0, y - h / 2, w * 0.62, h, 8); c.fill(); c.stroke(); c.fillStyle = '#ffb300'; roundRect(c, x0 + w * 0.6, y - h / 2, w * 0.4, h, 8); c.fill(); c.stroke(); c.fillStyle = '#bdbdbd'; c.fillRect(x0 + w, y - h * 0.2, s * 0.05, h * 0.4); c.strokeRect(x0 + w, y - h * 0.2, s * 0.05, h * 0.4);
+    c.font = F(800, h * 0.7); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.fillText('−', x0 + w * 0.2, y + 1); c.fillStyle = INK; c.fillText('+', x0 + w * 0.8, y + 1); c.font = F(800, Math.max(12, h * 0.34)); c.fillStyle = '#fff'; c.fillText('PIN', x0 + w * 0.42, y + 1); }
+  else if (cp.k === 'bulb') { const gx = x, gy = y - s * 0.12, r = s * 0.26; if (S.lit) { const gl = c.createRadialGradient(gx, gy, r * 0.3, gx, gy, r * 2.2); gl.addColorStop(0, 'rgba(255,235,59,0.9)'); gl.addColorStop(1, 'rgba(255,235,59,0)'); c.fillStyle = gl; c.beginPath(); c.arc(gx, gy, r * 2.2, 0, TAU); c.fill(); }
+    line(lead('a'), [x - s * 0.08, y + s * 0.26]); line(lead('b'), [x + s * 0.08, y + s * 0.26]); c.fillStyle = S.lit ? '#fff59d' : '#f5f5f5'; c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); c.arc(gx, gy, r, 0, TAU); c.fill(); c.stroke();
+    c.strokeStyle = S.lit ? '#ff6f00' : '#9e9e9e'; c.lineWidth = 2; c.beginPath(); c.moveTo(gx - r * 0.4, gy + r * 0.5); c.lineTo(gx - r * 0.3, gy - r * 0.1); c.lineTo(gx - r * 0.1, gy + r * 0.1); c.lineTo(gx + r * 0.1, gy - r * 0.1); c.lineTo(gx + r * 0.3, gy + r * 0.1); c.lineTo(gx + r * 0.4, gy + r * 0.5); c.stroke();
+    c.fillStyle = '#9e9e9e'; c.strokeStyle = INK; c.lineWidth = 2.5; roundRect(c, x - s * 0.14, y + s * 0.1, s * 0.28, s * 0.16, 4); c.fill(); c.stroke(); }
+  else if (cp.k === 'led') { const on = S.lit && S.err == null; if (on) { const gl = c.createRadialGradient(x, y - s * 0.12, 4, x, y - s * 0.12, s * 0.5); gl.addColorStop(0, 'rgba(255,23,68,0.7)'); gl.addColorStop(1, 'rgba(255,23,68,0)'); c.fillStyle = gl; c.beginPath(); c.arc(x, y - s * 0.12, s * 0.5, 0, TAU); c.fill(); }
+    line([x - s * 0.07, y + s * 0.08], lead('n'), '#78909c', 3); line([x + s * 0.07, y + s * 0.08], lead('p'), '#78909c', 3); c.fillStyle = on ? '#ff1744' : '#ffcdd2'; c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x - s * 0.15, y + s * 0.08); c.lineTo(x - s * 0.15, y - s * 0.12); c.arc(x, y - s * 0.12, s * 0.15, Math.PI, 0); c.lineTo(x + s * 0.15, y + s * 0.08); c.closePath(); c.fill(); c.stroke(); }
+  else if (cp.k === 'sw') { const on = S.swOn || S.lit; c.fillStyle = '#a1887f'; roundRect(c, x - s * 0.42, y + s * 0.04, s * 0.84, s * 0.16, 6); c.fill(); c.stroke(); line(lead('a'), [x - s * 0.3, y + s * 0.1]); line(lead('b'), [x + s * 0.3, y + s * 0.1]);
+    c.fillStyle = '#ffd54f'; [-0.3, 0.3].forEach(k => { c.beginPath(); c.arc(x + s * k, y + s * 0.04, s * 0.05, 0, TAU); c.fill(); c.stroke(); }); line([x - s * 0.3, y + s * 0.04], on ? [x + s * 0.3, y + s * 0.02] : [x + s * 0.2, y - s * 0.26], '#607d8b', 7); c.fillStyle = '#e53935'; const hx = on ? x + s * 0.3 : x + s * 0.2, hy = on ? y + s * 0.02 : y - s * 0.26; c.beginPath(); c.arc(hx, hy, s * 0.05, 0, TAU); c.fill(); c.stroke(); }
+  else if (cp.k === 'mot') { const fy = y - s * 0.2, ang = S.lit ? runT * 10 * S.dir : 0; line(lead('n'), [x - s * 0.12, y + s * 0.2]); line(lead('p'), [x + s * 0.12, y + s * 0.2]); c.fillStyle = '#90a4ae'; c.beginPath(); c.arc(x, y + s * 0.1, s * 0.2, 0, TAU); c.fill(); c.stroke(); line([x, y - s * 0.1], [x, fy], INK, 4);
+    c.save(); c.translate(x, fy); c.rotate(ang); c.fillStyle = '#4fc3f7'; for (let k = 0; k < 3; k++) { c.rotate(TAU / 3); c.beginPath(); c.ellipse(s * 0.17, 0, s * 0.17, s * 0.06, 0, 0, TAU); c.fill(); c.stroke(); } c.restore();
+    c.strokeStyle = '#2e7d32'; c.lineWidth = 4; c.beginPath(); c.arc(x, fy, s * 0.43, -Math.PI * 0.85, -Math.PI * 0.15); c.stroke(); const ax = x + Math.cos(-Math.PI * 0.15) * s * 0.43, ay = fy + Math.sin(-Math.PI * 0.15) * s * 0.43; c.fillStyle = '#2e7d32'; c.beginPath(); c.moveTo(ax + 9, ay - 2); c.lineTo(ax - 6, ay - 9); c.lineTo(ax - 2, ay + 8); c.closePath(); c.fill(); }
+  c.font = F(800, Math.max(14, s * 0.12)); c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText(CNAME[cp.k], x, y + s * (cp.k === 'bat' ? 0.26 : 0.52)); c.restore(); }
+function drawTerm(c, k, t) { const [x, y] = tpos(k), cp = S.comps[parseInt(k)], tt = k.slice(-1), r = Math.max(11, cp.sz * 0.09), col = tt === 'p' ? '#e53935' : tt === 'n' ? '#1e88e5' : '#78909c';
+  if (S.wsel === k) { c.strokeStyle = '#ff6f00'; c.lineWidth = 4; c.beginPath(); c.arc(x, y, r + 6 + Math.sin(t * 8) * 2, 0, TAU); c.stroke(); }
+  c.fillStyle = col; c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.stroke(); c.strokeStyle = INK; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, r + 1.5, 0, TAU); c.stroke();
+  if (tt === 'p' || tt === 'n') { c.fillStyle = '#fff'; c.font = F(800, r * 1.6); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(tt === 'p' ? '+' : '−', x, y + 1); } }
+const WCOL = ['#e53935', '#1e88e5', '#43a047', '#fb8c00', '#8e24aa', '#00897b'];
+function drawCirc(c, t) { const OA = S.OA; panel(c, OA.x, OA.y, OA.w, OA.h, '#e8f5e9', 18); c.save(); roundRect(c, OA.x, OA.y, OA.w, OA.h, 18); c.clip(); c.fillStyle = 'rgba(46,125,50,0.12)'; for (let x = OA.x + 10; x < OA.x + OA.w; x += 22) for (let y = OA.y + 10; y < OA.y + OA.h; y += 22) { c.beginPath(); c.arc(x, y, 2, 0, TAU); c.fill(); }
+  for (const cp of S.comps) drawComp(c, cp, t);
+  S.wires.forEach((w, i) => { const a = tpos(w[0]), b = tpos(w[1]); c.lineCap = 'round'; c.strokeStyle = INK; c.lineWidth = 9; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); c.strokeStyle = WCOL[i % WCOL.length]; c.lineWidth = 5; c.stroke(); });
+  if (S.wsel) { const a = tpos(S.wsel); c.setLineDash([8, 6]); c.strokeStyle = '#ff6f00'; c.lineWidth = 4; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(ptr.x, ptr.y); c.stroke(); c.setLineDash([]); }
+  if (S.lit && S.path && runT > 0) { const pts = S.path.map(tpos), seg = []; let tot = 0; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); tot += d; }
+    c.fillStyle = '#ffeb3b'; c.strokeStyle = INK; c.lineWidth = 1.5; const gap = 34; for (let d0 = (runT * 90 * (S.dir || 1)) % gap; d0 < tot; d0 += gap) { let d = (d0 + gap) % gap === d0 ? d0 : d0; d = ((d % tot) + tot) % tot; let i = 0; while (i < seg.length && d > seg[i]) { d -= seg[i]; i++; } if (i >= seg.length) continue; const k = seg[i] ? d / seg[i] : 0, px = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, py = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k; c.beginPath(); c.arc(px, py, 5, 0, TAU); c.fill(); c.stroke(); } }
+  for (const k of allTerms()) drawTerm(c, k, t); c.restore();
+  S.btns.forEach(b => btn(c, b, b.ct === 'test' ? '⚡ Bật công tắc thử' : '🧹 Gỡ hết dây', b.ct === 'test' ? '#ffe082' : CREAM)); }
+
+/* --- phòng thí nghiệm --- */
+function labPrep() { const R = S.rounds[S.ri]; O = OBJ[R.oi]; S.placed = new Set(O.parts.map(p => p.id)); S.done = new Set(); S.ei = 0; S.cur = null; S.ph = 'lab'; runT = 0.01; }
+function labTap(x, y) { const p = hitPart(x, y); if (!p) return;
+  if (!O.miss[p.id]) return toast(`💡 ${p.n} giữ cho ${O.n.toLowerCase()} chắc chắn. Thử bộ phận có dấu ? để thấy rõ hơn nhé.`, 3500); if (S.done.has(p.id)) return toast('💡 Bộ phận này đã thử rồi. Chọn bộ phận khác có dấu ? nhé.', 2500);
+  S.cur = p.id; S.placed.delete(p.id); runT = 0; sfx.snap(); const others = shuffle(Object.keys(O.miss).filter(k => k !== p.id)).slice(0, 2); S.qopts = shuffle([{ t: O.miss[p.id], ok: true }].concat(others.map(k => ({ t: O.miss[k] })))); S.qDone = 0; setPh('labq'); }
+function labAnswer(b) { const o = S.qopts[b.i], p = partOf(S.cur), why = p.f.charAt(0).toLowerCase() + p.f.slice(1); S.qDone = 1;
+  if (o.ok) good(`Dự đoán đúng! Vì ${why}`, 5500); else { b.off = true; bad(`Chưa đúng như dự đoán. Vì ${why}`); }
+  S.log.push(`${O.e} Bỏ <b>${p.n.toLowerCase()}</b> → ${O.miss[p.id]}`); setPh('labr'); wait = 4.2; S.next = 'labback'; }
+
+/* --- bảo dưỡng định kỳ --- */
+function carePrep() { const R = S.rounds[S.ri]; O = objById(R.id); S.placed = new Set(O.parts.map(p => p.id)); S.dirty = 1; runT = 0; S.qDone = 0; S.qopts = shuffle(R.opts.map((t, i) => ({ t, ok: i === 0 }))); S.ph = 'care'; }
+function careAnswer(b) { const R = S.rounds[S.ri], o = S.qopts[b.i]; if (o.ok) { S.qDone = 1; good(R.exp, 5000); wait = 2.6; S.next = 'care2'; } else { b.off = true; bad('Cách này chưa đúng: có thể làm hỏng đồ hoặc không an toàn. Nghĩ lại nhé.'); } }
+function care2Tap(x, y) { const R = S.rounds[S.ri], p = hitPart(x, y), tp = partOf(R.part);
+  if (!p || p.id !== R.part) return toast(`💡 Việc cần làm ở ${tp.n.toLowerCase()}. Chạm vào đó nhé.`, 2600);
+  S.dirty = 0; runT = 0.01; kitGood(); sfx.good(); const [hx, hy] = P(...hpt(p)); burst(hx, hy); burst(hx, hy); toast(`✨ Xong rồi! ${O.n} sạch đẹp, chạy tốt. 📅 ${R.often}.`, 3800); S.log.push(`${O.e} <b>${O.n}</b>: ${R.opts[0].charAt(0).toLowerCase() + R.opts[0].slice(1)}. 📅 ${R.often}.`); wait = 3; S.next = 'carenext'; }
+function drawDirt(c, t) { const R = S.rounds[S.ri]; if (!S.dirty) return; const p = partOf(R.part), b = bbox(p);
+  if (['long', 'non', 'pin'].includes(R.dirt)) { const [x, y] = P(...hpt(p)), r = Math.max(26, Math.max(b.w, b.h) * S.s * 0.6); c.save(); c.setLineDash([7, 5]); c.strokeStyle = '#e53935'; c.lineWidth = 4; c.beginPath(); c.arc(x, y, r + Math.sin(t * 5) * 3, 0, TAU); c.stroke(); c.restore(); c.font = EMO(24); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(R.dirt === 'long' ? '🔩' : R.dirt === 'non' ? '💨' : '🔋', x + r * 0.75, y - r * 0.75); return; }
+  const col = { bui: 'rgba(120,120,120,0.75)', kho: 'rgba(93,64,55,0.8)', gi: 'rgba(191,90,30,0.85)', can: 'rgba(255,255,255,0.95)', ban: 'rgba(233,30,99,0.6)' }[R.dirt] || '#999';
+  for (let k = 0; k < 26; k++) { const fx = (Math.sin(k * 12.9898) * 43758.5453) % 1, fy = (Math.sin(k * 78.233) * 12345.678) % 1, ux = b.x + Math.abs(fx) * b.w, uy = b.y + Math.abs(fy) * b.h, [x, y] = P(ux, uy); c.fillStyle = col; c.beginPath(); c.arc(x, y, 3 + (k % 4), 0, TAU); c.fill(); if (R.dirt === 'can') { c.strokeStyle = 'rgba(0,0,0,0.35)'; c.lineWidth = 1; c.stroke(); } } }
+
+/* --- vẽ, chạm, gợi ý chung --- */
+function textPanel(c, T, lines, bg) { const fs = land ? 17 : 15; panel(c, T.x, T.y, T.w, T.h, bg || '#fff8e1', 14); c.font = F(800, fs); c.fillStyle = INK; c.textAlign = 'left'; c.textBaseline = 'top'; let y = T.y + 10; for (const l of lines) for (const s2 of wrap(c, l, T.w - 24)) { if (y + fs > T.y + T.h - 4) return; c.fillText(s2, T.x + 12, y); y += fs * 1.28; } }
+function newLayout(A, ph) {
+  if (ph === 'idea') { const top = land ? A.h * 0.36 : Math.min(A.h * 0.32, 220); S.payR = { x: A.x, y: A.y, w: A.w, h: top }; const n = S.iopts.length, g = 10, y0 = A.y + top + 12, hh = A.h - top - 12;
+    if (land) { const cw = (A.w - g * (n - 1)) / n; S.iopts.forEach((o, i) => S.btns.push({ i, x: A.x + i * (cw + g), y: y0, w: cw, h: Math.min(hh, 240) })); } else { const ch = Math.min(112, (hh - g * (n - 1)) / n); S.iopts.forEach((o, i) => S.btns.push({ i, x: A.x, y: y0 + i * (ch + g), w: A.w, h: ch })); } return true; }
+  if (ph === 'circ') { circLayout(A); return true; }
+  return false; }
+function newDown(x, y, ph) { if (ph === 'idea') { ideaTap(x, y); return true; } if (ph === 'ipay') { ipayTap(x, y); return true; } if (ph === 'circ') { circDown(x, y); return true; }
+  if (ph === 'lab') { labTap(x, y); return true; } if (ph === 'labr' || ph === 'carer') return true;
+  if (ph === 'labq' || ph === 'care') { const b = S.btns.find(b => inR(b, x, y)); if (b && !b.off && !S.qDone) (ph === 'labq' ? labAnswer : careAnswer)(b); return true; }
+  if (ph === 'care2') { care2Tap(x, y); return true; } return false; }
+function newNext(n) {
+  if (n === 'ipay') { const left = S.budget - priceOf(S.pick), d = left >= 10000 ? 10000 : 2000; S.opts = [left, left + d, Math.max(1000, left - (left > d ? d : 1000))].filter((v, i, a) => a.indexOf(v) === i); while (S.opts.length < 3) S.opts.push(left + 1000 * (S.opts.length + 2)); S.opts = shuffle(S.opts); setPh('ipay'); return true; }
+  if (n === 'inext') { if (S.ri + 1 >= S.rounds.length) finish(0.2); else { S.ri++; ideaPrep(); layout(); updHud(); } return true; }
+  if (n === 'circoff') { S.swOn = false; S.lit = 0; runT = 0; return true; }
+  if (n === 'cnext') { if (S.ri + 1 >= S.rounds.length) finish(0.2); else { S.ri++; circPrep(); layout(); updHud(); toast('🔋 Mạch mới! ' + CIRC[S.rounds[S.ri]].t, 4000); } return true; }
+  if (n === 'labback') { S.placed.add(S.cur); S.done.add(S.cur); S.ei++; runT = 0.01; if (S.ei >= 2) { if (S.ri + 1 >= S.rounds.length) finish(0.2); else { S.ri++; labPrep(); layout(); updHud(); toast(`🧪 Thí nghiệm với ${O.n.toLowerCase()}. Chạm vào bộ phận có dấu ? để bỏ ra.`, 3500); } } else setPh('lab'); return true; }
+  if (n === 'care2') { setPh('care2'); return true; }
+  if (n === 'carenext') { if (S.ri + 1 >= S.rounds.length) finish(0.2); else { S.ri++; carePrep(); layout(); updHud(); } return true; }
+  return false; }
+function newPrompt(ph) { if (!L || !NK[L.k]) return null; const R = S.rounds[S.ri];
+  const f = { idea: () => 'Chọn đồ vật làm được việc này mà vẫn đủ tiền trong ví.', ipay: () => 'Tính xem lắp xong ví còn lại bao nhiêu tiền.', circ: () => CIRC[R].t, lab: () => `🧪 Chạm vào bộ phận có dấu ? để bỏ nó ra khỏi ${O.n.toLowerCase()}.`, labq: () => `Bỏ ${partOf(S.cur).n.toLowerCase()} ra rồi bấm thử thì sẽ ra sao? Hãy đoán.`, labr: () => 'Kết quả thí nghiệm', care: () => R.t, care2: () => `Chạm vào ${partOf(R.part).n.toLowerCase()} để làm.` }[ph]; return f ? f() : ''; }
+function newDraw(c, t, ph) {
+  if (ph === 'idea') { drawIdea(c); return true; } if (ph === 'ipay') { drawIpay(c); return true; } if (ph === 'circ') { drawCirc(c, t); return true; }
+  if (['lab', 'labq', 'labr', 'care', 'care2'].includes(ph)) { drawObject(c, t, { ghost: ph === 'labq' || ph === 'labr' }); const T = S.TA;
+    if (ph === 'care' || ph === 'care2') drawDirt(c, t);
+    if (ph === 'lab') { for (const p of O.parts) { if (!O.miss[p.id] || S.done.has(p.id)) continue; const [x, y] = P(...hpt(p)); c.fillStyle = '#8e24aa'; c.beginPath(); c.arc(x, y, 14, 0, TAU); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 3; c.stroke(); c.fillStyle = '#fff'; c.font = F(800, 17); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', x, y + 1); }
+      textPanel(c, T, ['🧪 Thí nghiệm “Nếu thiếu thì sao?”', `Chạm vào bộ phận có dấu ? để bỏ nó ra khỏi ${O.n.toLowerCase()}.`, `Đã làm ${S.ei}/2 thí nghiệm.`], '#f3e5f5'); }
+    if (ph === 'labr') { const p = partOf(S.cur); textPanel(c, T, ['🔬 Kết quả: ' + O.miss[p.id], `💡 ${p.n}: ${p.f}`], '#f3e5f5'); }
+    if (ph === 'care2') { const R = S.rounds[S.ri]; textPanel(c, T, ['🧽 ' + R.opts[0] + '.', `Chạm vào ${partOf(R.part).n.toLowerCase()} để làm.`], '#e0f7fa'); }
+    if (ph === 'labq' || ph === 'care') S.btns.forEach(b => btn(c, b, S.qopts[b.i].t, b.off ? '#eeeeee' : S.qDone && S.qopts[b.i].ok ? '#a5d6a7' : CREAM));
+    return true; }
+  return false; }
+function newHint(ph, tap) { if (!L || !NK[L.k]) return undefined; const opt = (arr, okf, txt) => { const b = S.btns.find(b => okf(b)); return b ? tap(b.x + b.w / 2, b.y + b.h / 2, txt) : false; };
+  if (ph === 'idea') return opt(0, b => S.iopts[b.i].ok, '💡 Làm được việc này và vừa đủ tiền');
+  if (ph === 'ipay') return opt(0, b => S.opts[b.i] === S.budget - priceOf(S.pick), `💡 ${money(S.budget)} bớt ${money(priceOf(S.pick))}`);
+  if (ph === 'labq') return opt(0, b => S.qopts[b.i].ok, '💡 ' + partOf(S.cur).f);
+  if (ph === 'care') return opt(0, b => S.qopts[b.i].ok, '💡 ' + S.rounds[S.ri].exp);
+  if (ph === 'lab') { const p = O.parts.find(p => O.miss[p.id] && !S.done.has(p.id)); return p ? [{ from: () => P(...hpt(p)), kind: 'tap', text: '💡 Thử bỏ bộ phận này' }] : false; }
+  if (ph === 'care2') { const p = partOf(S.rounds[S.ri].part); return [{ from: () => P(...hpt(p)), kind: 'tap', text: '💡 Làm ở đây' }]; }
+  if (ph === 'circ') { if (S.lit) return false; const sol = circSolution(), tb = S.btns.find(b => b.ct === 'test'), cb = S.btns.find(b => b.ct === 'clear');
+    if (S.wires.some(w => !sol.some(v => sameW(w, v)))) { const e = circEval(); return e.ok && !e.rev ? tap(tb.x + tb.w / 2, tb.y + tb.h / 2, '💡 Bật thử xem') : tap(cb.x + cb.w / 2, cb.y + cb.h / 2, '💡 Gỡ hết dây, nối lại'); }
+    const m = sol.find(v => !S.wires.some(w => sameW(w, v))); if (!m) return tap(tb.x + tb.w / 2, tb.y + tb.h / 2, '💡 Bật công tắc thử');
+    return [{ from: () => tpos(m[0]), to: () => tpos(m[1]), kind: 'drag', text: `💡 Nối ${termName(m[0])} với ${termName(m[1])}` }]; }
+  return false; }
+function newTitle() { return { idea: '💡 Kỹ sư sáng tạo!', circ: '🔋 Thợ điện nhí giỏi quá!', lab: '🧪 Nhà khoa học nhí!', care: '🧽 Đồ dùng sạch đẹp, bền lâu!' }[L.k] || '🎉 Giỏi quá!'; }
+function newHow() { const h = { idea: '💡 Giải pháp đã chọn:', circ: '🔋 Điều học được:', lab: '🧪 Kết quả thí nghiệm:', care: '📅 Lịch bảo dưỡng:' }[L.k]; return h ? `<p style="margin:6px 0 0"><b>${h}</b></p><div style="text-align:left;max-width:480px;margin:4px auto 8px;font-size:15px;line-height:1.5">${S.log.join('<br>')}</div>` : ''; }
+
+/* --- sổ tay kỹ sư --- */
+const bookN = () => OBJ.filter((o, i) => prog.stars[i] > 0).length;
+function showBook() { showCard(`<h2>📒 Sổ tay kỹ sư</h2><p class="sub">Lắp xong đồ vật nào thì trang của đồ vật đó được mở. Đã có ${bookN()}/${OBJ.length} trang.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;max-width:620px;margin:8px auto">${OBJ.map((o, i) => prog.stars[i] > 0 ? `<button class="btn ghost" data-act="page" data-i="${i}" style="padding:8px 4px;font-size:14px;line-height:1.25;min-height:78px;margin:0"><span style="font-size:30px">${o.e}</span><br>${o.n}</button>` : `<button class="btn ghost" disabled style="padding:8px 4px;font-size:14px;line-height:1.25;min-height:78px;margin:0;opacity:.45"><span style="font-size:30px">🔒</span><br>Màn ${i + 1}</button>`).join('')}</div>
+  <div class="row"><button class="btn ghost" data-act="menu">☰ Về menu</button></div>`); }
+function showPage(i) { const o = OBJ[i]; if (!o || !(prog.stars[i] > 0)) return; const O0 = O; O = o; const sf = safety(); O = O0;
+  showCard(`<h2>${o.e} ${o.n}</h2><div style="text-align:left;max-width:540px;margin:0 auto;font-size:15px;line-height:1.5">
+  <p style="margin:8px 0 2px"><b>🔩 Các bộ phận</b></p>${o.parts.map(p => `• <b>${p.n}</b>: ${p.f}`).join('<br>')}
+  <p style="margin:10px 0 2px"><b>⚙️ Hoạt động thế nào</b></p>${o.flow.map((f, k) => `${k + 1}. ${f[1]}`).join('<br>')}
+  <p style="margin:10px 0 2px"><b>🧠 Ghi nhớ</b></p>${o.q[2]}
+  <p style="margin:10px 0 2px"><b>⚠️ An toàn khi sửa</b></p>${sf[2]}
+  <p style="margin:10px 0 2px"><b>💵 Giá lắp</b></p>${money(priceOf(o))}</div>
+  <div class="row"><button class="btn" data-act="book">◀ Sổ tay</button><button class="btn ghost" data-act="menu">☰ Về menu</button></div>`); }
 
 const GAME = {
   id: 'xlrn', sharp: true, title: '🏭 XƯỞNG LẮP RÁP NHÍ', hands: 1, tempo: 100, player: 'Thợ lắp ráp nhí', boardTitle: 'Tổng điểm lắp ráp', fmt: s => s + ' điểm', amb: 'factory',
   camHint: '☝️ Chỉ vào món đồ · 🤏 chụm tay để chọn hoặc kéo',
-  hint() { if (!L) return false; const ph = S.ph, tap = (x, y, text) => [{ from: () => [x, y], kind: 'tap', text }];
+  hint() { if (!L) return false; const ph = S.ph, tap = (x, y, text) => [{ from: () => [x, y], kind: 'tap', text }]; const nh = newHint(ph, tap); if (nh !== undefined) return nh;
     if (ph === 'diag') { const p = O.parts.find(p => S.br.has(p.id) && !S.found.has(p.id)); if (!p) return false; return [{ from: () => P(...hpt(p)), kind: 'tap', text: '💡 Kiểm tra bộ phận này' }]; }
     if (ph === 'fbuy') { const it = S.shelf.find(q => !q.bad && S.br.has(q.p.id) && !S.got.has(q.p.n)); return it ? tap(it.r.x + it.r.w / 2, it.r.y + it.r.h / 2, `💡 Mua ${it.label || it.p.n}`) : false; }
     if (ph === 'swap' && [...S.br].some(id => !S.out.has(id))) { let p = partOf([...S.br].find(id => !S.out.has(id))); for (let k = 0; k < 9; k++) { const bl = blockersOf(p); if (!bl.length) break; p = bl[0]; } return [{ from: () => P(...hpt(p)), kind: 'tap', text: `💡 Tháo ${p.n.toLowerCase()} ra` }]; }
@@ -1197,19 +1426,19 @@ const GAME = {
     return false; },
   menu() { let c0 = 0; while (c0 < LEVELS.length - 1 && prog.stars[c0]) c0++; GAME.sel = c0;
     showCard(`<h1>🏭 XƯỞNG LẮP RÁP NHÍ</h1><p class="sub">Đi cửa hàng mua bộ phận, về xưởng lắp ráp đồ vật, bấm thử và tìm hiểu cách hoạt động</p>
-      <div class="lv">${LEVELS.map((L2, i) => `<div class="${unlocked(i) ? '' : 'lock'} ${i === c0 ? 'cur' : ''}" data-act="lv" data-i="${i}" title="${L2.name}">${unlocked(i) ? (L2.k === 'make' ? OBJ[L2.o].e : '🔧') : '🔒'}<small>${'★'.repeat(prog.stars[i] || 0) || '&nbsp;'}</small></div>`).join('')}</div>${menuButtons()}
-      <ul class="how"><li>Màn 1–29: đèn pin, quạt điện, xe đạp, cái ô, đèn học, đồng hồ treo tường, bút bi bấm, ấm siêu tốc, máy sấy tóc, ô tô đồ chơi chạy pin, chuông cửa, nồi cơm điện, máy bơm nước, đèn năng lượng mặt trời, bàn học, cái ghế, giá sách, tủ quần áo, khung bóng rổ, vòi nước, gọt bút chì quay tay, cặp sách, cái kéo, máy tính cầm tay, ổ cắm điện kéo dài, bình xịt tưới cây, máy xay sinh tố, cái dập ghim, cầu trượt.</li><li>🛒 Nhìn bản vẽ, mua đúng bộ phận, tính tiền còn lại trong ví. 🔧 Kéo bộ phận vào đúng chỗ, đúng thứ tự. ⚡ Bấm thử rồi chạm theo đường đi của điện hoặc của lực.</li><li>📏 Dùng thước đo bộ phận trên bản vẽ trước khi mua. Từ màn 13, bộ phận không đặt ở vạch 0: lấy số cuối trừ số đầu. Mua đúng kích cỡ thì mới lắp vừa.</li><li>🔧 Màn 30–33: sửa đồ hỏng. Đọc lời kể, kiểm tra tìm chỗ hỏng, ra cửa hàng mua đồ thay, làm đúng cách an toàn, tháo ra lắp vào, bấm thử, rồi tính xem sửa rẻ hơn mua mới bao nhiêu.</li></ul>`); },
-  action(act, el) { if (act === 'lv') { const i = +el.dataset.i; if (!unlocked(i)) return; GAME.sel = i; card.querySelectorAll('.lv div').forEach(d => d.classList.toggle('cur', +d.dataset.i === i)); return; }
+      <div class="lv">${LEVELS.map((L2, i) => `<div class="${unlocked(i) ? '' : 'lock'} ${i === c0 ? 'cur' : ''}" data-act="lv" data-i="${i}" title="${L2.name}">${unlocked(i) ? (L2.k === 'make' ? OBJ[L2.o].e : NKI[L2.k] || '🔧') : '🔒'}<small>${'★'.repeat(prog.stars[i] || 0) || '&nbsp;'}</small></div>`).join('')}</div>${menuButtons()}<div class="row"><button class="btn alt" data-act="book">📒 Sổ tay kỹ sư (${bookN()}/${OBJ.length})</button></div>
+      <ul class="how"><li>Màn 1–29: đèn pin, quạt điện, xe đạp, cái ô, đèn học, đồng hồ treo tường, bút bi bấm, ấm siêu tốc, máy sấy tóc, ô tô đồ chơi chạy pin, chuông cửa, nồi cơm điện, máy bơm nước, đèn năng lượng mặt trời, bàn học, cái ghế, giá sách, tủ quần áo, khung bóng rổ, vòi nước, gọt bút chì quay tay, cặp sách, cái kéo, máy tính cầm tay, ổ cắm điện kéo dài, bình xịt tưới cây, máy xay sinh tố, cái dập ghim, cầu trượt.</li><li>🛒 Nhìn bản vẽ, mua đúng bộ phận, tính tiền còn lại trong ví. 🔧 Kéo bộ phận vào đúng chỗ, đúng thứ tự. ⚡ Bấm thử rồi chạm theo đường đi của điện hoặc của lực.</li><li>📏 Dùng thước đo bộ phận trên bản vẽ trước khi mua. Từ màn 13, bộ phận không đặt ở vạch 0: lấy số cuối trừ số đầu. Mua đúng kích cỡ thì mới lắp vừa.</li><li>🔧 Màn 30–33: sửa đồ hỏng. Đọc lời kể, kiểm tra tìm chỗ hỏng, ra cửa hàng mua đồ thay, làm đúng cách an toàn, tháo ra lắp vào, bấm thử, rồi tính xem sửa rẻ hơn mua mới bao nhiêu. Khách hàng mang đồ đến nhờ, sửa xong được tiền công.</li><li>💡 Màn 34–35: thử thách sáng tạo. Đọc việc cần làm, chọn đồ vật phù hợp mà vẫn đủ tiền.</li><li>🔋 Màn 36–37: tự nối mạch điện. Cực + màu đỏ, cực − màu xanh. Pin, đèn LED, động cơ phải nối đúng chiều.</li><li>🧪 Màn 38: phòng thí nghiệm. Bỏ thử một bộ phận, đoán xem đồ vật sẽ ra sao.</li><li>🧽 Màn 39–40: bảo dưỡng định kỳ. Chăm sóc đồ dùng đúng cách để đồ bền, không đợi hỏng mới sửa.</li><li>📒 Lắp xong đồ vật nào, trang sổ tay kỹ sư của đồ vật đó được mở. Các màn 34–40 mở sau khi lắp xong 3 đồ vật đầu.</li></ul>`); },
+  action(act, el) { if (act === 'book') return showBook(); if (act === 'page') return showPage(+el.dataset.i); if (act === 'lv') { const i = +el.dataset.i; if (!unlocked(i)) return; GAME.sel = i; card.querySelectorAll('.lv div').forEach(d => d.classList.toggle('cur', +d.dataset.i === i)); return; }
     if (act === 'next') { app = 'play'; hideCard(); return loadLevel(LV + 1); } if (act === 'replay') { app = 'play'; hideCard(); return loadLevel(LV); } },
   pauseExtra() { return '<button class="btn ghost" data-act="replay">↺ Chơi lại màn</button>'; },
   start() { loadLevel(GAME.sel || 0); }, resize() { layout(); }, down, move, up,
   update(dt) { if (!L) return; if (banner) { banner.t += dt; if (banner.t > 2.4) banner = null; } if (runT > 0) runT += dt;
     for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 500 * dt; p.life -= dt; } parts = parts.filter(p => p.life > 0);
-    if (wait) { wait -= dt; if (wait <= 0) { wait = 0; const n = S.next; S.next = null; if (n === 'pay') setPh('pay'); else if (n === 'build') { S.wallet = S.start - S.total; setPh('build'); toast('🔧 Về xưởng rồi! Kéo từng bộ phận vào chỗ nét đứt. Có bộ phận phải lắp trước, bộ phận khác lắp sau.', 5000); } else if (n === 'quiz') setPh('quiz'); else if (n === 'fbuy') { if (S.dims.length && !S.mdone) { S.mdims = S.dims; S.mhard = LV - OBJ.length >= 2; S.mi = 0; measurePrep(); layout(); updHud(); if (!S.mhard) toast('📏 Đo bộ phận hỏng để mua đúng cỡ.', 3500); } else fbuyStart(); } else if (n === 'mnext') { S.mi++; if (S.mi < S.mdims.length) { measurePrep(); layout(); updHud(); } else if (L.k === 'make') { setPh('shop'); toast('🛒 Đo xong rồi! Giờ ra cửa hàng mua đúng bộ phận, đúng kích cỡ.', 4000); } else { S.mdone = 1; fbuyStart(); } } else if (n === 'fsafe') { S.qDone = 0; setPh('fsafe'); } else if (n === 'swap') { setPh('swap'); toast('🔧 Về xưởng thay đồ. Chạm vào bộ phận để tháo ra. Cái nào chắn bên ngoài thì phải tháo trước.', 5000); } else if (n === 'fsave') fsaveStart(); else if (n === 'fixnext') { if (S.ri + 1 >= S.rounds.length) finish(0.2); else { S.ri++; fixStart(); layout(); updHud(); } } } } },
+    if (wait) { wait -= dt; if (wait <= 0) { wait = 0; const n = S.next; S.next = null; if (newNext(n)) { } else if (n === 'pay') setPh('pay'); else if (n === 'build') { S.wallet = S.start - S.total; setPh('build'); toast('🔧 Về xưởng rồi! Kéo từng bộ phận vào chỗ nét đứt. Có bộ phận phải lắp trước, bộ phận khác lắp sau.', 5000); } else if (n === 'quiz') setPh('quiz'); else if (n === 'fbuy') { if (S.dims.length && !S.mdone) { S.mdims = S.dims; S.mhard = LV - OBJ.length >= 2; S.mi = 0; measurePrep(); layout(); updHud(); if (!S.mhard) toast('📏 Đo bộ phận hỏng để mua đúng cỡ.', 3500); } else fbuyStart(); } else if (n === 'mnext') { S.mi++; if (S.mi < S.mdims.length) { measurePrep(); layout(); updHud(); } else if (L.k === 'make') { setPh('shop'); toast('🛒 Đo xong rồi! Giờ ra cửa hàng mua đúng bộ phận, đúng kích cỡ.', 4000); } else { S.mdone = 1; fbuyStart(); } } else if (n === 'fsafe') { S.qDone = 0; setPh('fsafe'); } else if (n === 'swap') { setPh('swap'); toast('🔧 Về xưởng thay đồ. Chạm vào bộ phận để tháo ra. Cái nào chắn bên ngoài thì phải tháo trước.', 5000); } else if (n === 'fsave') fsaveStart(); else if (n === 'fixnext') { if (S.ri + 1 >= S.rounds.length) finish(0.2); else { S.ri++; fixStart(); layout(); updHud(); const C = S.rounds[S.ri].cust; if (C) toast(`${C[0]} ${C[1]} mang ${O.n.toLowerCase()} đến nhờ sửa. Đọc lời kể rồi tìm chỗ hỏng nhé.`, 4500); } } } } },
   draw(c, t) { drawBg(c); if (!L) return; drawPrompt(c); const ph = S.ph;
-    if (ph === 'shop' || ph === 'fbuy') drawShop(c, t); else if (ph === 'pay' || ph === 'fsave') drawPay(c); else if (ph === 'measure') drawMeasure(c);
+    if (newDraw(c, t, ph)) { } else if (ph === 'shop' || ph === 'fbuy') drawShop(c, t); else if (ph === 'pay' || ph === 'fsave') drawPay(c); else if (ph === 'measure') drawMeasure(c);
     else { drawObject(c, t, { ghost: ph === 'build' || ph === 'swap' }); if (ph === 'build' || ph === 'swap') drawTray(c, t); if (ph === 'test' || ph === 'flow' || ph === 'run') S.btns.forEach(b => b.test && btn(c, b, ph === 'test' ? O.test : `${O.e} Đang chạy…`, ph === 'test' ? '#ffe082' : '#c8e6c9'));
-      if (ph === 'diag') { const T = S.TA, R = S.rounds[S.ri], fs = land ? 17 : 15; panel(c, T.x, T.y, T.w, T.h, '#fff8e1', 14); c.font = F(800, fs); c.fillStyle = INK; c.textAlign = 'left'; c.textBaseline = 'top'; let y = T.y + 10; for (const l of ['📢 Lời kể:'].concat(R.br.map(id => '• ' + O.miss[id]))) for (const s2 of wrap(c, l, T.w - 24)) { if (y + fs > T.y + T.h - 4) break; c.fillText(s2, T.x + 12, y); y += fs * 1.25; } }
+      if (ph === 'diag') { const T = S.TA, R = S.rounds[S.ri], fs = land ? 17 : 15; panel(c, T.x, T.y, T.w, T.h, '#fff8e1', 14); c.font = F(800, fs); c.fillStyle = INK; c.textAlign = 'left'; c.textBaseline = 'top'; let y = T.y + 10; for (const l of [R.cust ? `${R.cust[0]} ${R.cust[1]} kể:` : '📢 Lời kể:'].concat(R.br.map(id => '“' + O.miss[id] + '”'))) for (const s2 of wrap(c, l, T.w - 24)) { if (y + fs > T.y + T.h - 4) break; c.fillText(s2, T.x + 12, y); y += fs * 1.25; } }
       if (ph === 'fsafe') S.btns.forEach(b => btn(c, b, S.qopts[b.i].t, b.off ? '#eeeeee' : S.qDone && S.qopts[b.i].ok ? '#a5d6a7' : CREAM));
       if (ph === 'quiz') S.btns.forEach(b => btn(c, b, S.qopts[b.i].t, b.off ? '#eeeeee' : S.qDone && S.qopts[b.i].ok ? '#a5d6a7' : CREAM));
     }
