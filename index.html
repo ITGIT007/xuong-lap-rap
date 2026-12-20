@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="4f05a027fef7">
+<meta name="build" content="97e240e35f0b">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#ffca28">
 <title>Xưởng Lắp Ráp Nhí – Mua Bộ Phận, Lắp Đồ Vật, Hiểu Cách Hoạt Động</title>
@@ -1103,12 +1103,13 @@ function shopTap(x, y) { if (S.qty) return qtyTap(x, y); const it = S.shelf.find
   if (S.got.has(it.p.n)) return;
   if (S.ph === 'fbuy' && !S.br.has(it.p.id)) return bad(`${it.p.n} vẫn còn tốt, không cần mua. Mua thừa là phí tiền.`);
   if (S.ph !== 'fbuy' && it.dec) return bad(`Cô bán hàng: “${it.p.n} là bộ phận của ${it.from.n.toLowerCase()}. ${O.n} không cần món này đâu.” Nhìn kỹ bản vẽ nhé.`);
-  S.qty = { it }; sfx.snap(); }
-function qtyRects() { const R = S.SH, cols = 4, pad = 14, g = 10, top = R.y + 92, bw = (R.w - pad * 2 - g * (cols - 1)) / cols, bh = Math.max(40, Math.min(60, (R.h - 92 - 64 - g * 2) / 2)), rs = [];
-  for (let i = 0; i < 8; i++) rs.push({ n: i + 1, x: R.x + pad + (i % cols) * (bw + g), y: top + ((i / cols) | 0) * (bh + g), w: bw, h: bh });
-  const cy = top + 2 * (bh + g) + 2; rs.push({ cancel: 1, x: R.x + pad, y: cy, w: R.w - pad * 2, h: Math.max(40, Math.min(50, R.y + R.h - cy - 8)) }); return rs; }
+  S.qty = { it, n: 1 }; sfx.snap(); }
+function qtyRects() { const R = S.SH, pad = 14, top = R.y + 96, bh = Math.max(52, Math.min(70, (R.h - 96 - 24) / 3.4)), bw = Math.min(bh * 1.25, (R.w - pad * 2) / 4), cx = R.x + R.w / 2;
+  const rs = [{ k: 'minus', x: cx - bw * 1.5 - 12, y: top, w: bw, h: bh }, { k: 'num', x: cx - bw / 2, y: top, w: bw, h: bh }, { k: 'plus', x: cx + bw / 2 + 12, y: top, w: bw, h: bh }];
+  const y2 = top + bh + 14, bh2 = Math.max(44, Math.min(54, bh * 0.8)); rs.push({ k: 'buy', x: R.x + pad, y: y2, w: R.w - pad * 2, h: bh2 }); rs.push({ k: 'cancel', cancel: 1, x: R.x + pad, y: y2 + bh2 + 10, w: R.w - pad * 2, h: Math.max(40, bh2 - 6) }); return rs; }
 const qName = (q, u, nm) => nm.startsWith(u + ' ') ? `${q} ${nm}` : `${q} ${u} ${nm}`;
 function qtyTap(x, y) { const b = qtyRects().find(r => inR(r, x, y)); if (!b) return; if (b.cancel) { S.qty = null; return; }
+  if (b.k === 'minus' || b.k === 'plus') { S.qty.n = Math.max(1, Math.min(9, S.qty.n + (b.k === 'plus' ? 1 : -1))); sfx.snap(); return; } if (b.k !== 'buy') return; b.n = S.qty.n;
   const it = S.qty.it, q = qOf(it.p), u = it.p.u || 'cái', nm = it.p.n.toLowerCase();
   if (b.n < q) return bad(`Bản vẽ ghi cần ${qName(q, u, nm)}. Mua ${b.n} ${u} thì thiếu, không đủ để lắp.`);
   if (b.n > q) return bad(q === 1 ? `Bản vẽ không ghi số lượng, nghĩa là chỉ cần ${qName(1, u, nm)}. Mua ${b.n} ${u} là thừa, phí tiền.` : `Bản vẽ chỉ cần ${qName(q, u, nm)}. Mua ${b.n} ${u} là thừa, phí tiền.`);
@@ -1121,9 +1122,11 @@ function doBuy(it) { const q = qOf(it.p), u = it.p.u || 'cái', nm = it.p.n.toLo
   if (S.got.size >= O.parts.length) { const left = S.start - S.total, d = left >= 10000 ? 10000 : 2000; S.opts = shuffle([left, left + d, Math.max(1000, left - (left > d ? d : 1000))].filter((v, i, a) => a.indexOf(v) === i)); while (S.opts.length < 3) S.opts.push(left + 1000 * (S.opts.length + 2)); S.opts = shuffle(S.opts); wait = 1.2; S.next = 'pay'; } }
 function drawQtyPanel(c) { const R = S.SH, it = S.qty.it, u = it.p.u || 'cái'; panel(c, R.x, R.y, R.w, R.h, '#fff', 14); const fs = land ? 18 : 16;
   drawPartIn(c, it.p, { x: R.x + 10, y: R.y + 8, w: 70, h: 70 }); c.fillStyle = INK; c.textAlign = 'left'; c.textBaseline = 'top'; c.font = F(800, fs);
-  const lines = [`🛒 ${it.p.n}: ${money(it.p.p)} một ${u}`, `Cần mua bao nhiêu ${u}? Xem bản vẽ: không ghi số lượng thì là 1 ${u}.`]; let y = R.y + 10;
+  const lines = [`🛒 ${it.p.n}: ${money(it.p.p)} một ${u}`, `Bấm + hoặc − để chọn số lượng. Bản vẽ không ghi số lượng thì là 1 ${u}.`]; let y = R.y + 10;
   for (const l of lines) for (const s2 of wrap(c, l, R.w - 100).slice(0, 2)) { c.fillText(s2, R.x + 88, y); y += fs * 1.22; c.font = F(700, fs - 2); }
-  for (const r of qtyRects()) { if (r.cancel) btn(c, r, '✖ Không mua món này', '#eeeeee'); else { panel(c, r.x, r.y, r.w, r.h, '#fff3e0', 12, 4); c.fillStyle = INK; c.font = F(800, Math.min(28, r.h * 0.5)); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(r.n), r.x + r.w / 2, r.y + r.h / 2 + 1); } } }
+  const n = S.qty.n;
+  for (const r of qtyRects()) { if (r.k === 'cancel') btn(c, r, '✖ Không mua món này', '#eeeeee'); else if (r.k === 'buy') btn(c, r, `🛒 Mua ${n} ${u}, hết ${money(it.p.p * n)}`, '#66bb6a');
+    else { const num = r.k === 'num', dis = (r.k === 'minus' && n <= 1) || (r.k === 'plus' && n >= 9); panel(c, r.x, r.y, r.w, r.h, num ? '#fff' : dis ? '#eeeeee' : r.k === 'plus' ? '#81d4fa' : '#ffcc80', 14, num ? 0 : 4); c.fillStyle = dis ? '#9e9e9e' : INK; c.font = F(900, Math.min(40, r.h * 0.62)); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(num ? String(n) : r.k === 'plus' ? '+' : '−', r.x + r.w / 2, r.y + r.h / 2 + 2); } } }
 function payTap(x, y) { const b = S.btns.find(b => inR(b, x, y)); if (!b || b.off) return; const v = S.opts[b.i], left = S.start - S.total;
   if (S.ph === 'measure') { const M = S.mr; if (v === M.d.v) { good(`Đúng rồi! ${M.d.p.n} dài ${M.d.v} cm.`, 3000); wait = 1.8; S.next = 'mnext'; } else { b.off = true; bad(M.off ? `${M.d.p.n} bắt đầu ở vạch ${M.off}, không phải vạch 0. Lấy số ở đầu bên phải trừ đi ${M.off}.` : `Nhìn đầu bên phải của ${M.d.p.n.toLowerCase()} chỉ vào vạch số mấy trên thước.`); } return; }
   if (S.ph === 'fsave') { const ans = S.newP - S.cost; if (v === ans) { S.fixed = true; const C = S.rounds[S.ri].cust, fee = S.br.size > 1 ? 20000 : 10000; S.earn = (S.earn || 0) + fee; good(`Đúng rồi! Sửa rẻ hơn mua mới ${money(ans)}.${C ? ` ${C[0]} ${C[1]}: “Cảm ơn cháu nhiều! Gửi cháu tiền công ${money(fee)}.”` : ''}`, 5500); wait = 3.6; S.next = 'fixnext'; } else { b.off = true; bad(`Lấy ${money(S.newP)} bớt đi ${money(S.cost)} nhé.`); } return; }
@@ -1723,7 +1726,7 @@ const GAME = {
   hint() { if (!L) return false; const ph = S.ph, tap = (x, y, text) => [{ from: () => [x, y], kind: 'tap', text }]; const nh = newHint(ph, tap); if (nh !== undefined) return nh;
     if (ph === 'swap' && S.tq) { const b = S.jb.find(b => S.tq.opts[b.i] === JTOOL[S.tq.p.jn]); return [{ from: () => [b.x + b.w / 2, b.y + b.h / 2], kind: 'tap', text: '💡 Nhìn chỗ nối xem cần dụng cụ gì' }]; }
     if (ph === 'diag') { const p = O.parts.find(p => S.br.has(p.id) && !S.found.has(p.id)); if (!p) return false; return [{ from: () => P(...hpt(p)), kind: 'tap', text: '💡 Kiểm tra bộ phận này' }]; }
-    if ((ph === 'shop' || ph === 'fbuy') && S.qty) { const r = qtyRects().find(r => r.n === qOf(S.qty.it.p)); return tap(r.x + r.w / 2, r.y + r.h / 2, '💡 Đếm số lượng ghi trên bản vẽ'); }
+    if ((ph === 'shop' || ph === 'fbuy') && S.qty) { const q = qOf(S.qty.it.p), k = S.qty.n < q ? 'plus' : S.qty.n > q ? 'minus' : 'buy', r = qtyRects().find(r => r.k === k); return tap(r.x + r.w / 2, r.y + r.h / 2, k === 'buy' ? '💡 Đủ số lượng rồi, bấm Mua' : '💡 Đếm số lượng ghi trên bản vẽ, bấm + hoặc −'); }
     if (ph === 'fbuy') { const it = S.shelf.find(q => !q.bad && S.br.has(q.p.id) && !S.got.has(q.p.n)); return it ? tap(it.r.x + it.r.w / 2, it.r.y + it.r.h / 2, `💡 Mua ${it.label || it.p.n}`) : false; }
     if (ph === 'swap' && [...S.br].some(id => !S.out.has(id))) { let p = partOf([...S.br].find(id => !S.out.has(id))); for (let k = 0; k < 9; k++) { const bl = blockersOf(p); if (!bl.length) break; p = bl[0]; } return [{ from: () => P(...hpt(p)), kind: 'tap', text: `💡 Tháo ${p.n.toLowerCase()} ra` }]; }
     if (ph === 'shop') { const it = S.shelf.find(q => !q.dec && !q.bad && !S.got.has(q.p.n)); return it ? tap(it.r.x + it.r.w / 2, it.r.y + it.r.h / 2, `💡 ${it.p.n} có trong bản vẽ`) : false; }
