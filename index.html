@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="4a7ebc5be205">
+<meta name="build" content="4156d37478ac">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#ffca28">
 <title>Xưởng Lắp Ráp Nhí – Mua Bộ Phận, Lắp Đồ Vật, Hiểu Cách Hoạt Động</title>
@@ -187,22 +187,35 @@
       const px = +((v.match(/(\d+(?:\.\d+)?)px/) || [])[1] || 99); if (px < 22) v = v.replace(/^\s*(?:italic\s+)?(800|900|bold(?:er)?)\b/, m => m.replace(/800|900|bolder|bold/, '700')); } d.set.call(this, v); } });
   /* chữ màu xám, nâu nhạt (dễ chìm vào nền sáng) được tô đậm hơn khi viết chữ */
   const hex = c => { if (typeof c !== 'string') return null; let m = c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i); if (m) { let h = m[1]; if (h.length === 3) h = h.replace(/./g, x => x + x); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)).concat(1); } m = c.match(/^rgba?\(([^)]+)\)$/); if (m) { const p = m[1].split(',').map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; } return null; };
-  const deep = new Map(); const fix = c => { if (deep.has(c)) return deep.get(c); let out = c; const v = hex(c); if (v && v[3] > 0.5) { const [r, g, b] = v.map(x => x / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, sat = mx === mn ? 0 : (mx - mn) / (1 - Math.abs(2 * l - 1)); if (sat < 0.4 && l > 0.28 && l < 0.62) { const k = Math.max(0.12, l - 0.2) / l; out = `rgb(${Math.round(v[0] * k)},${Math.round(v[1] * k)},${Math.round(v[2] * k)})`; } } deep.set(c, out); return out; };
+  const deep = new Map(); const fix = c => { if (deep.has(c)) return deep.get(c); if (deep.size > 600) deep.clear(); let out = c; const v = hex(c); if (v && v[3] > 0.5) { const [r, g, b] = v.map(x => x / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, sat = mx === mn ? 0 : (mx - mn) / (1 - Math.abs(2 * l - 1)); if (sat < 0.4 && l > 0.28 && l < 0.62) { const k = Math.max(0.12, l - 0.2) / l; out = `rgb(${Math.round(v[0] * k)},${Math.round(v[1] * k)},${Math.round(v[2] * k)})`; } } deep.set(c, out); return out; };
   const ft = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t, x, y, w) { const fs = this.fillStyle; if (typeof fs === 'string' && !window.KIT_NOINK) { const f2 = fix(fs); if (f2 !== fs) { this.fillStyle = f2; const r = w === undefined ? ft.call(this, t, x, y) : ft.call(this, t, x, y, w); this.fillStyle = fs; return r; } } return w === undefined ? ft.call(this, t, x, y) : ft.call(this, t, x, y, w); }; if (document.fonts) ['600', '700', '800'].forEach(w => document.fonts.load(w + ' 20px "Baloo 2"', 'Ầ')); })();</script>
 <script>/*PERFGUARD*//* PERF GUARD – giữ game mượt trên máy yếu: giới hạn số tiếng cùng lúc, tự hạ độ phân giải khi tụt khung hình,
    giảm tần suất nhận diện tay, tạm dừng âm thanh khi ẩn tab. */
 (function () {
-  const CAP = 48; let live = 0;
-  const SP = window.AudioScheduledSourceNode && AudioScheduledSourceNode.prototype;
-  if (SP && SP.start) {
-    const st = SP.start, sp = SP.stop;
-    SP.start = function (when, ...a) {
-      if (!this.loop && !this.__pg) {
-        if (live >= CAP) { try { st.call(this, when, ...a); sp.call(this, 0); } catch (e) {} return; }
-        live++; this.__pg = 1; this.addEventListener('ended', () => { live--; try { this.disconnect(); } catch (e) {} }, { once: true });
-      }
-      return st.call(this, when, ...a);
+  const CAP = 72, live = new Set(), AN = window.AudioNode && AudioNode.prototype, SP = window.AudioScheduledSourceNode && AudioScheduledSourceNode.prototype;
+  if (AN && SP && SP.start) {
+    /* Mỗi tiếng phát xong phải gỡ cả chuỗi (nguồn, bộ lọc, âm lượng, vang), nếu không chúng dồn lại làm âm đục, rè và máy lác. */
+    const cn = AN.connect, dc = AN.disconnect, stop0 = SP.stop, isTail = n => (window.DelayNode && n instanceof DelayNode) || (window.ConvolverNode && n instanceof ConvolverNode) || n === n.context.destination;
+    AN.connect = function (d, ...a) {
+      if (d instanceof AudioNode) { const o = this.__out || (this.__out = new Map()); if (!o.has(d)) { o.set(d, a); d.__in = (d.__in || 0) + 1; } if (d.__off) { d.__off = false; d.__keep = true; heal(d); } }
+      return cn.call(this, d, ...a);
     };
+    AN.disconnect = function (...a) { const o = this.__out; if (o) { if (!a.length) { o.forEach((v, d) => { d.__in--; }); o.clear(); } else if (o.has(a[0])) { o.delete(a[0]); a[0].__in--; } } return dc.apply(this, a); };
+    // nút dùng chung được cắm lại nếu trước đó bị gỡ lúc rảnh
+    function heal(n) { (n.__out || []).forEach((a, d) => { d.__in = (d.__in || 0) + 1; if (d.__off) { d.__off = false; d.__keep = true; heal(d); } cn.call(n, d, ...a); }); }
+    function release(n) { if (n.__off || n.__keep || isTail(n)) return; n.__off = true; try { dc.call(n); } catch (e) { } (n.__out || []).forEach((a, d) => { if (--d.__in <= 0) release(d); }); }
+    const drop = n => { live.delete(n); release(n); };
+    const patch = P => { const st = P.start; P.start = function (when, off, dur) {
+      const t = Math.max(when || 0, this.context.currentTime), b = this.buffer; this.__t0 = t;
+      if (!this.loop && live.size >= CAP) { this.__mute = true; try { st.apply(this, arguments); stop0.call(this, 0); } catch (e) { } release(this); return; }
+      if (this.__end === undefined) this.__end = b && !this.loop ? t + Math.min(dur === undefined ? Infinity : dur, b.duration - (off || 0)) / Math.max(0.05, this.playbackRate.value * 0.5) : Infinity;
+      if (!this.loop) live.add(this); else this.__lp = true;
+      this.addEventListener('ended', () => { drop(this); }, { once: true }); return st.apply(this, arguments);
+    }; };
+    patch(SP); if (window.AudioBufferSourceNode && AudioBufferSourceNode.prototype.hasOwnProperty('start')) patch(AudioBufferSourceNode.prototype);
+    SP.stop = function (when) { if (this.__mute) return; this.__end = Math.max(when || 0, this.context.currentTime); if (this.loop) live.add(this); return stop0.apply(this, arguments); };
+    setInterval(() => { live.forEach(n => { if (n.context.currentTime > n.__end + 0.08) drop(n); }); }, 300);
+    window.__voices = () => live.size;
   }
   const A0 = window.AudioContext || window.webkitAudioContext, ctxs = [];
   if (A0) { const Wr = function (...a) { const c = new A0(...a); ctxs.push(c); return c; }; Wr.prototype = A0.prototype; window.AudioContext = Wr; window.webkitAudioContext = Wr; }
@@ -276,8 +289,20 @@ function nz(t0, dur, peak, o) {
   const g = AC.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(peak, t0 + (o.attack || 0.003)); if (o.hold) g.gain.setValueAtTime(peak, t0 + o.hold); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
   s.connect(fl); fl.connect(g); g.connect(o.dest || sfxBus); if (o.rev) { const r = AC.createGain(); r.gain.value = o.rev; g.connect(r); r.connect(revSend); } s.start(t0, Math.random() * 1.5); s.stop(t0 + dur + 0.05);
 }
+// Nướng sẵn: mỗi tiếng gõ/đàn được tính một lần thành mẫu âm rồi phát lại (1 nguồn thay cho 5–6 máy dao động), nhẹ hơn nhiều lần.
+const BAKE = new Map();
+function baked(f, vol, parts, tag, dest, t, rev, noise) { // parts: [tỉ lệ, độ to, thời lượng]
+  const st = Math.round(Math.log2(f) * 12), qf = Math.pow(2, st / 12), key = tag + '|' + st; let buf = BAKE.get(key);
+  if (buf) { BAKE.delete(key); BAKE.set(key, buf); } else {
+    const sr = AC.sampleRate, len = Math.max(...parts.map(p => p[2])) + 0.02, n = Math.ceil(sr * len); buf = AC.createBuffer(1, n, sr); const d = buf.getChannelData(0), att = Math.max(1, Math.round(sr * 0.004));
+    for (const [r, a, dur] of parts) { const w = 2 * Math.PI * qf * r * (1 + (Math.random() - 0.5) * 0.01) / sr; if (w > 2.8) continue; const m = Math.min(n, Math.round(dur * sr)), c = 2 * Math.cos(w), dk = Math.pow(0.0001 / Math.max(0.0002, a * 0.1), 1 / Math.max(1, m - att)); let s1 = -Math.sin(w), s0 = 0, e = a; for (let i = 0; i < m; i++) { d[i] += s0 * (i < att ? a * i / att : (e *= dk)); const s2 = c * s0 - s1; s1 = s0; s0 = s2; } }
+    if (noise) { const w = 2 * Math.PI * Math.min(noise.f, sr * 0.45) / sr, al = Math.sin(w) / 2.4, a0 = 1 + al, b0 = al / a0, a1 = -2 * Math.cos(w) / a0, a2 = (1 - al) / a0, m = Math.min(n, Math.round(noise.dur * sr)), na = Math.round(sr * 0.003); let x1 = 0, x2 = 0, y1 = 0, y2 = 0; for (let i = 0; i < m; i++) { const x = Math.random() * 2 - 1, y = b0 * (x - x2) - a1 * y1 - a2 * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; d[i] += y * noise.k * (i < na ? i / na : Math.pow(0.001, (i - na) / Math.max(1, m - na))); } }
+    if (BAKE.size > 90) BAKE.delete(BAKE.keys().next().value); BAKE.set(key, buf);
+  }
+  const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = buf; s.playbackRate.value = f / qf; g.gain.value = vol; s.connect(g); g.connect(dest || sfxBus); if (rev) { const r = AC.createGain(); r.gain.value = rev; g.connect(r); r.connect(revSend); } s.start(t);
+}
 // vật rắn gõ vào nhau: các mode cộng hưởng (gỗ, kim loại, đá…)
-function modal(t, f, vol, ratios, decay, dest, o) { o = o || {}; ratios.forEach((r, i) => osc('sine', f * r * (1 + (Math.random() - 0.5) * 0.01), t, decay / (1 + i * (o.dk || 0.6)), vol / (1 + i * 0.8), { dest, rev: o.rev })); nz(t, o.nzDur || 0.012, vol * (o.nzk || 0.6), { type: 'bandpass', f0: o.nzf || f * 3, q: 1.2, dest }); }
+function modal(t, f, vol, ratios, decay, dest, o) { o = o || {}; const dk = o.dk || 0.6, D = Math.max(0.02, +decay.toPrecision(2)); baked(f, vol, ratios.map((r, i) => [r, 1 / (1 + i * 0.8), D / (1 + i * dk)]), 'm' + ratios.join() + '|' + D + '|' + dk + '|' + (o.nzDur || 0) + '|' + (o.nzk || 0) + '|' + (o.nzf ? Math.round(o.nzf / 50) : 0), dest, t, o.rev, { f: o.nzf || f * 3, dur: o.nzDur || 0.012, k: o.nzk || 0.6 }); }
 const MAT = { wood: [1, 2.76, 5.4, 8.93], metal: [1, 2.32, 4.25, 6.63, 9.38], glass: [1, 2.59, 4.6, 7.1], stone: [1, 1.8, 3.1, 4.4] };
 const PLK = new Map();
 function pluck(f, t0, dur, vol, dest, bright) {
@@ -287,7 +312,7 @@ function pluck(f, t0, dur, vol, dest, bright) {
   const s = AC.createBufferSource(); s.buffer = buf; const hp = AC.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 120; const g = AC.createGain(); g.gain.value = vol; s.connect(hp); hp.connect(g); g.connect(dest || musicBus); s.start(t0);
 }
 // đàn điện / piano mềm
-function epiano(f, t, dur, vol, dest) { osc('sine', f, t, dur, vol, { dest, attack: 0.005 }); osc('sine', f * 2, t, dur * 0.5, vol * 0.25, { dest }); osc('sine', f * 3.01, t, dur * 0.25, vol * 0.12, { dest }); osc('triangle', f * 7.1, t, 0.05, vol * 0.08, { dest }); }
+function epiano(f, t, dur, vol, dest) { const D = Math.max(0.06, +dur.toPrecision(2)); baked(f, vol, [[1, 1, D], [2, 0.25, D * 0.5], [3.01, 0.12, D * 0.25], [7.1, 0.065, 0.05]], 'e' + D, dest, t); }
 /* Mỗi game một "giọng" riêng: nhạc cụ + thang âm + nốt gốc → tiếng bấm, đúng, sai, thắng, sao đều khác nhau. */
 const SCALES = { pent: [0, 2, 4, 7, 9], bac: [0, 2, 5, 7, 9], nam: [0, 3, 5, 7, 10], lyd: [0, 2, 4, 6, 7, 9, 11], dor: [0, 2, 3, 7, 9], whole: [0, 2, 4, 6, 8, 10], maj: [0, 2, 4, 5, 7, 9, 11], blues: [0, 3, 5, 6, 7, 10] };
 const VOICES = {
