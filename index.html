@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="2628fcac4b4b">
+<meta name="build" content="70864814e81b">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#ffca28">
 <title>Xưởng Lắp Ráp Nhí – Mua Bộ Phận, Lắp Đồ Vật, Hiểu Cách Hoạt Động</title>
@@ -440,7 +440,7 @@ function tidyCard() {
   card.querySelectorAll('ul.how').forEach(u => { if (u.closest('details')) return; const d = document.createElement('details'); d.className = 'howd'; d.open = innerWidth >= 720 && innerHeight >= 820; d.innerHTML = '<summary>❓ Cách chơi</summary>'; u.replaceWith(d); d.appendChild(u); });
   const lv = card.querySelector('.lv'), cur = lv && lv.querySelector('.cur'); if (cur) requestAnimationFrame(() => { lv.style.scrollBehavior = 'auto'; lv.scrollTop = Math.max(0, cur.offsetTop - lv.offsetTop - lv.clientHeight / 2 + cur.offsetHeight / 2); lv.style.scrollBehavior = ''; });
 }
-function showCard(html) { stopAuto(); if (window.FX) FX.handStop(); card.innerHTML = html; screenEl.classList.remove('hidden'); card.scrollTop = 0; card.querySelectorAll('[data-act]').forEach(el => el.onclick = () => doAction(el.dataset.act, el)); const cb = $('optMusic'); if (cb) cb.onchange = () => setMusic(cb.checked); tidyCard(); setTimeout(armAuto, 0); }
+function showCard(html) { stopAuto(); if (window.FX) FX.handStop(); card.innerHTML = html; screenEl.classList.remove('hidden'); card.scrollTop = 0; card.querySelectorAll('[data-act]').forEach(el => el.onclick = () => doAction(el.dataset.act, el)); const cb = $('optMusic'); if (cb) cb.onchange = () => setMusic(cb.checked); tidyCard(); if (GAME.chOf) setTimeout(kitLastCh, 0); setTimeout(armAuto, 0); }
 function hideCard() { stopAuto(); screenEl.classList.add('hidden'); }
 function showLoading(a, b) { showCard(`<h2>⏳ ${a}</h2>${b ? `<p class="sub">${b}</p>` : ''}`); }
 let toastT = null; function toast(html, ms) { const el = $('toast'); if (window.apfBong && typeof html === 'string' && /^(💡|🤔)/u.test(html)) html = `<span class="apfFace">${apfBong()}</span>` + html.replace(/^(💡|🤔)\s*/u, ''); el.innerHTML = html; el.classList.remove('dim'); el.classList.toggle('show', !!html); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), Math.min(ms || 3000, 4500)); }
@@ -448,7 +448,7 @@ let toastT = null; function toast(html, ms) { const el = $('toast'); if (window.
 const toastNear = (x, y, pad) => { const el = $('toast'); if (!el.classList.contains('show')) return false; const r = el.getBoundingClientRect(); return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad; };
 setInterval(() => { const el = $('toast'); if (el.classList.contains('show')) el.classList.toggle('dim', toastNear(ptr.x, ptr.y, 36)); }, 80);
 addEventListener('pointerdown', e => { if (toastNear(e.clientX, e.clientY, 0)) { clearTimeout(toastT); $('toast').classList.remove('show'); } }, true);
-let hudS = ''; function setHud(html) { if (html === hudS && $('hudL').childElementCount) return; hudS = html; $('hudL').innerHTML = html; }
+let hudS = '', chS = -1; function setHud(html) { if (html === hudS && $('hudL').childElementCount) return; hudS = html; $('hudL').innerHTML = html; if (GAME.chOf && app === 'play' && typeof LV === 'number' && LV !== chS) { chS = LV; saveLS(GAME.id + '_ch', { i: +GAME.chOf(LV) }); } }
 function hudBottom(d) { const e = $('hud'), r = e && e.getBoundingClientRect(); return r && r.height ? r.bottom + (d == null ? 6 : d) : 60 * U; }
 let hudH0 = 0; if (window.ResizeObserver) new ResizeObserver(() => { const h = $('hud').getBoundingClientRect().height; if (Math.abs(h - hudH0) > 2) { hudH0 = h; document.documentElement.style.setProperty('--hudh', Math.round($('hud').getBoundingClientRect().bottom) + 'px'); if (app === 'play' && GAME.resize) GAME.resize(); } }).observe($('hud'));
 /* ---- Sao cho trang chủ + gợi ý 💡 dùng chung ---- */
@@ -464,7 +464,10 @@ let kitHinted = false, nudgeAt = 0;
 function kitNudge() { if (app !== 'play' || performance.now() - nudgeAt < 6000) return; nudgeAt = performance.now(); let n = null; try { n = GAME.nudge ? GAME.nudge() : null; } catch (e) { }
   toast('🤔 ' + (typeof n === 'string' && n ? n : 'Dừng lại một chút, quan sát thật kỹ rồi thử lại nhé!') + ' <small style="opacity:.75">(Cần thì bấm 💡)</small>', 5000); }
 function kitCap(s) { const r = kitHinted ? Math.min(s, 2) : s; if (window.apfCheer) setTimeout(() => { apfVibe([20, 40, 20, 40, 70]); apfCheer(r >= 3 ? 'Tuyệt vời! ⭐⭐⭐' : r === 2 ? 'Giỏi quá! ⭐⭐' : 'Cố lên nhé! ⭐'); }, 350); if (kitHinted && s > 2) setTimeout(() => toast('💡 Màn này đã dùng gợi ý nên được tối đa 2 sao. Chơi lại tự làm để lấy 3 sao nhé!', 4500), 900); kitHinted = false; return r; }
-function kitUnlocked(st, i) { return i === 0 || st[i - 1] > 0 || st[i] > 0 || (i <= 4 && st[0] >= 3); }
+/* GAME.chOf(i) = chủ đề của màn i. Màn đầu của mỗi chủ đề luôn mở; trong một chủ đề thì mở dần. */
+function kitUnlocked(st, i) { if (i === 0 || st[i - 1] > 0 || st[i] > 0 || (i <= 4 && st[0] >= 3)) return true; if (!GAME.chOf) return false; const c = GAME.chOf(i); let j = i - 1; while (j >= 0 && GAME.chOf(j) !== c) j--; return j < 0 || st[j] > 0; }
+function kitPickCh() { const L = [...card.querySelectorAll('.lv [data-act=lv]:not(.hide):not(.lock)')], d = L.find(e => !(prog.stars[+e.dataset.i] > 0)) || L[0]; if (d && GAME.action) GAME.action('lv', d); }
+function kitLastCh() { if (!GAME.chOf || app === 'play' || screenEl.classList.contains('hidden') || !card.querySelector('.lv [data-act=lv]')) return; const k = loadLS(GAME.id + '_ch', { i: -1 }).i, b = card.querySelector(`.chs [data-act=chap][data-i="${k}"]`); if (!b) return; if (!b.classList.contains('on') || +GAME.chOf(GAME.sel || 0) !== k) GAME.action('chap', b); kitPickCh(); }
 function kitGood() { if (window.apfVibe) apfVibe(14); missN = 0; idleT = 0; $('btnHint').classList.remove('pulse'); }
 function showHint(auto) { if (app !== 'play') return; if (!auto) kitHinted = true; kitSfx.click(); $('btnHint').classList.remove('pulse'); idleT = 0;
   let h = GAME.hint ? GAME.hint() : GAME.tutorial ? GAME.tutorial() : null; if (h === false) return; if (typeof h === 'string') return toast('💡 ' + h, 5000);
@@ -501,6 +504,7 @@ function doAction(act, el) {
     }); return;
   }
   if (GAME.action) GAME.action(act, el);
+  if (act === 'chap' && GAME.chOf && card.querySelector('.lv [data-act=lv]')) { saveLS(GAME.id + '_ch', { i: +el.dataset.i }); kitPickCh(); }
 }
 function beginPlay() { hideCard(); audio(); startMusic(); $('hud').classList.remove('hidden'); app = 'play'; GAME.start(); if (window.FX && GAME.amb) FX.amb(GAME.amb); if (window.FX && GAME.tutorial) FX.handOnce(GAME.id, GAME.tutorial, { icon: ctlMode === 'camera' ? '☝️' : '👆' }); }
 function pauseMenu() { if (app !== 'play') return; app = 'pause'; showCard(`<h2>⏸ Tạm dừng</h2><div class="row"><button class="btn" data-act="resume">▶ Tiếp tục</button>${GAME.pauseExtra ? GAME.pauseExtra() : ''}<button class="btn ghost" data-act="menu">☰ Menu</button></div><div class="pz"><button class="btn ghost" id="pzMusic">${opts.music ? '🎵 Nhạc: bật' : '🎵 Nhạc: tắt'}</button><button class="btn ghost" id="pzMute">${muted ? '🔇 Âm thanh: tắt' : '🔊 Âm thanh: bật'}</button></div>`);
@@ -1035,7 +1039,7 @@ let LV = 0, L = null, O = null, S = {}, miss = 0, won = false, startT = 0, banne
 const prog = loadLS('xlrn_prog', { stars: {}, best: {} });
 const xlShift = (from, d) => { for (const k of ['stars', 'best']) { const o = prog[k] || {}, n = {}; for (const i in o) n[+i >= from ? +i + (d || 3) : +i] = o[i]; prog[k] = n; } };
 if (!prog.v) { xlShift(8); prog.v = 2; } if (prog.v === 2) { xlShift(11); prog.v = 3; } if (prog.v === 3) { xlShift(14, 5); prog.v = 4; } if (prog.v === 4) { xlShift(19, 5); prog.v = 5; } if (prog.v === 5) { xlShift(24, 5); prog.v = 6; saveLS('xlrn_prog', prog); }
-const unlocked = i => i >= NEW0 ? (prog.stars[2] > 0 || prog.stars[i] > 0 || prog.stars[i - 1] > 0) : kitUnlocked(prog.stars, i);
+const unlocked = i => LEVELS.findIndex(q => q.k === LEVELS[i].k) === i ? true : i >= NEW0 ? (prog.stars[2] > 0 || prog.stars[i] > 0 || prog.stars[i - 1] > 0) : kitUnlocked(prog.stars, i);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const partOf = id => O.parts.find(p => p.id === id);
 const zParts = () => O.parts.map((p, i) => [p, i]).sort((a, b) => ((a[0].z || 0) - (b[0].z || 0)) || a[1] - b[1]).map(a => a[0]);
