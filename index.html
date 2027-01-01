@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="600d6798bcf6">
+<meta name="build" content="e1850742b649">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#ffca28">
 <title>Xưởng Lắp Ráp Nhí – Mua Bộ Phận, Lắp Đồ Vật, Hiểu Cách Hoạt Động</title>
@@ -218,12 +218,16 @@
     'nha-khoa-hoc-nhi': ['#c6efe2', '🔬', '', 50, 66, 54, '🧪', 'tilt', 90, 72, 34],
     'pho-den-ghi-nho': ['#ffd2a1', '🏮', 'blink', 38, 58, 42, '🏮', 'swing', 80, 66, 48],
     'que-diem': ['#ffe3b0', '🔥', 'pulse', 78, 44, 34, '🧮', '', 50, 80, 42],
+    'che-tao-robot': ['#33475f', '🤖', 'hop', 54, 72, 54, '🔧', 'blink', 94, 38, 28],
     'robot-lap-trinh': ['#cfe0ea', '🤖', 'hop', 54, 72, 54, '⚡', 'blink', 94, 38, 28],
     'rubik-cua-be': ['#ffe0b0', '🧩', 'spin', 60, 62, 54, '✨', 'blink', 92, 34, 26],
     'tham-tu-vuon-thu': ['#d8ecb4', '🦁', '', 50, 74, 50, '🔎', 'drive', 74, 44, 38],
     'thanh-pho-nho': ['#bfe6ff', '🏙️', '', 60, 66, 60, '🚕', 'drive', 60, 96, 24],
     'theu-mot-net': ['#ffd0d8', '🧵', 'tilt', 48, 72, 46, '🪡', 'chop', 84, 46, 38],
     'tho-moc-nhi': ['#f0d0a0', '🪵', '', 56, 82, 46, '🪚', 'drive', 60, 50, 42],
+    'co-ganh': ['#f3cf9a', '♟️', 'hop', 50, 68, 54, '🏮', 'swing', 90, 40, 30],
+    'do-qua-song': ['#aee0ea', '🛶', 'tilt', 60, 82, 54, '🐐', 'hop', 60, 42, 34],
+    'day-thoc-vao-kho': ['#d9ecae', '🧑‍🌾', 'drive', 42, 66, 46, '🌾', 'tilt', 84, 72, 40],
     'tranh-bo-ruong': ['#d4ecaa', '🌾', 'tilt', 48, 68, 54, '🐲', 'hop', 86, 76, 38],
     'tuan-tra-an-toan': ['#ffe39c', '🦺', '', 52, 72, 52, '🔦', 'swing', 90, 50, 34],
     'vuon-rau': ['#cfeeb0', '🥕', 'hop', 44, 72, 44, '🥬', 'tilt', 82, 74, 42],
@@ -1120,7 +1124,7 @@ const OBJ = [
     { id: 'dinh', n: 'Đinh tán', p: 1000, f: 'Đinh tán ghim hai lưỡi kéo lại, làm trục cho hai lưỡi xoay.', req: ['luoi1', 'luoi2'], why: 'Đinh tán ghim hai lưỡi vào nhau, nên phải có đủ hai lưỡi trước.', g: [['c', 0.6, 0.5, 0.03, '#616161']] },
     { id: 'tay1', n: 'Tay cầm trên', p: 3000, f: 'Xỏ ngón tay cái vào để bóp kéo.', req: ['luoi1'], why: 'Tay cầm nối với lưỡi kéo trên.', hp: [0.25, 0.3], g: [['o', 0.33, 0.33, 0.11, '#e53935', 0.04], ['l', [[0.43, 0.38], [0.57, 0.47]], '#e53935', 0.04]] },
     { id: 'tay2', n: 'Tay cầm dưới', p: 3000, f: 'Xỏ các ngón còn lại vào để bóp kéo.', req: ['luoi2'], why: 'Tay cầm nối với lưỡi kéo dưới.', hp: [0.25, 0.7], g: [['o', 0.33, 0.67, 0.11, '#e53935', 0.04], ['l', [[0.43, 0.62], [0.57, 0.53]], '#e53935', 0.04]] }],
-   flow: [['tay1', 'Ngón tay bóp hai tay cầm lại gần nhau.'], ['dinh', 'Đinh tán làm trục, hai lưỡi xoay quanh nó như cái bập bênh.'], ['luoi1', 'Hai lưỡi kéo khép lại, cắt đứt tờ giấy.']],
+   flow: [['tay1', 'Ngón tay bóp hai tay cầm lại gần nhau.'], ['dinh', 'Đinh tán làm trục, hai lưỡi xoay quanh đinh như cái bập bênh.'], ['luoi1', 'Hai lưỡi kéo khép lại, cắt đứt tờ giấy.']],
    q: ['Đưa kéo cho bạn thế nào là an toàn?', ['Cầm phần lưỡi, đưa tay cầm về phía bạn', 'Chĩa mũi kéo vào bạn', 'Ném kéo sang cho bạn'], 'Cầm phần lưỡi đã khép, đưa tay cầm về phía bạn thì không ai bị đứt tay.'],
    miss: { dinh: 'Bóp tay cầm mà hai lưỡi kéo rời nhau ra, không cắt được.', luoi1: 'Bóp kéo mà giấy chỉ bị gập, không đứt.', tay2: 'Không xỏ được ngón tay để bóp kéo.' },
    fx(c, t, P, s) { const k = (t * 0.5) % 1, [x, y] = P(1.15, 0.2); c.fillStyle = '#f8bbd0'; c.fillRect(x, y, s * 0.22, s * 0.6); c.strokeStyle = INK; c.lineWidth = 1.5; c.strokeRect(x, y, s * 0.22, s * 0.6); c.setLineDash([4, 3]); c.beginPath(); c.moveTo(x, y + s * 0.3); c.lineTo(x + s * 0.22 * k, y + s * 0.3); c.stroke(); c.setLineDash([]); } },
@@ -1356,7 +1360,7 @@ function buildDrop(p, x, y) { const b = bbox(p), [cx, cy] = P(b.x + b.w / 2, b.y
   if (!inR(S.OA, x, y)) return false;
   if (S.ph === 'swap' && S.outOrd) { const pend = S.outOrd.filter(id => !S.placed.has(id)), top = pend[pend.length - 1]; if (top && p.id !== top && pend.includes(p.id)) { bad(`Lắp lại theo thứ tự ngược với lúc tháo: tháo ra sau thì lắp vào trước. Hãy lắp ${partOf(top).n.toLowerCase()} trước.`); return false; } }
   const miss2 = (p.req || []).filter(r => !S.placed.has(r)); if (miss2.length) { bad(`Chưa lắp được ${p.n}: phải lắp ${miss2.map(r => partOf(r).n.toLowerCase()).join(' và ')} trước. ${p.why || ''}`); return false; }
-  if (Math.hypot(x - cx, y - cy) > tol) { toast('💡 Thả ' + p.n.toLowerCase() + ' vào chỗ có hình nét đứt giống nó.', 2600); return false; }
+  if (Math.hypot(x - cx, y - cy) > tol) { toast('💡 Thả ' + p.n.toLowerCase() + ' vào chỗ có hình nét đứt giống hệt.', 2600); return false; }
   if (p.ori && rotOf(p)) { bad(`${p.n} đang bị ngược chiều. ${p.ow} Chạm vào ${p.n.toLowerCase()} ở khay để xoay cho giống hình nét đứt.`); return false; }
   if (qOf(p) > 1) { S.pc[p.id] = pcOf(p) + 1; if (S.pc[p.id] < qOf(p)) { sfx.snap(); burst(cx, cy); toast(`🔧 Lắp ${p.n.toLowerCase()} thứ ${S.pc[p.id]}. Bản vẽ cần ${qtyTxt(p)}, lắp tiếp cái nữa.`, 3000); layout(); return true; } }
   S.placed.add(p.id); sfx.snap(); burst(cx, cy); toast(`🔧 <b>${p.n}</b>: ${p.f}`, 3500); if (window.FX) FX.progress(S.placed.size);
@@ -1398,7 +1402,7 @@ function down(x, y) { if (app !== 'play' || !L || won || wait) return; const ph 
   if (ph === 'test') { const b = S.btns.find(b => b.test && inR(b, x, y)); if (b) { runT = 0.01; sfx.boot(); toast(`🎉 ${O.done || O.n + ' chạy rồi!'} Giờ chạm lần lượt các bộ phận theo ${O.fw}.`, 4500); setPh('flow'); } return; }
   if (ph === 'flow') return flowTap(x, y); if (ph === 'quiz' || ph === 'fsafe') return quizTap(x, y); }
 function move(x, y) { if (drag) { drag.x = x; drag.y = y; } }
-function up(x, y) { if (L && S.ph === 'circ') return circUp(x, y); if (!drag) return; const d = drag; drag = null; if (Math.hypot(d.x - d.sx, d.y - d.sy) < 8) { if (d.p.ori) { S.rot[d.p.id] = !rotOf(d.p); sfx.snap(); toast(`🔄 Xoay ${d.p.n.toLowerCase()}. So với hình nét đứt xem đã đúng chiều chưa.`, 2600); return; } toast(`🔎 <b>${d.p.n}</b>: ${d.p.f} Kéo nó vào chỗ nét đứt.`, 3500); return; } buildDrop(d.p, d.x, d.y); }
+function up(x, y) { if (L && S.ph === 'circ') return circUp(x, y); if (!drag) return; const d = drag; drag = null; if (Math.hypot(d.x - d.sx, d.y - d.sy) < 8) { if (d.p.ori) { S.rot[d.p.id] = !rotOf(d.p); sfx.snap(); toast(`🔄 Xoay ${d.p.n.toLowerCase()}. So với hình nét đứt xem đã đúng chiều chưa.`, 2600); return; } toast(`🔎 <b>${d.p.n}</b>: ${d.p.f} Kéo vào chỗ nét đứt.`, 3500); return; } buildDrop(d.p, d.x, d.y); }
 const sfx = {
   coin() { if (!ok()) return; const t = AC.currentTime; osc('square', 988, t, 0.08, 0.05); osc('square', 1319, t + 0.08, 0.2, 0.05); },
   wrong() { if (!ok()) return; const t = AC.currentTime; osc('triangle', 300, t, 0.22, 0.09, { slide: 220 }); },
@@ -1449,7 +1453,7 @@ function drawPrompt(c) { panel(c, PR.x, PR.y, PR.w, PR.h, CREAM, 16); c.save(); 
 const NEW0 = OBJ.length + 4;
 const NK = { idea: '💡 Việc', circ: '🔋 Mạch', lab: '🧪 Đồ', care: '🧽 Việc', check: '🩺 Ca' }, NKI = { idea: '💡', circ: '🔋', lab: '🧪', care: '🧽', check: '🩺' };
 const objById = id => OBJ.find(o => o.id === id), priceOf = o => o.parts.reduce((a, p) => a + costOf(p), 0);
-const CUST = [['👵', 'Bà Tư'], ['👩‍🏫', 'Cô giáo Lan'], ['👦', 'Bạn Minh'], ['👴', 'Ông Sáu'], ['👮', 'Chú bảo vệ'], ['👧', 'Bạn Hoa'], ['👩', 'Cô hàng xóm'], ['🧑‍🍳', 'Chú đầu bếp']];
+const CUST = [['👵', 'Bà bán rau'], ['👩‍🏫', 'Cô giáo'], ['👦', 'Bạn học sinh'], ['👴', 'Ông làm vườn'], ['👮', 'Chú bảo vệ'], ['👧', 'Bạn thích vẽ'], ['👩', 'Cô hàng xóm'], ['🧑‍🍳', 'Chú đầu bếp']];
 const custTag = () => { const C = S.rounds && S.rounds[S.ri] && S.rounds[S.ri].cust; return C ? `${C[0]} ${C[1]}: ` : ''; };
 const PROB = [
   { t: 'Buổi tối mất điện, cả nhà cần ánh sáng để đi lại.', good: ['den', 'nlmt'], bad: { denhoc: 'Đèn học phải cắm điện, mất điện thì đèn không sáng.', quat: 'Quạt điện làm mát chứ không cho ánh sáng, lại cần cắm điện.' } },
@@ -1541,7 +1545,7 @@ const allTerms = () => S.comps.flatMap(cp => tKeys(cp.k).map(t => cp.i + t));
 function termAt(x, y) { let best = null, bd = 1e9; for (const k of allTerms()) { const [tx, ty] = tpos(k), d = Math.hypot(x - tx, y - ty), r = Math.max(22, S.comps[0].sz * 0.16); if (d < r && d < bd) { bd = d; best = k; } } return best; }
 function termName(k) { const cp = S.comps[parseInt(k)], t = k.slice(-1), two = S.comps.filter(q => q.k === cp.k).length > 1 ? (cp.i === S.comps.findIndex(q => q.k === cp.k) ? ' thứ nhất' : ' thứ hai') : '';
   if (cp.k === 'bat') return `cực ${t === 'p' ? '+' : '−'} của pin${two}`; if (POLAR[cp.k]) return `chân ${t === 'p' ? '+' : '−'} của ${CNAME[cp.k].toLowerCase()}${two}`; return `${t === 'a' ? 'đầu trái' : 'đầu phải'} của ${CNAME[cp.k].toLowerCase()}${two}`; }
-function addWire(a, b) { if (parseInt(a) === parseInt(b)) { const cp = S.comps[parseInt(a)]; if (cp.k === 'bat') return bad('Nối hai cực của cùng một viên pin vào nhau là chập mạch, pin nóng lên rất nguy hiểm!'); return toast(`💡 Hai đầu của cùng ${CNAME[cp.k].toLowerCase()} nối vào nhau thì điện không đi qua nó. Nối sang bộ phận khác nhé.`, 3500); }
+function addWire(a, b) { if (parseInt(a) === parseInt(b)) { const cp = S.comps[parseInt(a)]; if (cp.k === 'bat') return bad('Nối hai cực của cùng một viên pin vào nhau là chập mạch, pin nóng lên rất nguy hiểm!'); return toast(`💡 Hai đầu của cùng ${CNAME[cp.k].toLowerCase()} nối vào nhau thì điện không đi qua bộ phận đó. Nối sang bộ phận khác nhé.`, 3500); }
   if (S.wires.some(w => (w[0] === a && w[1] === b) || (w[0] === b && w[1] === a))) return; if (!CIRC[S.rounds[S.ri]].mode && (S.wires.some(w => w.includes(a)) || S.wires.some(w => w.includes(b)))) { /* mạch nối tiếp: vẫn cho nối, báo khi thử */ } S.wires.push([a, b]); S.lit = 0; S.litSet = null; S.err = null; runT = 0; sfx.snap(); }
 function circEval() { const nb = {}; for (const k of allTerms()) nb[k] = []; for (const [a, b] of S.wires) { nb[a].push(b); nb[b].push(a); }
   for (const k of allTerms()) if (!nb[k].length) return { msg: `Mạch còn hở: ${termName(k)} chưa nối dây. Điện phải đi thành một vòng kín.` };
@@ -1666,14 +1670,14 @@ function newNext(n) {
   if (n === 'carenext') { if (S.ri + 1 >= S.rounds.length) finish(0.2); else { S.ri++; carePrep(); layout(); updHud(); } return true; }
   return false; }
 function newPrompt(ph) { const cp = ckPrompt(ph); if (cp != null) return cp; if (!L || !NK[L.k]) return null; const R = S.rounds[S.ri];
-  const f = { idea: () => 'Chọn đồ vật làm được việc này mà vẫn đủ tiền trong ví.', ipay: () => 'Tính xem lắp xong ví còn lại bao nhiêu tiền.', circ: () => CIRC[R].t, lab: () => `🧪 Chạm vào bộ phận có dấu ? để bỏ nó ra khỏi ${O.n.toLowerCase()}.`, labq: () => `Bỏ ${partOf(S.cur).n.toLowerCase()} ra rồi bấm thử thì sẽ ra sao? Hãy đoán.`, labr: () => 'Kết quả thí nghiệm', care: () => R.t, care2: () => `Chạm vào ${partOf(R.part).n.toLowerCase()} để làm.` }[ph]; return f ? f() : ''; }
+  const f = { idea: () => 'Chọn đồ vật làm được việc này mà vẫn đủ tiền trong ví.', ipay: () => 'Tính xem lắp xong ví còn lại bao nhiêu tiền.', circ: () => CIRC[R].t, lab: () => `🧪 Chạm vào bộ phận có dấu ? để bỏ bộ phận đó ra khỏi ${O.n.toLowerCase()}.`, labq: () => `Bỏ ${partOf(S.cur).n.toLowerCase()} ra rồi bấm thử thì sẽ ra sao? Hãy đoán.`, labr: () => 'Kết quả thí nghiệm', care: () => R.t, care2: () => `Chạm vào ${partOf(R.part).n.toLowerCase()} để làm.` }[ph]; return f ? f() : ''; }
 function newDraw(c, t, ph) {
   if (ckDraw(c, t, ph)) return true;
   if (ph === 'idea') { drawIdea(c); return true; } if (ph === 'ipay') { drawIpay(c); return true; } if (ph === 'circ') { drawCirc(c, t); return true; }
   if (['lab', 'labq', 'labr', 'care', 'care2'].includes(ph)) { drawObject(c, t, { ghost: ph === 'labq' || ph === 'labr' }); const T = S.TA;
     if (ph === 'care' || ph === 'care2') drawDirt(c, t);
     if (ph === 'lab') { for (const p of O.parts) { if (!O.miss[p.id] || S.done.has(p.id)) continue; const [x, y] = P(...hpt(p)); c.fillStyle = '#8e24aa'; c.beginPath(); c.arc(x, y, 14, 0, TAU); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 3; c.stroke(); c.fillStyle = '#fff'; c.font = F(800, 17); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', x, y + 1); }
-      textPanel(c, T, ['🧪 Thí nghiệm “Nếu thiếu thì sao?”', `Chạm vào bộ phận có dấu ? để bỏ nó ra khỏi ${O.n.toLowerCase()}.`, `Đã làm ${S.ei}/2 thí nghiệm.`], '#f3e5f5'); }
+      textPanel(c, T, ['🧪 Thí nghiệm “Nếu thiếu thì sao?”', `Chạm vào bộ phận có dấu ? để bỏ bộ phận đó ra khỏi ${O.n.toLowerCase()}.`, `Đã làm ${S.ei}/2 thí nghiệm.`], '#f3e5f5'); }
     if (ph === 'labr') { const p = partOf(S.cur); textPanel(c, T, ['🔬 Kết quả: ' + O.miss[p.id], `💡 ${p.n}: ${p.f}`], '#f3e5f5'); }
     if (ph === 'care2') { const R = S.rounds[S.ri]; textPanel(c, T, ['🧽 ' + R.opts[0] + '.', `Chạm vào ${partOf(R.part).n.toLowerCase()} để làm.`], '#e0f7fa'); }
     if (ph === 'labq' || ph === 'care') S.btns.forEach(b => btn(c, b, S.qopts[b.i].t, b.off ? '#eeeeee' : S.qDone && S.qopts[b.i].ok ? '#a5d6a7' : CREAM));
@@ -1726,7 +1730,7 @@ const JT = {
   oc: { t: '🔩 Vặn ốc vít', ok: 'ốc vít siết chặt hai miếng vào nhau. Khi cần sửa thì vặn ngược lại để tháo ra.', no: p => `${p.n} không có lỗ để bắt ốc vít.` },
   ren: { t: '🌀 Vặn xoáy theo ren', ok: 'có đường ren xoắn. Vặn theo chiều kim đồng hồ là chặt, vặn ngược lại là mở ra.', no: p => `${p.n} không có đường ren xoắn để vặn.` },
   chot: { t: '📌 Cắm chốt, gài lẫy', ok: 'có chốt và lỗ khớp với nhau. Ấn vào nghe “tách” là giữ chắc.', no: p => `${p.n} không có chốt hay lẫy để gài.` },
-  banle: { t: '🚪 Lắp bản lề', ok: 'bản lề giúp nó quay mở ra, đóng vào được.', no: p => `${p.n} không cần mở ra đóng vào nên không dùng bản lề.` },
+  banle: { t: '🚪 Lắp bản lề', ok: 'bản lề giúp cánh quay mở ra, đóng vào được.', no: p => `${p.n} không cần mở ra đóng vào nên không dùng bản lề.` },
   dien: { t: '🔌 Nối dây điện', ok: 'dây điện phải nối chặt vào đúng chỗ thì điện mới chạy qua được.', no: p => `${p.n} không có dây điện để nối.` },
   truc: { t: '⚙️ Lồng vào trục quay', ok: 'lồng vào trục thì mới quay tròn được.', no: p => `${p.n} không cần quay tròn nên không lồng vào trục.` },
   may: { t: '🧵 Khâu bằng chỉ', ok: 'vải được khâu chắc bằng chỉ dày, kéo mạnh không bung.', no: p => `Chỉ khâu dùng cho vải. ${p.n} không khâu được.` },
